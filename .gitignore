@@ -1,0 +1,50 @@
+# Chỉ đưa hệ thống, README và thư viện lên GitHub
+/*
+!/.gitignore
+!/README.md
+!/requirements.txt
+!/Chuan_bi_chung/
+!/Mo_hinh/
+
+# Cache, môi trường và thông tin riêng
+**/__pycache__/
+*.py[cod]
+**/.env
+**/.env.*
+**/.venv/
+**/venv/
+**/.ipynb_checkpoints/
+**/.vscode/
+**/.idea/
+
+# Tài liệu/báo cáo và file phát sinh
+*.pdf
+*.docx
+*.pptx
+*.zip
+*.sha256
+*.log
+*.joblib
+**/Bao_cao*.md
+**/HUONG_DAN_BAN_GIAO.md
+
+# Không đưa đầu ra trung gian bước 1–4, 6–7 lên
+Chuan_bi_chung/**/Ket_qua/
+
+# Schema bước 4 cần cho unit test, không cần bảng đặc trưng trung gian
+!Chuan_bi_chung/04_Tao_dac_trung/Ket_qua/
+Chuan_bi_chung/04_Tao_dac_trung/Ket_qua/*
+!Chuan_bi_chung/04_Tao_dac_trung/Ket_qua/feature_schema.json
+
+# Giữ dữ liệu train/validation/test/CV và metadata bước 5 để clone về train ngay
+!Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/Ket_qua/
+Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/Ket_qua/*.md
+
+# Mốc baseline đã chốt, cần cho code so sánh khi huấn luyện
+!Chuan_bi_chung/06_Baseline_va_danh_gia/Ket_qua/
+Chuan_bi_chung/06_Baseline_va_danh_gia/Ket_qua/*
+!Chuan_bi_chung/06_Baseline_va_danh_gia/Ket_qua/selected_baseline.json
+
+# Không đưa kết quả huấn luyện/chạy thử lên
+Mo_hinh/**/Ket_qua/
+Mo_hinh/**/Thu_chay/

@@ -1,0 +1,122 @@
+{
+  "status": "completed",
+  "created_utc": "2026-12-02T16:10:31.576847+00:00",
+  "target": "pickup_count",
+  "target_interval": "[target_hour, target_hour + 1 elapsed hour)",
+  "timezone": "America/New_York",
+  "keys": [
+    "service_type",
+    "zone_id",
+    "target_hour"
+  ],
+  "categorical_features": [
+    "zone_id",
+    "hour",
+    "day_of_week",
+    "is_weekend"
+  ],
+  "numeric_features": [
+    "lag_1",
+    "lag_2",
+    "lag_24",
+    "lag_168",
+    "rolling_mean_24"
+  ],
+  "feature_groups": {
+    "F0": [
+      "zone_id",
+      "hour",
+      "day_of_week",
+      "is_weekend"
+    ],
+    "F_lag": [
+      "zone_id",
+      "hour",
+      "day_of_week",
+      "is_weekend",
+      "lag_1",
+      "lag_2",
+      "lag_24",
+      "lag_168"
+    ],
+    "F1": [
+      "zone_id",
+      "hour",
+      "day_of_week",
+      "is_weekend",
+      "lag_1",
+      "lag_2",
+      "lag_24",
+      "lag_168",
+      "rolling_mean_24"
+    ]
+  },
+  "forbidden_features": [
+    "pickup_count",
+    "quality_flag",
+    "history_ready",
+    "sample_usable",
+    "service_type",
+    "target_hour"
+  ],
+  "lag_definition": "lag_k = pickup_count k elapsed hours before target_hour; across DST not necessarily same local clock hour",
+  "rolling_definition": "mean of 24 complete elapsed hours before target_hour; shift(1) before rolling",
+  "comparison_rule": "F0, F_lag and F1 all use the same features_ready rows",
+  "output_columns": [
+    "service_type",
+    "zone_id",
+    "target_hour",
+    "pickup_count",
+    "quality_flag",
+    "hour",
+    "day_of_week",
+    "is_weekend",
+    "lag_1",
+    "lag_2",
+    "lag_24",
+    "lag_168",
+    "rolling_mean_24",
+    "history_ready",
+    "sample_usable"
+  ],
+  "exclusion_reasons": [
+    "missing_history",
+    "missing_target",
+    "missing_history_and_target"
+  ],
+  "evaluation": "rolling one-step; later observed hours can become history; no model fit in this step",
+  "services": [
+    {
+      "service_type": "yellow",
+      "input_rows": 43430,
+      "usable_rows": 41750,
+      "excluded_rows": 1680,
+      "zones": 10,
+      "source_sha256": "581a3702a596db14e80cfc1bbb010e3095c436fc94c9259676cee7188c95d877",
+      "per_month": {
+        "1": 5760,
+        "2": 6720,
+        "3": 7430,
+        "4": 7200,
+        "5": 7440,
+        "6": 7200
+      }
+    },
+    {
+      "service_type": "green",
+      "input_rows": 43430,
+      "usable_rows": 41750,
+      "excluded_rows": 1680,
+      "zones": 10,
+      "source_sha256": "96a329735efa9d0d8ab030b39157882c07d2cba0c1dfd18cb0c381d1c32e87b0",
+      "per_month": {
+        "1": 5760,
+        "2": 6720,
+        "3": 7430,
+        "4": 7200,
+        "5": 7440,
+        "6": 7200
+      }
+    }
+  ]
+}

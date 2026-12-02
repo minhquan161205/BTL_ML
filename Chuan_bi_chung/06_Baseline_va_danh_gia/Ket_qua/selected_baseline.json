@@ -1,0 +1,29 @@
+{
+  "status": "completed",
+  "selection_split": "validation",
+  "criterion": "MAE, then RMSE, then name",
+  "services": {
+    "green": {
+      "model_name": "lag_168",
+      "validation_MAE": 2.4368279569892475,
+      "validation_RMSE": 3.999227075861169
+    },
+    "yellow": {
+      "model_name": "lag_168",
+      "validation_MAE": 30.76881720430108,
+      "validation_RMSE": 48.50304557558759
+    }
+  },
+  "development_source_hashes": {
+    "Yellow/01_Train/yellow_train.parquet": "a92dcd003a6aee28c0223b5130d695968e5b8102515c70e1b1564ae29cc754fc",
+    "Yellow/02_Validation/yellow_validation.parquet": "ac39eb6c8eb42bd4f2a4320795c518f2a9b416ed7da7338792757356706ac927",
+    "Yellow/04_CV/Fold_1/yellow_fold_1_validation.parquet": "0ab0842f7e1c4ff95881c9c68ecd5269d7c7d821b4bf7baf7f6fedd4ece80fc4",
+    "Yellow/04_CV/Fold_2/yellow_fold_2_validation.parquet": "35042fd73cbe60d4d76daab73ddc429771a5b3d1c0aac477990953d08ffab615",
+    "Yellow/04_CV/Fold_3/yellow_fold_3_validation.parquet": "599347f066558d72f9f997311d979da0e5700b8f2d5ee07781c2d05ca53a146c",
+    "Green/01_Train/green_train.parquet": "99d0949d5a576e1baba5118b7bc2c23dc02ea4b24bb14830c04cd84daf3ba5eb",
+    "Green/02_Validation/green_validation.parquet": "b650f5b2bfec100539d65efba2bdeb5498ed80205717ccf36d52e32d54b13d78",
+    "Green/04_CV/Fold_1/green_fold_1_validation.parquet": "0ed6bdf997c8b965072f9d6f2d44296c775ea11c8174f9bedb6a1971f37c5a9e",
+    "Green/04_CV/Fold_2/green_fold_2_validation.parquet": "e52c6713f6b6f0c5395bda2f065033b7b84d54440c517ce16eb1573edfb5c1a4",
+    "Green/04_CV/Fold_3/green_fold_3_validation.parquet": "ac45c5ffff455a8e488cf07d3656926532aad3e34c41ad60134e2638e704f6db"
+  }
+}
