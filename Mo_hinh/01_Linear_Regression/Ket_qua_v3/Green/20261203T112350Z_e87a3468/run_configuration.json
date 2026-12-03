@@ -1,0 +1,150 @@
+{
+  "version": "v3",
+  "model_name": "linear_regression_v3",
+  "family": "linear",
+  "feature_group": "F2",
+  "estimator_class": "AdaptiveLinearRegressorV3",
+  "estimator_params": {
+    "alpha_int": 2.0,
+    "alpha_main": 0.5,
+    "alpha_zone_nl": 5.0,
+    "fit_intercept": true,
+    "huber_delta": 1.0,
+    "irls_mode": "pseudo_huber",
+    "irls_steps": 3,
+    "knots": "quantile",
+    "n_knots": 4,
+    "poly_core_deg": 3,
+    "target_power": 0.6,
+    "zone_spline_cols": [
+      "lag_1"
+    ],
+    "zone_spline_knots": 5
+  },
+  "searched_grid": [
+    {
+      "model__n_knots": [
+        6
+      ],
+      "model__poly_core_deg": [
+        0
+      ],
+      "model__zone_spline_cols": [
+        []
+      ],
+      "model__alpha_main": [
+        0.0
+      ],
+      "model__alpha_int": [
+        0.0
+      ],
+      "model__alpha_zone_nl": [
+        0.0
+      ],
+      "model__target_power": [
+        0.6
+      ],
+      "model__irls_mode": [
+        "none"
+      ],
+      "model__irls_steps": [
+        0
+      ]
+    },
+    {
+      "model__n_knots": [
+        4
+      ],
+      "model__poly_core_deg": [
+        0,
+        3
+      ],
+      "model__zone_spline_cols": [
+        [
+          "lag_1"
+        ]
+      ],
+      "model__zone_spline_knots": [
+        5
+      ],
+      "model__alpha_main": [
+        0.5
+      ],
+      "model__alpha_int": [
+        2.0
+      ],
+      "model__alpha_zone_nl": [
+        5.0
+      ],
+      "model__target_power": [
+        0.6
+      ],
+      "model__irls_mode": [
+        "pseudo_huber"
+      ],
+      "model__irls_steps": [
+        3
+      ],
+      "model__huber_delta": [
+        0.75,
+        1.0
+      ]
+    },
+    {
+      "model__n_knots": [
+        4
+      ],
+      "model__poly_core_deg": [
+        0,
+        3
+      ],
+      "model__zone_spline_cols": [
+        [
+          "lag_1"
+        ]
+      ],
+      "model__zone_spline_knots": [
+        5
+      ],
+      "model__alpha_main": [
+        1.0
+      ],
+      "model__alpha_int": [
+        5.0
+      ],
+      "model__alpha_zone_nl": [
+        15.0
+      ],
+      "model__target_power": [
+        0.6
+      ],
+      "model__irls_mode": [
+        "pseudo_huber"
+      ],
+      "model__irls_steps": [
+        3
+      ],
+      "model__huber_delta": [
+        0.5,
+        0.75
+      ]
+    }
+  ],
+  "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+  "packages": {
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.0",
+    "pyarrow": "25.0.1",
+    "joblib": "1.5.1",
+    "scipy": "1.15.3"
+  },
+  "code_sha256": {
+    "Mo_hinh\\01_Linear_Regression\\train_linear_v3.py": "d32ef9a87f328a5d08bc1a89b6a4bb94cc403b68b61e45b6784215311d338bc1",
+    "Mo_hinh\\01_Linear_Regression\\linear_basis_v3.py": "017be4a2dd1f2979a988ae8790b59a2c69b35260b2929eb1ec8eeb6cc7816214",
+    "Mo_hinh\\01_Linear_Regression\\linear_basis_v2.py": "83c1e71a71e857f7436035d1eb20a09d132d30f155472828ef5847e56609d2d0",
+    "Chuan_bi_chung\\05_Chia_tap_va_tien_xu_ly\\split_data_v2.py": "a10591a76f6f0053c54de34d4894538404e1dda45b7dc3761cc672d2db8df8ca",
+    "Chuan_bi_chung\\05_Chia_tap_va_tien_xu_ly\\preprocessing_v2.py": "cf0f3ba70a10fffd675abc4746c9b2b88674e7b8878a80ed47cfcb270d341849",
+    "Chuan_bi_chung\\06_Baseline_va_danh_gia\\evaluation.py": "a25e5629cdbab3bfffce9806ecd500bb82366433a706ea946f1fbb9f6cade68d"
+  }
+}

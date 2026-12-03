@@ -1,0 +1,16 @@
+{
+  "baseline": {
+    "model_name": "lag_168",
+    "validation_MAE": 30.76881720430108,
+    "validation_RMSE": 48.50304557558759
+  },
+  "model_validation": {
+    "n_samples": 7440,
+    "MAE": 20.442253635746596,
+    "RMSE": 31.680358929829264,
+    "mean_error": -1.3206508754105517,
+    "zero_target_fraction": 0.008333333333333333
+  },
+  "MAE_difference": -10.326563568554484,
+  "interpretation": "negative MAE_difference means lower validation error than baseline"
+}
