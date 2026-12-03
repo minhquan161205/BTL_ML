@@ -1,0 +1,56 @@
+{
+  "created_utc": "2026-12-02T16:10:29.688774+00:00",
+  "status": "completed",
+  "selection_period": "January 2023 only",
+  "timezone": "America/New_York",
+  "rules": {
+    "max_zones": 10,
+    "min_active_days": 28,
+    "min_mean_pickups_per_hour": 1.0,
+    "max_zero_hour_fraction": 0.5,
+    "require_full_january": true
+  },
+  "rank_by": "January total pickups descending, zone ID ascending",
+  "frozen_for": "all later CV/validation/test comparisons",
+  "services": {
+    "yellow": {
+      "selected_zone_ids": [
+        132,
+        237,
+        236,
+        161,
+        186,
+        162,
+        142,
+        230,
+        138,
+        170
+      ],
+      "eligible_zones": 75,
+      "selected_count": 10,
+      "selected_hourly_rows": 43430,
+      "source": "D:\\Ki I 2025-2026\\Ki I 2025-2026\\Học máy\\BTL\\Chuan_bi_chung\\02_Lam_sach_du_lieu\\Ket_qua\\yellow_hourly.parquet",
+      "fewer_than_requested": false
+    },
+    "green": {
+      "selected_zone_ids": [
+        74,
+        75,
+        41,
+        166,
+        95,
+        82,
+        43,
+        97,
+        7,
+        244
+      ],
+      "eligible_zones": 16,
+      "selected_count": 10,
+      "selected_hourly_rows": 43430,
+      "source": "D:\\Ki I 2025-2026\\Ki I 2025-2026\\Học máy\\BTL\\Chuan_bi_chung\\02_Lam_sach_du_lieu\\Ket_qua\\green_hourly.parquet",
+      "fewer_than_requested": false
+    }
+  },
+  "limitation": "Selected high-activity zones only; not representative of every NYC zone. Zero counts retain source-completeness assumption from step 2."
+}

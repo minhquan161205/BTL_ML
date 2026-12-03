@@ -1,0 +1,21 @@
+{
+  "version": "v2",
+  "status": "unfitted_factory_ready",
+  "factories": "preprocessing_v2.py: make_preprocessor_v2 / make_model_pipeline_v2",
+  "fit_policy": "Fit only training data in each CV fold; never fit validation/test.",
+  "categorical": "OneHotEncoder(handle_unknown=ignore, sparse_output=False)",
+  "linear_numeric": "StandardScaler",
+  "tree_numeric": "passthrough",
+  "feature_counts_before_encoding": {
+    "F0_v2": 15,
+    "F_lag_v2": 22,
+    "F_ts_v2": 28,
+    "F2": 39
+  },
+  "environment_verified": {
+    "pandas": "2.3.3",
+    "numpy": "2.2.6",
+    "pyarrow": "25.0.1",
+    "scikit-learn": "1.7.0"
+  }
+}

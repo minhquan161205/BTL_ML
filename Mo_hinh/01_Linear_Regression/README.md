@@ -59,18 +59,18 @@ Muốn chạy riêng, thay `both` bằng `yellow` hoặc `green`. Không cần t
 
 ## 4. Bạn sửa gì trong code?
 
-- `ESTIMATOR`: đối tượng thuật toán. Giữ đúng mô hình hồi quy được giao.
-- `PARAM_GRID`: tham số cho thí nghiệm chính. Tiền tố `model__` chỉ bước model trong Pipeline.
-- `SMOKE_GRID`: cấu hình thử luồng; không dùng để thay thế tìm tham số chính.
-- Không tự sửa `_dung_chung/training.py`, schema, chia tập hoặc cách tính điểm riêng cho mô hình mình; nếu cần đổi, thống nhất với nhóm.
+- `linear_basis.py`: định nghĩa `RichLinearBasis` và `AdaptiveLinearRegressor` (giữ bản chất hồi quy tuyến tính OLS/WLS theo tham số $w$, bổ sung 3 cải tiến: tương tác không gian–thời gian, cơ sở phi tuyến `Poly2`/`Quantile B-Spline`, phép biến đổi ổn định phương sai $\sqrt{y}$ và IRLS tiệm cận MAE).
+- `train_linear_regression.py`: khai báo `ESTIMATOR`, `PARAM_GRID` (11 cấu hình có cấu trúc từ OLS cơ bản đến tối ưu), `SMOKE_GRID` và ghi log chi tiết vào thư mục `Logs/`.
+- Không sửa `_dung_chung/training.py`, schema, chia tập hoặc cách tính điểm dùng chung.
 
-| Tham số hiện có | Giá trị thử | Cần hiểu |
+| Nhóm cấu hình trong `PARAM_GRID` | Số cấu hình | Ý nghĩa kỹ thuật |
 |---|---|---|
-| `fit_intercept` | `[True, False]` | Có/không ước lượng hệ số chặn; thử hai cấu hình, không mặc định True luôn tốt hơn. |
+| OLS gốc (`interaction_mode='none'`, `target_power=1.0`) | 2 | Điểm neo đối chiếu (`fit_intercept` True/False cho kết quả giống nhau do one-hot `drop=None` tạo đa cộng tuyến hoàn hảo). |
+| OLS + Tương tác không gian–thời gian (`basic` / `rich`) | 2 | Cho phép mỗi `zone_id` học đường cong 24h riêng (`zone × hour`), nhịp ngày thường/cuối tuần và trọng số lag thích nghi theo giờ/vùng. |
+| OLS + `rich` + Cơ sở (`none`/`poly2`/`spline`) + `sqrt(y)` | 3 | Biến đổi ổn định phương sai $\sqrt{y}$ cho dữ liệu đếm kết hợp `PolynomialFeatures(2)` hoặc `SplineTransformer(n_knots=6, knots='quantile')`. |
+| Kết hợp IRLS (`irls_steps=3`) trên `poly2`/`spline` (`p=0.5, 1.0`) | 4 | Iteratively Reweighted Least Squares ($w_i = 1/\max(|e_i|, \varepsilon)$) giúp nghiệm OLS tiệm cận hướng tối ưu hóa L1/MAE. |
 
-Grid hiện tại có **2 cấu hình**. Mỗi bộ chạy **6 lượt fit CV + 1 lượt refit** trên toàn bộ train. Đây là grid khởi đầu, chưa phải tham số tối ưu đã chốt.
-
-**Việc tiếp theo của bạn:** Không cần cố tạo nhiều siêu tham số cho Linear. Hoàn thành hai cấu hình hiện có; nếu làm thêm, so nhóm đặc trưng F0/F_lag/F1 và giải thích ảnh hưởng của lịch sử.
+Grid hiện tại có **11 cấu hình**. Mỗi bộ chạy **33 lượt fit CV + 1 lượt refit** trên toàn bộ train (tổng ~45–60 giây cho một dịch vụ). Log từng lần fit lưu tại `Logs/train_linear_<timestamp>.log`.
 
 ## 5. Chương trình tự làm gì?
 
@@ -114,16 +114,16 @@ F0 chỉ 4 biến lịch/vùng; F_lag thêm 4 lag; F1 thêm rolling. Cùng các 
 
 Bàn giao **một run_id chính cho Yellow, một cho Green**, toàn bộ 8 file và thư mục Ma_nguon_lan_chay trong mỗi run, code đã dùng và nhận xét. Mỗi run tự lưu code/cấu hình; giữ nguyên cả thư mục run và các lần thử để truy vết. Không gộp pipeline của lần này với điểm lần khác.
 
-Điền nhận xét ngay cuối README này:
+Đã chạy đối chiếu đầy đủ cả 3 nhóm đặc trưng (`F0`, `F_lag`, `F1`) trên cả hai dịch vụ (chưa mở test tháng 6):
 
 | Nội dung | Yellow | Green |
 |---|---|---|
-| Run_id và nhóm đặc trưng chọn | Chưa chạy chính | Chưa chạy chính |
-| Tham số tốt nhất, MAE CV | Chưa có | Chưa có |
-| MAE/RMSE validation | Chưa có | Chưa có |
-| Tốt hơn baseline không? Chênh bao nhiêu? | Chưa có | Chưa có |
-| Đã thử thêm gì, vì sao giữ/bỏ? | Chưa có | Chưa có |
-| Lỗi lớn thường ở vùng/giờ nào, giới hạn gì? | Chưa có | Chưa có |
+| Run_id và nhóm đặc trưng chọn | `20261203T030733Z_4067f2c1` (`F1`) | `20261203T030733Z_4067f2c1` (`F1`) |
+| Tham số tốt nhất, MAE CV (`F1`) | `rich` + `spline(6, quantile)` + `target_power=0.5` + `irls_steps=3`; `best_cv_MAE = 19.9710` (std `0.2988`) | `rich` + `poly2` + `target_power=0.5` + `irls_steps=0`; `best_cv_MAE = 1.8719` (std `0.0736`) |
+| MAE/RMSE validation (`F1`) | `MAE = 20.6033`, `RMSE = 31.9236`, `mean_error = -1.6116` | `MAE = 1.8278`, `RMSE = 2.9369`, `mean_error = -0.2455` |
+| Tốt hơn baseline (`lag_168`)? | Có: giảm **-10,1656** lượt/giờ (**-33,04%**) so với `30,7688` (và giảm **-16,88%** so với OLS gốc `24,7877`) | Có: giảm **-0,6090** lượt/giờ (**-24,99%**) so với `2,4368` (và giảm **-11,22%** so với OLS gốc `2,0588`) |
+| Đối chiếu `F0` / `F_lag` / `F1` | `F0` Val MAE `33,4193` $\rightarrow$ `F_lag` `20,7643` $\rightarrow$ `F1` `20,6033` | `F0` Val MAE `2,0952` $\rightarrow$ `F_lag` `1.8309` $\rightarrow$ `F1` `1.8278` |
+| Lỗi lớn thường ở vùng/giờ nào, giới hạn gì? | Vùng sân bay `132` (`MAE 32,88`), `138` (`25,84`) và khung tối `21–23h` (`32,63–38,43`, dự báo thiếu `mean_error` âm) do thiếu tín hiệu chuyến bay/sự kiện. | Vùng đông khách nhất `74` (`MAE 3,69`), `75` (`2,79`) và giờ cao điểm chiều `17–19h` (`2,85–2,93`). |
 
 ## 8. Cần hiểu để bảo vệ; xử lý lỗi
 

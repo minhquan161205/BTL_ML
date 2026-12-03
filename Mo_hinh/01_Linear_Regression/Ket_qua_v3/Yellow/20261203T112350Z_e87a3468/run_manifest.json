@@ -1,0 +1,57 @@
+{
+  "version": "v3",
+  "status": "completed",
+  "run_id": "20261203T112350Z_e87a3468",
+  "model_name": "linear_regression_v3",
+  "service": "yellow",
+  "smoke_only": false,
+  "feature_group": "F2",
+  "test_evaluated": false,
+  "source_sha256": {
+    "Chuan_bi_chung\\05_Chia_tap_va_tien_xu_ly\\Ket_qua_v2\\Yellow\\01_Train\\yellow_train.parquet": "725da000431238f7d147e43cf7dba5645deeb0875eda687438e6333a290ab894",
+    "Chuan_bi_chung\\05_Chia_tap_va_tien_xu_ly\\Ket_qua_v2\\Yellow\\02_Validation\\yellow_validation.parquet": "1709ad3d56ae42026808d9a645dca738a6655837d90b356bd24c1e0b750bd711",
+    "Chuan_bi_chung\\05_Chia_tap_va_tien_xu_ly\\Ket_qua_v2\\feature_schema_v2.json": "83b202a7d663f5688e42d408709d7650a3016da987d5a1097f53b1c36b77aa61"
+  },
+  "baseline_sha256": "5ce5eb9ffb76b3b9ce268a62403a7a08609ff96832234eeb163e68c3900d3fa3",
+  "train_rows": 27110,
+  "validation_rows": 7440,
+  "d_expanded": 1189,
+  "cv_sizes": [
+    {
+      "train": 5760,
+      "validation": 6720
+    },
+    {
+      "train": 12480,
+      "validation": 7430
+    },
+    {
+      "train": 19910,
+      "validation": 7200
+    }
+  ],
+  "best_params": {
+    "model__alpha_int": 2.0,
+    "model__alpha_main": 0.5,
+    "model__alpha_zone_nl": 5.0,
+    "model__huber_delta": 1.0,
+    "model__irls_mode": "pseudo_huber",
+    "model__irls_steps": 3,
+    "model__n_knots": 4,
+    "model__poly_core_deg": 3,
+    "model__target_power": 0.6,
+    "model__zone_spline_cols": [
+      "lag_1"
+    ],
+    "model__zone_spline_knots": 5
+  },
+  "validation_metrics": {
+    "n_samples": 7440,
+    "MAE": 19.805710450669473,
+    "RMSE": 30.780224972210377,
+    "mean_error": -1.4462599443776893,
+    "zero_target_fraction": 0.008333333333333333
+  },
+  "pipeline_reload_matches": true,
+  "finished_utc": "2026-12-03T11:24:47.289142+00:00"
+}

@@ -1,0 +1,247 @@
+{
+  "version": "v2",
+  "status": "completed",
+  "created_utc": "2026-12-03T10:09:07.331744+00:00",
+  "timezone": "America/New_York",
+  "source_sha256": {
+    "yellow": "c6d1d1f0a41ae88ffbc49ab825984a29e8371d3d66ff64ba6a88f21e43cb8c93",
+    "green": "288a88bb20e529ced2a7da5ae4032b02db338a26749acd79d72d157429ae21e8"
+  },
+  "main_partitions": [
+    [
+      "train",
+      "01_Train",
+      "2023-01-01",
+      "2023-05-01"
+    ],
+    [
+      "validation",
+      "02_Validation",
+      "2023-05-01",
+      "2023-06-01"
+    ],
+    [
+      "test",
+      "03_Test",
+      "2023-06-01",
+      "2023-07-01"
+    ]
+  ],
+  "cv_folds": [
+    [
+      "Fold_1",
+      "2023-02-01",
+      "2023-03-01"
+    ],
+    [
+      "Fold_2",
+      "2023-03-01",
+      "2023-04-01"
+    ],
+    [
+      "Fold_3",
+      "2023-04-01",
+      "2023-05-01"
+    ]
+  ],
+  "datasets": [
+    {
+      "service": "yellow",
+      "kind": "main",
+      "split": "train",
+      "file": "Yellow/01_Train/yellow_train.parquet",
+      "rows": 27110,
+      "zones": 10,
+      "hours": 2711,
+      "min_hour": "2023-01-08 00:00:00-05:00",
+      "max_hour": "2023-04-30 23:00:00-04:00"
+    },
+    {
+      "service": "yellow",
+      "kind": "main",
+      "split": "validation",
+      "file": "Yellow/02_Validation/yellow_validation.parquet",
+      "rows": 7440,
+      "zones": 10,
+      "hours": 744,
+      "min_hour": "2023-05-01 00:00:00-04:00",
+      "max_hour": "2023-05-31 23:00:00-04:00"
+    },
+    {
+      "service": "yellow",
+      "kind": "main",
+      "split": "test",
+      "file": "Yellow/03_Test/yellow_test.parquet",
+      "rows": 7200,
+      "zones": 10,
+      "hours": 720,
+      "min_hour": "2023-06-01 00:00:00-04:00",
+      "max_hour": "2023-06-30 23:00:00-04:00"
+    },
+    {
+      "service": "yellow",
+      "kind": "cv",
+      "split": "Fold_1_train",
+      "file": "Yellow/04_CV/Fold_1/yellow_fold_1_train.parquet",
+      "rows": 5760,
+      "zones": 10,
+      "hours": 576,
+      "min_hour": "2023-01-08 00:00:00-05:00",
+      "max_hour": "2023-01-31 23:00:00-05:00"
+    },
+    {
+      "service": "yellow",
+      "kind": "cv",
+      "split": "Fold_1_validation",
+      "file": "Yellow/04_CV/Fold_1/yellow_fold_1_validation.parquet",
+      "rows": 6720,
+      "zones": 10,
+      "hours": 672,
+      "min_hour": "2023-02-01 00:00:00-05:00",
+      "max_hour": "2023-02-28 23:00:00-05:00"
+    },
+    {
+      "service": "yellow",
+      "kind": "cv",
+      "split": "Fold_2_train",
+      "file": "Yellow/04_CV/Fold_2/yellow_fold_2_train.parquet",
+      "rows": 12480,
+      "zones": 10,
+      "hours": 1248,
+      "min_hour": "2023-01-08 00:00:00-05:00",
+      "max_hour": "2023-02-28 23:00:00-05:00"
+    },
+    {
+      "service": "yellow",
+      "kind": "cv",
+      "split": "Fold_2_validation",
+      "file": "Yellow/04_CV/Fold_2/yellow_fold_2_validation.parquet",
+      "rows": 7430,
+      "zones": 10,
+      "hours": 743,
+      "min_hour": "2023-03-01 00:00:00-05:00",
+      "max_hour": "2023-03-31 23:00:00-04:00"
+    },
+    {
+      "service": "yellow",
+      "kind": "cv",
+      "split": "Fold_3_train",
+      "file": "Yellow/04_CV/Fold_3/yellow_fold_3_train.parquet",
+      "rows": 19910,
+      "zones": 10,
+      "hours": 1991,
+      "min_hour": "2023-01-08 00:00:00-05:00",
+      "max_hour": "2023-03-31 23:00:00-04:00"
+    },
+    {
+      "service": "yellow",
+      "kind": "cv",
+      "split": "Fold_3_validation",
+      "file": "Yellow/04_CV/Fold_3/yellow_fold_3_validation.parquet",
+      "rows": 7200,
+      "zones": 10,
+      "hours": 720,
+      "min_hour": "2023-04-01 00:00:00-04:00",
+      "max_hour": "2023-04-30 23:00:00-04:00"
+    },
+    {
+      "service": "green",
+      "kind": "main",
+      "split": "train",
+      "file": "Green/01_Train/green_train.parquet",
+      "rows": 27110,
+      "zones": 10,
+      "hours": 2711,
+      "min_hour": "2023-01-08 00:00:00-05:00",
+      "max_hour": "2023-04-30 23:00:00-04:00"
+    },
+    {
+      "service": "green",
+      "kind": "main",
+      "split": "validation",
+      "file": "Green/02_Validation/green_validation.parquet",
+      "rows": 7440,
+      "zones": 10,
+      "hours": 744,
+      "min_hour": "2023-05-01 00:00:00-04:00",
+      "max_hour": "2023-05-31 23:00:00-04:00"
+    },
+    {
+      "service": "green",
+      "kind": "main",
+      "split": "test",
+      "file": "Green/03_Test/green_test.parquet",
+      "rows": 7200,
+      "zones": 10,
+      "hours": 720,
+      "min_hour": "2023-06-01 00:00:00-04:00",
+      "max_hour": "2023-06-30 23:00:00-04:00"
+    },
+    {
+      "service": "green",
+      "kind": "cv",
+      "split": "Fold_1_train",
+      "file": "Green/04_CV/Fold_1/green_fold_1_train.parquet",
+      "rows": 5760,
+      "zones": 10,
+      "hours": 576,
+      "min_hour": "2023-01-08 00:00:00-05:00",
+      "max_hour": "2023-01-31 23:00:00-05:00"
+    },
+    {
+      "service": "green",
+      "kind": "cv",
+      "split": "Fold_1_validation",
+      "file": "Green/04_CV/Fold_1/green_fold_1_validation.parquet",
+      "rows": 6720,
+      "zones": 10,
+      "hours": 672,
+      "min_hour": "2023-02-01 00:00:00-05:00",
+      "max_hour": "2023-02-28 23:00:00-05:00"
+    },
+    {
+      "service": "green",
+      "kind": "cv",
+      "split": "Fold_2_train",
+      "file": "Green/04_CV/Fold_2/green_fold_2_train.parquet",
+      "rows": 12480,
+      "zones": 10,
+      "hours": 1248,
+      "min_hour": "2023-01-08 00:00:00-05:00",
+      "max_hour": "2023-02-28 23:00:00-05:00"
+    },
+    {
+      "service": "green",
+      "kind": "cv",
+      "split": "Fold_2_validation",
+      "file": "Green/04_CV/Fold_2/green_fold_2_validation.parquet",
+      "rows": 7430,
+      "zones": 10,
+      "hours": 743,
+      "min_hour": "2023-03-01 00:00:00-05:00",
+      "max_hour": "2023-03-31 23:00:00-04:00"
+    },
+    {
+      "service": "green",
+      "kind": "cv",
+      "split": "Fold_3_train",
+      "file": "Green/04_CV/Fold_3/green_fold_3_train.parquet",
+      "rows": 19910,
+      "zones": 10,
+      "hours": 1991,
+      "min_hour": "2023-01-08 00:00:00-05:00",
+      "max_hour": "2023-03-31 23:00:00-04:00"
+    },
+    {
+      "service": "green",
+      "kind": "cv",
+      "split": "Fold_3_validation",
+      "file": "Green/04_CV/Fold_3/green_fold_3_validation.parquet",
+      "rows": 7200,
+      "zones": 10,
+      "hours": 720,
+      "min_hour": "2023-04-01 00:00:00-04:00",
+      "max_hour": "2023-04-30 23:00:00-04:00"
+    }
+  ]
+}
