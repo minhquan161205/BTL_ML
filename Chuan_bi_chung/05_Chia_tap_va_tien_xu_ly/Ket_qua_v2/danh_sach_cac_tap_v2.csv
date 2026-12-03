@@ -1,0 +1,19 @@
+﻿service,kind,split,file,rows,zones,hours,min_hour,max_hour
+yellow,main,train,Yellow/01_Train/yellow_train.parquet,27110,10,2711,2023-01-08 00:00:00-05:00,2023-04-30 23:00:00-04:00
+yellow,main,validation,Yellow/02_Validation/yellow_validation.parquet,7440,10,744,2023-05-01 00:00:00-04:00,2023-05-31 23:00:00-04:00
+yellow,main,test,Yellow/03_Test/yellow_test.parquet,7200,10,720,2023-06-01 00:00:00-04:00,2023-06-30 23:00:00-04:00
+yellow,cv,Fold_1_train,Yellow/04_CV/Fold_1/yellow_fold_1_train.parquet,5760,10,576,2023-01-08 00:00:00-05:00,2023-01-31 23:00:00-05:00
+yellow,cv,Fold_1_validation,Yellow/04_CV/Fold_1/yellow_fold_1_validation.parquet,6720,10,672,2023-02-01 00:00:00-05:00,2023-02-28 23:00:00-05:00
+yellow,cv,Fold_2_train,Yellow/04_CV/Fold_2/yellow_fold_2_train.parquet,12480,10,1248,2023-01-08 00:00:00-05:00,2023-02-28 23:00:00-05:00
+yellow,cv,Fold_2_validation,Yellow/04_CV/Fold_2/yellow_fold_2_validation.parquet,7430,10,743,2023-03-01 00:00:00-05:00,2023-03-31 23:00:00-04:00
+yellow,cv,Fold_3_train,Yellow/04_CV/Fold_3/yellow_fold_3_train.parquet,19910,10,1991,2023-01-08 00:00:00-05:00,2023-03-31 23:00:00-04:00
+yellow,cv,Fold_3_validation,Yellow/04_CV/Fold_3/yellow_fold_3_validation.parquet,7200,10,720,2023-04-01 00:00:00-04:00,2023-04-30 23:00:00-04:00
+green,main,train,Green/01_Train/green_train.parquet,27110,10,2711,2023-01-08 00:00:00-05:00,2023-04-30 23:00:00-04:00
+green,main,validation,Green/02_Validation/green_validation.parquet,7440,10,744,2023-05-01 00:00:00-04:00,2023-05-31 23:00:00-04:00
+green,main,test,Green/03_Test/green_test.parquet,7200,10,720,2023-06-01 00:00:00-04:00,2023-06-30 23:00:00-04:00
+green,cv,Fold_1_train,Green/04_CV/Fold_1/green_fold_1_train.parquet,5760,10,576,2023-01-08 00:00:00-05:00,2023-01-31 23:00:00-05:00
+green,cv,Fold_1_validation,Green/04_CV/Fold_1/green_fold_1_validation.parquet,6720,10,672,2023-02-01 00:00:00-05:00,2023-02-28 23:00:00-05:00
+green,cv,Fold_2_train,Green/04_CV/Fold_2/green_fold_2_train.parquet,12480,10,1248,2023-01-08 00:00:00-05:00,2023-02-28 23:00:00-05:00
+green,cv,Fold_2_validation,Green/04_CV/Fold_2/green_fold_2_validation.parquet,7430,10,743,2023-03-01 00:00:00-05:00,2023-03-31 23:00:00-04:00
+green,cv,Fold_3_train,Green/04_CV/Fold_3/green_fold_3_train.parquet,19910,10,1991,2023-01-08 00:00:00-05:00,2023-03-31 23:00:00-04:00
+green,cv,Fold_3_validation,Green/04_CV/Fold_3/green_fold_3_validation.parquet,7200,10,720,2023-04-01 00:00:00-04:00,2023-04-30 23:00:00-04:00
