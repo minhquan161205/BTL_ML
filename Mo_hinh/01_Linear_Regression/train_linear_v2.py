@@ -1,7 +1,8 @@
-"""Huấn luyện Linear Regression (AdaptiveLinearRegressorV2) trên dữ liệu đặc trưng V2.
+"""Huấn luyện chính thức Linear Basis V2 (đã hợp nhất toàn bộ tinh hoa tối ưu từ V2+ & V3)
+trên bộ dữ liệu đặc trưng sạch nhiễu tại Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/Ket_qua_v2/.
 
-Đọc dữ liệu từ Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/Ket_qua_v2/ và lưu kết quả
-vào Mo_hinh/01_Linear_Regression/Ket_qua_v2/ (không ghi đè bản V1). Tuyệt đối không mở 03_Test.
+Kết quả lưu vào Mo_hinh/01_Linear_Regression/Ket_qua_v2/ (không ghi đè V1 tại Ket_qua/).
+Tuyệt đối không mở tập Test tháng 6 trong quá trình phát triển và lựa chọn mô hình.
 
 Chạy từ thư mục dự án:
     python Mo_hinh/01_Linear_Regression/train_linear_v2.py --service both --feature-group F2
@@ -75,54 +76,57 @@ def setup_logger(is_smoke):
 
 
 PARAM_GRID_V2 = [
+    # 0. Điểm neo tham chiếu không điều chuẩn trong cùng lưới CV (OLS + tương tác cơ sở, knots=6)
     {
-        'model__interaction_mode': ['none'],
-        'model__weather_mode': ['full'],
-        'model__rush_zone_int': [False],
-        'model__zone_hour_wknd': [False],
-        'model__holiday_lag_int': [False],
-        'model__rush_lag_int': [False],
-        'model__num_basis': ['none'],
-        'model__target_power': [1.0],
+        'model__n_knots': [6],
+        'model__poly_core_deg': [0],
+        'model__zone_spline_cols': [()],
+        'model__alpha_main': [0.0],
+        'model__alpha_int': [0.0],
+        'model__alpha_zone_nl': [0.0],
+        'model__target_power': [0.6],
+        'model__irls_mode': ['none'],
         'model__irls_steps': [0],
     },
+    # 1. V2 Tối ưu: Group Ridge nhẹ–vừa + zone x Spline + Pseudo-Huber IRLS (poly3 = 0 vs 3)
     {
-        'model__interaction_mode': ['compact'],
-        'model__weather_mode': ['core'],
-        'model__rush_zone_int': [True],
-        'model__zone_hour_wknd': [False],
-        'model__holiday_lag_int': [False],
-        'model__rush_lag_int': [False],
-        'model__num_basis': ['spline'],
-        'model__n_knots': [6],
-        'model__knots': ['quantile'],
-        'model__target_power': [0.5],
+        'model__n_knots': [4],
+        'model__poly_core_deg': [0, 3],
+        'model__zone_spline_cols': [('lag_1',), ('lag_1', 'lag_24')],
+        'model__zone_spline_knots': [5],
+        'model__alpha_main': [0.5],
+        'model__alpha_int': [2.0],
+        'model__alpha_zone_nl': [5.0],
+        'model__target_power': [0.6],
+        'model__irls_mode': ['pseudo_huber'],
         'model__irls_steps': [3],
+        'model__huber_delta': [0.75, 1.0],
     },
+    # 2. V2 Tối ưu: Group Ridge mạnh hơn (tối ưu cho dữ liệu đếm thấp/nhiều 0 như Green)
     {
-        'model__interaction_mode': ['compact'],
-        'model__weather_mode': ['core'],
-        'model__rush_zone_int': [True],
-        'model__zone_hour_wknd': [True],
-        'model__holiday_lag_int': [True],
-        'model__rush_lag_int': [True],
-        'model__num_basis': ['poly2', 'spline'],
-        'model__n_knots': [6],
-        'model__knots': ['quantile'],
-        'model__target_power': [0.5, 0.6],
-        'model__irls_steps': [0, 3],
+        'model__n_knots': [4],
+        'model__poly_core_deg': [0, 3],
+        'model__zone_spline_cols': [('lag_1',), ('lag_1', 'lag_24')],
+        'model__zone_spline_knots': [5],
+        'model__alpha_main': [1.0],
+        'model__alpha_int': [5.0],
+        'model__alpha_zone_nl': [15.0],
+        'model__target_power': [0.6],
+        'model__irls_mode': ['pseudo_huber'],
+        'model__irls_steps': [3],
+        'model__huber_delta': [0.5, 0.75],
     },
 ]
 
 SMOKE_GRID_V2 = {
-    'model__interaction_mode': ['compact'],
-    'model__weather_mode': ['core'],
-    'model__rush_zone_int': [True],
-    'model__zone_hour_wknd': [True],
-    'model__holiday_lag_int': [True],
-    'model__rush_lag_int': [True],
-    'model__num_basis': ['none'],
-    'model__target_power': [1.0],
+    'model__n_knots': [4],
+    'model__poly_core_deg': [0],
+    'model__zone_spline_cols': [('lag_1',)],
+    'model__alpha_main': [0.5],
+    'model__alpha_int': [2.0],
+    'model__alpha_zone_nl': [5.0],
+    'model__target_power': [0.6],
+    'model__irls_mode': ['none'],
     'model__irls_steps': [0],
 }
 
@@ -174,7 +178,7 @@ def run_train_v2(services, feature_group, is_smoke):
                 'family': 'linear',
                 'feature_group': feature_group,
                 'estimator_class': type(est).__name__,
-                'estimator_params': est.get_params(),
+                'estimator_params': {k: list(v) if isinstance(v, tuple) else v for k, v in est.get_params().items()},
                 'searched_grid': grid,
                 'python': sys.version,
                 'packages': {p: version(p) for p in ['numpy', 'pandas', 'scikit-learn', 'pyarrow', 'joblib', 'scipy']},
@@ -209,8 +213,9 @@ def run_train_v2(services, feature_group, is_smoke):
                 cv[f'std_cv_{metric}'] = cv[f'std_test_{metric}']
             cv.to_csv(destination / 'cv_results.csv', index=False)
 
+            best_p_clean = {k: (list(v) if isinstance(v, tuple) else v) for k, v in search.best_params_.items()}
             write_json(destination / 'best_params.json', {
-                'params': search.best_params_,
+                'params': best_p_clean,
                 'criterion': 'lowest mean CV MAE; ties follow grid order',
                 'best_cv_MAE': float(-search.best_score_),
                 'n_candidates': len(cv),
@@ -242,8 +247,9 @@ def run_train_v2(services, feature_group, is_smoke):
                 'baseline_sha256': baseline_hash,
                 'train_rows': len(X),
                 'validation_rows': len(V),
+                'd_expanded': int(search.best_estimator_.named_steps['model'].d_expanded_),
                 'cv_sizes': [{'train': len(a), 'validation': len(b)} for a, b in folds],
-                'best_params': search.best_params_,
+                'best_params': best_p_clean,
                 'validation_metrics': metrics,
                 'pipeline_reload_matches': True,
                 'finished_utc': datetime.now(timezone.utc).isoformat(),

@@ -1,6 +1,13 @@
-"""BƯỚC 4 (PHIÊN BẢN V2): TẠO ĐẶC TRƯNG MỞ RỘNG (LỄ, CAO ĐIỂM, SIN/COS, LAG/ROLLING NGẮN HẠN, THỜI TIẾT & TỌA ĐỘ).
+"""BƯỚC 4 (PHIÊN BẢN V2 — ĐÃ DỌN SẠCH TOÀN BỘ 5 NHÓM NHIỄU/CỘNG TUYẾN): TẠO 21 ĐẶC TRƯNG CỐT LÕI.
 
 Không ghi đè đầu ra V1 tại Ket_qua/. Đầu ra V2 được ghi riêng tại Ket_qua_v2/.
+Đã loại bỏ triệt để 5 nhóm thuộc tính trùng lặp / đa cộng tuyến / dư thừa (18 cột):
+1. Trùng lặp tuyệt đối: rolling_mean_1 (giống hệt 100% lag_1).
+2. Cộng tuyến tĩnh theo vùng: borough, latitude, longitude (tổ hợp tuyến tính của zone_id one-hot).
+3. Cộng tuyến/nhiễu thời tiết: weather_code, apparent_temperature, rain, wind_gusts_10m.
+4. Cộng tuyến chu kỳ: hour_sin, hour_cos, dow_sin, dow_cos (tổ hợp tuyến tính của one-hot hour/day_of_week).
+5. Dư thừa chuỗi thời gian ngắn hạn: lag_3, lag_6, lag_12 và rolling_mean_3, rolling_mean_6, rolling_mean_12.
+
 Quy ước chống rò rỉ:
 - Dòng target_hour = t có nhãn pickup_count trong [t, t + 1 giờ thực).
 - Mọi biến lag_k và rolling_* đều dịch shift(1) trở về trước, tuyệt đối không chứa y[t].
@@ -36,32 +43,51 @@ HOLIDAY_DATES_2023 = {
 # Khung giờ cao điểm các ngày làm việc (thứ 2–thứ 6, không phải ngày lễ): 7–9h sáng & 16–19h chiều.
 RUSH_HOURS = {7, 8, 9, 16, 17, 18, 19}
 
-LAGS = [1, 2, 3, 6, 12, 24, 168]
-ROLLING_MEANS = [1, 3, 6, 12, 24]
+LAGS = [1, 2, 24, 168]
+ROLLING_MEANS = [24]
 
 CATEGORICAL_BASE = [
-    'zone_id', 'borough', 'hour', 'day_of_week', 'is_weekend',
+    'zone_id', 'hour', 'day_of_week', 'is_weekend',
     'is_holiday', 'is_before_holiday', 'is_after_holiday', 'is_rush_hour',
 ]
-WEATHER_CATEGORICAL = ['weather_code', 'is_precipitation']
+WEATHER_CATEGORICAL = ['is_precipitation']
 CATEGORICAL_V2 = CATEGORICAL_BASE + WEATHER_CATEGORICAL
 
-GEO_NUMERIC = ['latitude', 'longitude']
-CYCLICAL_NUMERIC = ['hour_sin', 'hour_cos', 'dow_sin', 'dow_cos']
 LAG_NUMERIC = [f'lag_{k}' for k in LAGS]
 ROLLING_NUMERIC = [f'rolling_mean_{w}' for w in ROLLING_MEANS] + ['rolling_std_24']
 WEATHER_NUMERIC = [
-    'temperature_2m', 'apparent_temperature', 'relative_humidity_2m',
-    'precipitation', 'rain', 'snowfall',
-    'wind_speed_10m', 'wind_gusts_10m', 'cloud_cover',
+    'temperature_2m', 'relative_humidity_2m',
+    'precipitation', 'snowfall',
+    'wind_speed_10m', 'cloud_cover',
 ]
 
-NUMERIC_V2 = GEO_NUMERIC + CYCLICAL_NUMERIC + LAG_NUMERIC + ROLLING_NUMERIC + WEATHER_NUMERIC
+NUMERIC_V2 = LAG_NUMERIC + ROLLING_NUMERIC + WEATHER_NUMERIC
 
-F0_V2 = CATEGORICAL_BASE + GEO_NUMERIC + CYCLICAL_NUMERIC
+F0_V2 = CATEGORICAL_BASE
 F_LAG_V2 = F0_V2 + LAG_NUMERIC
 F_TS_V2 = F_LAG_V2 + ROLLING_NUMERIC
 F2_ALL = CATEGORICAL_V2 + NUMERIC_V2
+
+REMOVED_NOISY_FEATURES = {
+    'rolling_mean_1': '(1) Exact duplicate of lag_1',
+    'borough': '(2) Static spatial attribute collinear with zone_id one-hot',
+    'latitude': '(2) Static coordinate collinear with zone_id one-hot',
+    'longitude': '(2) Static coordinate collinear with zone_id one-hot',
+    'weather_code': '(3) Sparse WMO code causing unseen categories across CV folds and higher CV MAE',
+    'apparent_temperature': '(3) Strongly collinear with temperature_2m',
+    'rain': '(3) Strongly collinear with precipitation (and snowfall)',
+    'wind_gusts_10m': '(3) Strongly collinear with wind_speed_10m',
+    'hour_sin': '(4) Exact linear combination of 24 hour one-hot columns',
+    'hour_cos': '(4) Exact linear combination of 24 hour one-hot columns',
+    'dow_sin': '(4) Exact linear combination of 7 day_of_week one-hot columns',
+    'dow_cos': '(4) Exact linear combination of 7 day_of_week one-hot columns',
+    'lag_3': '(5) Short-term lag redundant with lag_1/lag_2/rolling_mean_24',
+    'lag_6': '(5) Short-term lag redundant with lag_1/lag_2/rolling_mean_24',
+    'lag_12': '(5) Short-term lag redundant with lag_1/lag_2/rolling_mean_24',
+    'rolling_mean_3': '(5) Short-term rolling mean redundant with lag_1/lag_2/rolling_mean_24',
+    'rolling_mean_6': '(5) Short-term rolling mean redundant with lag_1/lag_2/rolling_mean_24',
+    'rolling_mean_12': '(5) Short-term rolling mean redundant with lag_1/lag_2/rolling_mean_24',
+}
 
 FEATURE_GROUPS_V2 = {
     'F0_v2': F0_V2,
@@ -137,7 +163,7 @@ def load_geo_and_weather(project_root):
     coords['zone_id'] = coords['zone_id'].astype('int16')
 
     weather = pd.read_csv(weather_path)
-    req_w = {'zone_id', 'target_hour_utc'} | set(WEATHER_NUMERIC) | {'weather_code', 'latitude', 'longitude'}
+    req_w = {'zone_id', 'target_hour_utc'} | set(WEATHER_NUMERIC) | {'latitude', 'longitude'}
     if not req_w.issubset(weather.columns):
         raise ValueError('Invalid weather CSV schema')
     if weather[list(req_w)].isna().any().any():
@@ -179,13 +205,7 @@ def build_features_v2(hourly, coords, weather):
         & (frame['hour'].isin(RUSH_HOURS))
     ).astype('int8')
 
-    # 2. Mã hóa tuần hoàn (cyclical encoding) cho giờ và thứ trong tuần.
-    frame['hour_sin'] = np.sin(2.0 * np.pi * frame['hour'] / 24.0).astype('float64')
-    frame['hour_cos'] = np.cos(2.0 * np.pi * frame['hour'] / 24.0).astype('float64')
-    frame['dow_sin'] = np.sin(2.0 * np.pi * frame['day_of_week'] / 7.0).astype('float64')
-    frame['dow_cos'] = np.cos(2.0 * np.pi * frame['day_of_week'] / 7.0).astype('float64')
-
-    # 3. Các đặc trưng lag và rolling lịch sử (chỉ dùng quá khứ <= t-1).
+    # 2. Các đặc trưng lag và rolling lịch sử (chỉ dùng quá khứ <= t-1; đã bỏ lag/rolling ngắn hạn dư thừa).
     frame['_hist'] = frame['pickup_count'].astype('float64')
     grouped = frame.groupby(['service_type', 'zone_id'], observed=True)['_hist']
     for k in LAGS:
@@ -203,28 +223,24 @@ def build_features_v2(hourly, coords, weather):
 
     frame = frame.drop(columns=['_hist'])
 
-    # 4. Ghép tọa độ vùng & thời tiết theo giờ (khớp theo UTC để tránh mơ hồ DST).
+    # 4. Ghép thời tiết lõi theo giờ (khớp theo UTC để tránh mơ hồ DST) và kiểm chứng tọa độ vùng.
     frame['target_hour_utc'] = frame['target_hour'].dt.tz_convert('UTC')
-    weather_cols = ['zone_id', 'target_hour_utc', 'weather_code', 'latitude', 'longitude'] + WEATHER_NUMERIC
-    frame = frame.merge(coords[['zone_id', 'borough', 'coord_lat', 'coord_lon']], on='zone_id', how='left', validate='many_to_one')
+    weather_cols = ['zone_id', 'target_hour_utc', 'latitude', 'longitude'] + WEATHER_NUMERIC
+    frame = frame.merge(coords[['zone_id', 'coord_lat', 'coord_lon']], on='zone_id', how='left', validate='many_to_one')
     frame = frame.merge(weather[weather_cols], on=['zone_id', 'target_hour_utc'], how='left', validate='one_to_one')
 
-    if frame['borough'].isna().any():
-        raise ValueError('Missing coordinate/borough match for some zone_id')
-    if frame[WEATHER_NUMERIC + ['weather_code']].isna().any().any():
+    if frame['coord_lat'].isna().any():
+        raise ValueError('Missing coordinate match for some zone_id')
+    if frame[WEATHER_NUMERIC].isna().any().any():
         raise ValueError('Missing weather match for some (zone_id, target_hour)')
     if not np.allclose(frame['latitude'], frame['coord_lat'], atol=1e-6) or not np.allclose(frame['longitude'], frame['coord_lon'], atol=1e-6):
         raise ValueError('Coordinate mismatch between coordinates CSV and weather CSV')
 
-    frame = frame.drop(columns=['target_hour_utc', 'coord_lat', 'coord_lon'])
-    frame['weather_code'] = frame['weather_code'].astype('int16')
+    frame = frame.drop(columns=['target_hour_utc', 'coord_lat', 'coord_lon', 'latitude', 'longitude'])
     frame['is_precipitation'] = (frame['precipitation'] > 0).astype('int8')
-    frame['borough'] = frame['borough'].astype('string')
 
     all_features = CATEGORICAL_V2 + NUMERIC_V2
-    non_num_cats = {'borough'}
-    num_check_cols = [c for c in all_features if c not in non_num_cats]
-    frame['history_ready'] = frame[num_check_cols].notna().all(axis=1) & frame['borough'].notna()
+    frame['history_ready'] = frame[all_features].notna().all(axis=1)
     frame['sample_usable'] = frame['history_ready'] & frame['pickup_count'].notna()
 
     return frame[OUTPUT_COLUMNS_V2].copy()
@@ -293,15 +309,12 @@ def run_build_v2(project_root, output_dir, v1_split_dir=None, step3_dir=None):
         'categorical_features': CATEGORICAL_V2,
         'numeric_features': NUMERIC_V2,
         'feature_groups': FEATURE_GROUPS_V2,
+        'removed_noisy_features': REMOVED_NOISY_FEATURES,
         'forbidden_features': ['pickup_count', 'quality_flag', 'history_ready', 'sample_usable', 'service_type', 'target_hour'],
         'holiday_dates_2023': sorted(d.isoformat() for d in HOLIDAY_DATES_2023),
         'rush_hours_weekday_non_holiday': sorted(RUSH_HOURS),
-        'cyclical_definition': {
-            'hour_sin_cos': 'sin/cos(2 * pi * hour / 24)',
-            'dow_sin_cos': 'sin/cos(2 * pi * day_of_week / 7)',
-        },
-        'lag_definition': 'lag_k = pickup_count k elapsed hours before target_hour',
-        'rolling_definition': 'rolling_mean_w and rolling_std_24 computed on shift(1) series (strictly past <= t-1); note rolling_mean_1 == lag_1',
+        'lag_definition': 'lag_k (k in {1,2,24,168}) = pickup_count k elapsed hours before target_hour',
+        'rolling_definition': 'rolling_mean_24 and rolling_std_24 computed on shift(1) series (strictly past <= t-1)',
         'weather_note': 'Hourly meteorological features aligned by UTC timestamp from nyc_zone_weather_2023.csv; assumes short-term weather nowcast/forecast at start of hour t',
         'external_sources': {
             'coordinates_csv': str(coords_path.name),
