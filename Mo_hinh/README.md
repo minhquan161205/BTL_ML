@@ -19,3 +19,7 @@ Không dùng test để chọn tham số hoặc đặc trưng. Không đổi c�
 Kết quả chính ở Ket_qua; thử giao diện ở Thu_chay. Mỗi lần có run_id mới, manifest ghi cấu hình, hash đầu vào, kích thước CV và trạng thái. Nếu status=failed không dùng kết quả dở dang. n_jobs=1 mặc định để tránh quá tải RAM; chỉ tăng sau khi kiểm tra tài nguyên.
 
 Mỗi run tự lưu run_configuration.json và Ma_nguon_lan_chay/ để giữ grid đầy đủ, tham số estimator, phiên bản thư viện và bản sao code đã chạy. Không thay đổi code/dữ liệu khi một lần chạy đang hoạt động.
+
+## So sánh các bản cơ bản
+
+[Bảng và biểu đồ bốn thuật toán cơ bản](So_sanh_co_ban/README.md): cùng F1, train tháng 1–4, validation tháng 5. Tách riêng khỏi bảng so sánh các bản mở rộng.

@@ -1,0 +1,30 @@
+[
+  {
+    "service": "yellow",
+    "source": "Chuan_bi_chung\\04_Tao_dac_trung\\Ket_qua_v2\\yellow_features_all_v2.parquet",
+    "context_rows": 36230,
+    "train_rows": 27110,
+    "validation_rows": 7440,
+    "missing_context": 0,
+    "source_start": "2023-01-01 00:00:00-05:00",
+    "source_end": "2023-05-31 23:00:00-04:00",
+    "provenance": "Extracted existing processed F2 columns, not a newly downloaded original weather CSV",
+    "raw_weather_csv_present": false,
+    "coordinates_csv_present": false,
+    "availability": "lag1 represents previous-hour historical weather; actual observation publication delay and original weather vintage are unverified"
+  },
+  {
+    "service": "green",
+    "source": "Chuan_bi_chung\\04_Tao_dac_trung\\Ket_qua_v2\\green_features_all_v2.parquet",
+    "context_rows": 36230,
+    "train_rows": 27110,
+    "validation_rows": 7440,
+    "missing_context": 0,
+    "source_start": "2023-01-01 00:00:00-05:00",
+    "source_end": "2023-05-31 23:00:00-04:00",
+    "provenance": "Extracted existing processed F2 columns, not a newly downloaded original weather CSV",
+    "raw_weather_csv_present": false,
+    "coordinates_csv_present": false,
+    "availability": "lag1 represents previous-hour historical weather; actual observation publication delay and original weather vintage are unverified"
+  }
+]

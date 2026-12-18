@@ -1,0 +1,19 @@
+{
+  "chosen": {
+    "variant": "R2_F1_only",
+    "raw_features": 9,
+    "derived_features": 0,
+    "encoded_columns": 18,
+    "shared_for": [
+      "yellow",
+      "green"
+    ]
+  },
+  "rule": "User selects simpler F1-only representation after CV and May ablation; retain all prior hyperparameters",
+  "selection_data": "CV within Jan-Apr and May validation; no June score used for this choice",
+  "evidence": [
+    "F1_ablation_results.csv",
+    "F1_ablation_summary.csv"
+  ],
+  "historical_family_search": "historical_joint_choice_34_columns.json"
+}

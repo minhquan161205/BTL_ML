@@ -1,0 +1,416 @@
+{
+  "status": "completed",
+  "test_opened": false,
+  "historical_test_already_seen": true,
+  "selection": "CV MAE within version; May MAE across versions; balanced <=1% from best May then lowest tier then leaves",
+  "validation_is_adaptive_development": true,
+  "balanced_tolerance": 0.01,
+  "source_sha256": {
+    "Mo_hinh\\03_Decision_Tree\\experiment_single_tree_round3.py": "3dcc7a97210f9830fe28ab3931b4cc810ea0e6c49f7992ee548a034aaddbeb7e",
+    "Mo_hinh\\03_Decision_Tree\\single_tree_extensions.py": "1b056256ad5db0869bb868ce331fbbe9eca466f84581134c379d4ea508a4454c",
+    "Mo_hinh\\03_Decision_Tree\\single_tree_round2.py": "dda9a0c484201b6e43d9fee4478c6174c153332b7b5cb06995d9aca7f3b5cb5a",
+    "Mo_hinh\\03_Decision_Tree\\single_tree_round3.py": "e76fa9f55ffc349881b7c3752265ea7c8c96705d0317eeeeca41189385652f5f",
+    "Chuan_bi_chung\\05_Chia_tap_va_tien_xu_ly\\split_data.py": "5c8221f854616f16662cd320e7cf017f106a95e406310ec618cc3d65ddae3ced",
+    "Chuan_bi_chung\\05_Chia_tap_va_tien_xu_ly\\Ket_qua\\feature_schema.json": "e9eeee0bb231916c8cb1e0553b37b302f271da687f35b0bac9805991f1f42e26",
+    "Chuan_bi_chung\\06_Baseline_va_danh_gia\\evaluation.py": "6f8cb569e5b8fa23830204279390093e5a031716d2ff61feeedfcc5fd44d3101",
+    "Chuan_bi_chung\\05_Chia_tap_va_tien_xu_ly\\Ket_qua\\Yellow\\01_Train\\yellow_train.parquet": "a92dcd003a6aee28c0223b5130d695968e5b8102515c70e1b1564ae29cc754fc",
+    "Chuan_bi_chung\\05_Chia_tap_va_tien_xu_ly\\Ket_qua\\Yellow\\02_Validation\\yellow_validation.parquet": "ac39eb6c8eb42bd4f2a4320795c518f2a9b416ed7da7338792757356706ac927",
+    "Chuan_bi_chung\\05_Chia_tap_va_tien_xu_ly\\Ket_qua\\Green\\01_Train\\green_train.parquet": "99d0949d5a576e1baba5118b7bc2c23dc02ea4b24bb14830c04cd84daf3ba5eb",
+    "Chuan_bi_chung\\05_Chia_tap_va_tien_xu_ly\\Ket_qua\\Green\\02_Validation\\green_validation.parquet": "b650f5b2bfec100539d65efba2bdeb5498ed80205717ccf36d52e32d54b13d78"
+  },
+  "specifications": [
+    [
+      "T0_V9_reference",
+      4,
+      {},
+      {
+        "max_depth": [
+          8,
+          10
+        ],
+        "min_samples_leaf": [
+          40
+        ]
+      }
+    ],
+    [
+      "T1_R2_reference",
+      4,
+      {
+        "leaf_prior": 60.0
+      },
+      {
+        "max_depth": [
+          10,
+          12
+        ],
+        "min_samples_leaf": [
+          50
+        ]
+      }
+    ],
+    [
+      "T2_rolling_reference",
+      4,
+      {
+        "baseline_weights": [
+          0.4,
+          0.2,
+          0.2,
+          0.2
+        ]
+      },
+      {
+        "max_depth": [
+          8
+        ],
+        "min_samples_leaf": [
+          50
+        ]
+      }
+    ],
+    [
+      "T3_short_history",
+      6,
+      {
+        "history": "short"
+      },
+      {
+        "max_depth": [
+          8,
+          10,
+          12
+        ],
+        "min_samples_leaf": [
+          30,
+          60
+        ]
+      }
+    ],
+    [
+      "T4_weekly_history",
+      6,
+      {
+        "history": "weekly"
+      },
+      {
+        "max_depth": [
+          8,
+          10,
+          12
+        ],
+        "min_samples_leaf": [
+          30,
+          60
+        ],
+        "profile_mix": [
+          0.0,
+          0.5,
+          1.0
+        ]
+      }
+    ],
+    [
+      "T5_full_history",
+      7,
+      {
+        "history": "full"
+      },
+      {
+        "max_depth": [
+          8,
+          10,
+          12
+        ],
+        "min_samples_leaf": [
+          30,
+          60
+        ],
+        "profile_mix": [
+          0.0,
+          0.5
+        ]
+      }
+    ],
+    [
+      "T6_zone_normalization",
+      5,
+      {},
+      {
+        "max_depth": [
+          8,
+          10,
+          12
+        ],
+        "min_samples_leaf": [
+          30,
+          60
+        ],
+        "zone_mode": [
+          "features",
+          "target",
+          "both"
+        ]
+      }
+    ],
+    [
+      "T7_honest_tree",
+      5,
+      {},
+      {
+        "max_depth": [
+          8,
+          10,
+          12
+        ],
+        "min_samples_leaf": [
+          30,
+          60
+        ],
+        "honest_fraction": [
+          0.15,
+          0.25,
+          0.35
+        ]
+      }
+    ],
+    [
+      "T8_monotone_direct",
+      3,
+      {
+        "direct": true
+      },
+      {
+        "max_depth": [
+          8,
+          10,
+          12
+        ],
+        "min_samples_leaf": [
+          30,
+          60
+        ],
+        "monotone": [
+          "lag1",
+          "all_lags"
+        ],
+        "power": [
+          0.5,
+          1.0
+        ]
+      }
+    ],
+    [
+      "T9_history_zone",
+      7,
+      {
+        "history": "full",
+        "zone_mode": "both",
+        "profile_mix": 0.5
+      },
+      {
+        "max_depth": [
+          8,
+          10,
+          12
+        ],
+        "min_samples_leaf": [
+          30,
+          60
+        ]
+      }
+    ],
+    [
+      "T10_honest_history",
+      7,
+      {
+        "history": "short"
+      },
+      {
+        "max_depth": [
+          8,
+          10,
+          12
+        ],
+        "min_samples_leaf": [
+          30,
+          60
+        ],
+        "honest_fraction": [
+          0.15,
+          0.25
+        ]
+      }
+    ],
+    [
+      "T11_direct_history",
+      6,
+      {
+        "history": "full",
+        "direct": true
+      },
+      {
+        "max_depth": [
+          8,
+          10,
+          12
+        ],
+        "min_samples_leaf": [
+          30,
+          60
+        ],
+        "power": [
+          0.5,
+          1.0
+        ]
+      }
+    ],
+    [
+      "T12_honest_leaf_prior",
+      5,
+      {
+        "honest_fraction": 0.25
+      },
+      {
+        "max_depth": [
+          8,
+          10,
+          12
+        ],
+        "min_samples_leaf": [
+          30,
+          60
+        ],
+        "honest_prior": [
+          0.0,
+          20.0,
+          60.0
+        ]
+      }
+    ]
+  ],
+  "packages": {
+    "numpy": "2.4.2",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.8.0",
+    "joblib": "1.5.3"
+  },
+  "artifact_sha256": {
+    "accuracy_complexity.png": "8fbaf39c75703dd36d9771a606648dff88aa872f9e91456464979fa2eb2d51f8",
+    "all_completed_rounds.csv": "fd93f46f748ce7332c1d51d2e0bf4d2a48e4fb8b3dd35eba82e0d66e21937199",
+    "comparison.csv": "3453633787120061f2e4166fe865bd747e47dbde956d2ee52e8a79c2fbeb66a9",
+    "comparison.png": "6f916408ca640c74735279df82eee1226458a7f65ba456793529b74053b1cf27",
+    "cv_all.csv": "ceae8d3b2239c2996004ac18ee2bb452eabccc58e6d7ac79832be835059af7d5",
+    "global_recommendation.png": "34d07021abb94335350292806c248b0f1fcefed526e7e304af1bb5a0e3d7f926",
+    "global_selection.json": "9271d11a6365ea96d526b1146602cb474e22a4b87b3ba5f552df0cd74dcda8a8",
+    "green_cv_locked.json": "aeb4ce0c86f2297cdafea4d2dd9e8e668a28864e143c28e531f7e38041e82666",
+    "green_top5_new.csv": "83d4e0f0fb09bb7e17552a02c950d188cb9836dc0ad7293f3474232d9700f581",
+    "README.md": "16c0997f29acccadd5054a2e6ca9403af315ffba8c4aef4e741eec792a4262d3",
+    "selection.json": "4021afd5b7caa6747b6f46c9d0dca315fd96c7b56639b17f8c192e23eff2db32",
+    "yellow_cv_locked.json": "61a451890bb88153aa4d6f638c3ac430756dffbc29ab5ee0a2ff97977b98fb87",
+    "yellow_top5_new.csv": "661dec01ee7c523f9226fde18e7e4916d5e82fb7434b32754dae41404f4c5ebc",
+    "source\\experiment_single_tree_round3.py": "3dcc7a97210f9830fe28ab3931b4cc810ea0e6c49f7992ee548a034aaddbeb7e",
+    "source\\single_tree_extensions.py": "1b056256ad5db0869bb868ce331fbbe9eca466f84581134c379d4ea508a4454c",
+    "source\\single_tree_round2.py": "dda9a0c484201b6e43d9fee4478c6174c153332b7b5cb06995d9aca7f3b5cb5a",
+    "source\\single_tree_round3.py": "e76fa9f55ffc349881b7c3752265ea7c8c96705d0317eeeeca41189385652f5f",
+    "source\\test_single_tree_extensions.py": "e2934af49b07b366d83d68747b08be5cd1c9d89a765c2adaa300b30af6032794",
+    "source\\test_single_tree_round2.py": "729a12987154468b4a5ef2f84787223127b4da61f050c8b936a3ef324e874b2d",
+    "source\\test_single_tree_round3.py": "9460e64ce3d81d501cf46f159b29a3b27f996e6068dcdd5f76880ada98817468",
+    "source\\verify_single_tree_round3.py": "76cb0357be6e206e794b7099601257c98786792e646a9a0359b23887b3c60937",
+    "yellow\\T0_V9_reference\\metrics.json": "0c0df194a93aab38c23ca55ee5a9410060cdeaa9309baa8455c83ad665987b67",
+    "yellow\\T0_V9_reference\\pipeline.joblib": "4405a354b2f5f12c60d4627529aaa6bb3b760b69a0a99d39de13fb5f3023f3b0",
+    "yellow\\T0_V9_reference\\validation_predictions.parquet": "38d876fcc6a487fbce02b71193a7d9f8161c3444b1da3ce5d4cc0480616b2e63",
+    "yellow\\T10_honest_history\\metrics.json": "79103e1c68c6a3d7d68bb9c6bb98b5f5689ddd8cba329c1e3628510bff864dcc",
+    "yellow\\T10_honest_history\\pipeline.joblib": "7bea102bca5bcbdbb09c1cf42699577bd23ceba680fab8765bb883992fd28281",
+    "yellow\\T10_honest_history\\validation_predictions.parquet": "3619d31d6e28d12dcaf9e43c3048dd9d041a6d816317351c692658169dd96eb4",
+    "yellow\\T11_direct_history\\metrics.json": "b4ef1ca6b1b701fcf9934ff30b1716542375c5858de005bc020169f4475d5608",
+    "yellow\\T11_direct_history\\pipeline.joblib": "1b12d1ce4aeb39d4bd5d3530943129c8fd1dc6adbe9f69aed9b1eb37d29dec49",
+    "yellow\\T11_direct_history\\validation_predictions.parquet": "b60c3cabe19ecdbb993cb1aa23748a0b7529f806196f87e73ceae31fdffcc93c",
+    "yellow\\T12_honest_leaf_prior\\metrics.json": "ddbb6e594374870cc0070f2e55c1c79af1951318afaa6f078fc82f44a35cba55",
+    "yellow\\T12_honest_leaf_prior\\pipeline.joblib": "f5de7b9da876bba4bb4a5f4db90ea3770ada7c88e94da0af8bf59ead9a459e67",
+    "yellow\\T12_honest_leaf_prior\\validation_predictions.parquet": "0cb955abdf7c4bccc84862250db275a21e215133e6732c32170e7e902c643e38",
+    "yellow\\T1_R2_reference\\metrics.json": "21d47f00606ce73d66da9fe33251fdeaa2440c7486b4806e23ba68d941936e88",
+    "yellow\\T1_R2_reference\\pipeline.joblib": "51a1c0024c8aafcb4dddabc7476438157e9ba76d95ce0659df66deb2ac21e7d0",
+    "yellow\\T1_R2_reference\\validation_predictions.parquet": "e240952b95a89dd5ba80834d6906b537bb12175c7d24a2209f9b50156c68ed2a",
+    "yellow\\T2_rolling_reference\\metrics.json": "4c239024125f68ab9587f67a1f3ff6ca914c1e7c0d5eb77d9dfff33f86d34b3c",
+    "yellow\\T2_rolling_reference\\pipeline.joblib": "9c6fe0b21feadd5d616c4c1615f5b2e525a549e75f2e2f18dbae5ed1cffe77ab",
+    "yellow\\T2_rolling_reference\\validation_predictions.parquet": "88f9422a755505e7609f1ee0da1368a4e13364bd04aacae12a97b444af868b59",
+    "yellow\\T3_short_history\\metrics.json": "f22359091923169cc38f1c273415cee46c6f623fc1ee217dff5c5755360ea0d0",
+    "yellow\\T3_short_history\\pipeline.joblib": "de44b9a0067bddbd4f4a2c450ade9c92a22fa0783eb4e0cdaba168dbd06ca3ee",
+    "yellow\\T3_short_history\\validation_predictions.parquet": "56a978f819a2eb0b7afa24630893b284854cfd99355e13c22d00c8e76349f562",
+    "yellow\\T4_weekly_history\\metrics.json": "9668faf0d6c0b6b8bffea7f96e6a245303fbdc781d4672fe02f531f0131e0af0",
+    "yellow\\T4_weekly_history\\pipeline.joblib": "27ba298ad83fba8461ec307853c21b27098894bbedda94a81cde7ab52385d39c",
+    "yellow\\T4_weekly_history\\validation_predictions.parquet": "3e7adc78da689a5490970405c40ff71023d1aa7789f050bf2603b79ed951f4f5",
+    "yellow\\T5_full_history\\metrics.json": "3cf73ca7b828a119d0d32d69bf3565d8433bcb1127bdc22ec93b77a367d76b75",
+    "yellow\\T5_full_history\\pipeline.joblib": "acbeeb374720dc510bcb99294e659b84f631f6c7cc865c6f4fe97362bce2f0b1",
+    "yellow\\T5_full_history\\validation_predictions.parquet": "f138c9639cb288e8fdee43de81d0ea0756ae8196fdfdb362028523c9dff443c8",
+    "yellow\\T6_zone_normalization\\metrics.json": "bf6dc75fdefc62c653107b88749d3876991be439cd1d6cbc6a8a3ca21c5cf46b",
+    "yellow\\T6_zone_normalization\\pipeline.joblib": "9c1059ce77750fca52d8ef4fc300f14b11a6f9467cc9d445e6c93337692ad364",
+    "yellow\\T6_zone_normalization\\validation_predictions.parquet": "6ac492e87cb698a34a51a28e6fb96855a6f5077dc07f8b85a7754dc1a4787992",
+    "yellow\\T7_honest_tree\\metrics.json": "5e94d12e8ea62ab874ab9cab8100b35adfe9ace6f5d2b6c776a5cfefd6551fb0",
+    "yellow\\T7_honest_tree\\pipeline.joblib": "f5de7b9da876bba4bb4a5f4db90ea3770ada7c88e94da0af8bf59ead9a459e67",
+    "yellow\\T7_honest_tree\\validation_predictions.parquet": "a6b35c803e6f6f271582c8372ea711f59a95a894f326663ea5b9b7a82202cd79",
+    "yellow\\T8_monotone_direct\\metrics.json": "b9e130bd07dd1e419ee395039c0f668fda0273d1748fba3f086985a232c74e13",
+    "yellow\\T8_monotone_direct\\pipeline.joblib": "60ca3b87caf5fcfb374d5d54f6ce76a8a8533e1f00d9eb2564871505e51f88e3",
+    "yellow\\T8_monotone_direct\\validation_predictions.parquet": "149c5178f4c9f856ca7bfb875fba193c9412e5c37f12e5182dc3248aab791052",
+    "yellow\\T9_history_zone\\metrics.json": "78f0863c0171e028e4241a60da4b335d19496c56c5f2d33043b25d99c3fa6594",
+    "yellow\\T9_history_zone\\pipeline.joblib": "c4ca627fdc2c4e9e2689e36fb088680cfb938c2b03391c2a3a79ece2b8587307",
+    "yellow\\T9_history_zone\\validation_predictions.parquet": "e0a25600f4f6bb0f3d15ab3ce3956eab0ed6417f3b0001a1cbf1641a3c58617f",
+    "green\\T0_V9_reference\\metrics.json": "bcee6f6b98c25c3158a9290ac2242fd0749bd0f86599f36a7c3d7bbaf2c50a89",
+    "green\\T0_V9_reference\\pipeline.joblib": "f8113bc16eef6eb02f92adc992a060fd5ee657d6d3811664b53a1f3720dd26cc",
+    "green\\T0_V9_reference\\validation_predictions.parquet": "db7382ec2c85be47f758d40186be949e9ff3abb095b71af160a916da1a533d2f",
+    "green\\T10_honest_history\\metrics.json": "795406b6aa85737fecb847aea2de8b0a03dad602657067c49e3030b078b3c278",
+    "green\\T10_honest_history\\pipeline.joblib": "efa97e643875438a372a9e1aae96fd2c4f08cff5561d833909ddd1576e010ee2",
+    "green\\T10_honest_history\\validation_predictions.parquet": "fc3aa81858a89543cc5c1077e9e25a5c5e926703580c037089434a08d24327a6",
+    "green\\T11_direct_history\\metrics.json": "daa11fd20130952dad63c448147bf7eadc211c1859e1f3902b0c014148d2ed4a",
+    "green\\T11_direct_history\\pipeline.joblib": "d2b049f4fa17593f631f3fe8af3d9f9090f9b73cbb976af538a057301291cc67",
+    "green\\T11_direct_history\\validation_predictions.parquet": "7d28fe5d4565f13eb9263a97f47481eab2961cb42afa9d62478d52bcf326c792",
+    "green\\T12_honest_leaf_prior\\metrics.json": "ec762a0af18fe76efc3c3e2891f8cf7040b6372eead9d3b531a7932e53609c04",
+    "green\\T12_honest_leaf_prior\\pipeline.joblib": "d5a9769484b0109cad663e70eba7dee1a3bdfa96e9d30fdd74e301f012a1a638",
+    "green\\T12_honest_leaf_prior\\validation_predictions.parquet": "e8b2a23405b3c5a17c8d83c781038c52a4129d7db4ecb82b9437ebe4d7e44ca2",
+    "green\\T1_R2_reference\\metrics.json": "2d17d33b301f49ac7a6b99c882816d3376aa3e61fee15b2032a9434cf69c89a3",
+    "green\\T1_R2_reference\\pipeline.joblib": "d980625453179983991af5f67476b243875f48de5badde4b9edbd705d6654f5b",
+    "green\\T1_R2_reference\\validation_predictions.parquet": "6365267296968fcb90213db3e5469b30faea5ca01e93254ebdb44fcda0aad8b5",
+    "green\\T2_rolling_reference\\metrics.json": "09c1a1cc2e65a0ac30ef69d4f78d48eb53b59c5ae93df186c8725e6818cc3361",
+    "green\\T2_rolling_reference\\pipeline.joblib": "96dec958ea85ff5f64c82af818a5fbc341f282f91f45f001cbbbf4fff3d43781",
+    "green\\T2_rolling_reference\\validation_predictions.parquet": "6845288bc18c5025fb274a8e0ef9edabcd1c565263ba320969bfcd6a1f0cefb7",
+    "green\\T3_short_history\\metrics.json": "cfb9f61c99b0e6482e3c06fdeb2ea8c0076908b1d5684e949c3a87c2070650d4",
+    "green\\T3_short_history\\pipeline.joblib": "bb8b5fe93dcc1a3f2e84cac9c018fa6b6374cd2b60f188951cda8746bd595e0d",
+    "green\\T3_short_history\\validation_predictions.parquet": "f91813f9b57b00be04235924a7e7921bc98f5ae9498f3302db69a9f388fda7a6",
+    "green\\T4_weekly_history\\metrics.json": "c10f2e7fa251c8da889bb7b502a996180a97533e449f149c915c70c24c76d8ad",
+    "green\\T4_weekly_history\\pipeline.joblib": "46658cfe422a966175e607a31f27fdd4e1ffe4fc80e604b204e92b1722866877",
+    "green\\T4_weekly_history\\validation_predictions.parquet": "2988687992adca746c9d076e007050e3ff1fcd6f4fa3c1f2db96bca7147f51e2",
+    "green\\T5_full_history\\metrics.json": "e66c52b7ad02b40c1f38be544a02706092ed7ec7e0b89cfad1d4546bb78ceb4e",
+    "green\\T5_full_history\\pipeline.joblib": "01d865478594efe2455f283b460cbc93b6f091bc9d0fd517d1e7e81c7e464a3e",
+    "green\\T5_full_history\\validation_predictions.parquet": "8ab281d1a8d1411abc8d8161e6ccf6c79262b33cfc7b7d25afaf7051c1bb63c4",
+    "green\\T6_zone_normalization\\metrics.json": "84a6cfae3abf3c8a2bca0e89523ae5bf1cdbf42fa1adc0e6c34cefbde56ade04",
+    "green\\T6_zone_normalization\\pipeline.joblib": "d629e8e64ea80056bde2c911a98943aa665b3bdfbb958a01de487b99c7ef0fa4",
+    "green\\T6_zone_normalization\\validation_predictions.parquet": "3aaf2fa529a048840c5f91942276c7bbdcbd8945ab1fa7bdfa2ed3e9292983ac",
+    "green\\T7_honest_tree\\metrics.json": "73d29a0c5e6e5d720541d80dd6f93b105a313312f9f8ad0da705f078a8e56b9b",
+    "green\\T7_honest_tree\\pipeline.joblib": "aedc616c84e123e4a1b741345961662f2fb5362f8617de3db6663c8f379afaf7",
+    "green\\T7_honest_tree\\validation_predictions.parquet": "36c704f6cc1f89f8d3ca2251e0bf3f11a289eee3462aaeafba37c01fd341e62f",
+    "green\\T8_monotone_direct\\metrics.json": "a65180d1c4a7bd429d0f667dc9956680aea9eefb1972851859d0a6f08fd0168d",
+    "green\\T8_monotone_direct\\pipeline.joblib": "afb759977cc14ef32c35282df7223294a6b912bf48fe4f1516a5f6b263285de5",
+    "green\\T8_monotone_direct\\validation_predictions.parquet": "a76b9f71409e3e21f64ea3fd3eca3523b1f3003dbb28a79d22075f6c7c043e56",
+    "green\\T9_history_zone\\metrics.json": "2f12e9699a17c09526f76e25afb70bde914f676c8717a059dee37096eb79e10a",
+    "green\\T9_history_zone\\pipeline.joblib": "cd104ee308a97c6fb79d9a8fbb5cdd3097949fdca90ce718f1bdeb934200345b",
+    "green\\T9_history_zone\\validation_predictions.parquet": "81b0adc93baf6c35dfcecd2fb08f116e5ace2fe83496f613390173058e7a0249"
+  },
+  "n_versions": 13,
+  "n_candidates": 298,
+  "n_cv_fits": 894,
+  "saved_models": 26,
+  "selected": {
+    "yellow": "T0_V9_reference",
+    "green": "T4_weekly_history"
+  },
+  "verification": {
+    "status": "passed",
+    "models": 26,
+    "unit_tests": 12,
+    "old_rounds_unchanged": true,
+    "reference_metrics_match": true,
+    "no_june_read": true
+  },
+  "global_selection_scope": "global_selection.json covers rounds 1-3; selection.json covers this run only"
+}

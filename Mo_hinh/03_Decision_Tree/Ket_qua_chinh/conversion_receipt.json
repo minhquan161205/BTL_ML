@@ -1,0 +1,50 @@
+{
+  "yellow": {
+    "training": "refit fixed R2 on Jan-Apr only; original F1, no derived columns; May verified against pre-existing ablation",
+    "R2_sha256": "042868fded60b9946d264ca38c95e555f40011705c8a26181150aca70a85811f",
+    "original_sha256": "b6e0f5bd51ec8b314d764600da94d3ee68cc60d5338ccf23d524c16691b4972e",
+    "previous_34_column_R2_sha256": "150d659dc6ecb958696135386da5a2b4812767c3619c5cbe59e623ad222caf38",
+    "train_sha256": "a92dcd003a6aee28c0223b5130d695968e5b8102515c70e1b1564ae29cc754fc",
+    "validation_sha256": "ac39eb6c8eb42bd4f2a4320795c518f2a9b416ed7da7338792757356706ac927",
+    "estimator_source_sha256": "b6f0dd947e967fced54aeecbd1f266a12dcc58bce5953f48c2e8193647efaf61",
+    "train_rows": 27110,
+    "raw_columns": 9,
+    "encoded_columns": 18,
+    "params": {
+      "leaf_prior": 60.0,
+      "max_depth": 12,
+      "min_samples_leaf": 50
+    },
+    "May_metrics": {
+      "n_samples": 7440,
+      "MAE": 22.616167277164713,
+      "RMSE": 34.171298761886526,
+      "mean_error": 0.07905960915643842,
+      "zero_target_fraction": 0.008333333333333333
+    }
+  },
+  "green": {
+    "training": "refit fixed R2 on Jan-Apr only; original F1, no derived columns; May verified against pre-existing ablation",
+    "R2_sha256": "60201d3ee40cdec9aeebe845f4311d0a9b5be1510fa00afcd4491fba28f196ae",
+    "original_sha256": "b5b1451fd1d7e857e61b54412adc8919b8500b0c9dcfab99a25e35dff1487945",
+    "previous_34_column_R2_sha256": "8ec460c4a200ee601b4840471e3e9363345bf1c77e9dbb35757c48dd0b2e961b",
+    "train_sha256": "99d0949d5a576e1baba5118b7bc2c23dc02ea4b24bb14830c04cd84daf3ba5eb",
+    "validation_sha256": "b650f5b2bfec100539d65efba2bdeb5498ed80205717ccf36d52e32d54b13d78",
+    "estimator_source_sha256": "b6f0dd947e967fced54aeecbd1f266a12dcc58bce5953f48c2e8193647efaf61",
+    "train_rows": 27110,
+    "raw_columns": 9,
+    "encoded_columns": 18,
+    "params": {
+      "leaf_prior": 60.0,
+      "max_depth": 10,
+      "min_samples_leaf": 50
+    },
+    "May_metrics": {
+      "n_samples": 7440,
+      "MAE": 1.9394928264658877,
+      "RMSE": 3.065241894095946,
+      "mean_error": -0.17509204940765696,
+      "zero_target_fraction": 0.210752688172043
+    }
+  }
+}

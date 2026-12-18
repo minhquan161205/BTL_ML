@@ -1,0 +1,12 @@
+{
+  "best_observed_shared_May": {
+    "variant": "D_calendar",
+    "label": "+ Ngày lễ, cao điểm",
+    "diagnostic": false,
+    "CV_MAE_change_pct": -0.28501541670314934,
+    "May_MAE_change_pct": -0.19302454064436536
+  },
+  "note": "Descriptive result among these fixed-feature experiments, not proof of global optimality; no production replacement",
+  "production_still": "A_F1 in Ket_qua_chinh",
+  "June_scored": false
+}

@@ -1,0 +1,20 @@
+{
+  "chosen": {
+    "run": "round2_20261218T112441Z_382d1506",
+    "variant": "R2_leaf_shrinkage",
+    "tier": 4,
+    "joint_normalized_MAE": 0.7686163276128699,
+    "yellow_MAE": 22.89655581579149,
+    "green_MAE": 1.932610699274434
+  },
+  "best_score": {
+    "run": "round3_20261218T115851Z_ed210f7b",
+    "variant": "T5_full_history",
+    "tier": 7,
+    "joint_normalized_MAE": 0.7668878781703793,
+    "yellow_MAE": 23.283453037352007,
+    "green_MAE": 1.89354535568488
+  },
+  "rule": "equal-weight mean of dataset MAE / dataset lag168 baseline MAE; within 1% of best then simpler tier",
+  "scope": "adaptive validation May; within January-June project scope"
+}

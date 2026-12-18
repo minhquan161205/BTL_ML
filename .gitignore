@@ -2,6 +2,7 @@
 /*
 !/.gitignore
 !/README.md
+!/RA_SOAT_HE_THONG.md
 !/requirements.txt
 !/Chuan_bi_chung/
 !/Mo_hinh/
@@ -45,7 +46,14 @@ Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/Ket_qua/*.md
 Chuan_bi_chung/06_Baseline_va_danh_gia/Ket_qua/*
 !Chuan_bi_chung/06_Baseline_va_danh_gia/Ket_qua/selected_baseline.json
 
-# Không đưa kết quả huấn luyện/chạy thử lên
-Mo_hinh/**/Ket_qua/
-Mo_hinh/**/Ket_qua_v2/
+# Chỉ bỏ qua lượt chạy thử và thí nghiệm cũ; giữ kết quả chính.
 Mo_hinh/**/Thu_chay/
+Mo_hinh/**/Thu_nghiem_mot_cay/
+
+# Cho phép mô hình, báo cáo và hash trong các thư mục kết quả của cả 4 thuật toán.
+# Áp dụng cả Ket_qua, Ket_qua_v2, Ket_qua_chinh, Ket_qua_tai_lap và rf_v2/Ket_qua.
+!Mo_hinh/0[1-4]_*/**/Ket_qua*/**/*.joblib
+!Mo_hinh/0[1-4]_*/**/Ket_qua*/**/*.pdf
+!Mo_hinh/0[1-4]_*/**/Ket_qua*/**/*.sha256
+!Mo_hinh/0[1-4]_*/**/Ket_qua*/**/Bao_cao*.md
+!Mo_hinh/0[1-4]_*/**/Ket_qua*/**/HUONG_DAN_BAN_GIAO.md

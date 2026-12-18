@@ -1,16 +1,10 @@
 # BTL ML — Dự báo lượt đón taxi theo khu vực và thời gian
 
+Tình trạng hiện tại và phần đã dọn: [RA_SOAT_HE_THONG.md](RA_SOAT_HE_THONG.md).
+
 Dự báo số lượt đón trong giờ tiếp theo của từng vùng, huấn luyện riêng trên NYC Yellow và Green Taxi tháng 1–6/2023. Bốn mô hình: Linear Regression, Ridge, Decision Tree, Random Forest. Mỗi thành viên đọc README của thuật toán mình phụ trách.
 
 ## Bắt đầu
-
-### Huấn luyện bằng notebook
-
-1. Từ thư mục gốc, chạy `python -m pip install -r requirements.txt` trong môi trường Python của dự án.
-2. Mở [Mo_hinh/ensemble/train.ipynb](Mo_hinh/ensemble/train.ipynb) trong VS Code hoặc Jupyter và chọn kernel của môi trường vừa cài.
-3. Chọn **Run All** để huấn luyện riêng cho Yellow và Green. Notebook so sánh Random Forest V2, Linear V2 và boosting, rồi chọn trọng số theo MAE trung bình trên ba fold thời gian của tháng 1–4. Tháng 5 dùng để đánh giá. Tập test tháng 6 được giữ riêng.
-
-Notebook đọc dữ liệu bước 5 đã có trong repo. Mỗi lượt chạy lưu mô hình, bảng so sánh, dự báo và kết quả CV trong `Mo_hinh/ensemble/Ket_qua/<dịch vụ>/<mã lượt chạy>/`. Tệp `pipeline.joblib` lưu mô hình kết hợp theo CV. Tệp `best_validation.json` chỉ đến phương án có MAE thấp nhất trong bốn phương án trên tháng 5. Khi dự báo, cần đủ dữ liệu từng giờ đã quan sát từ cuối train đến thời điểm dự báo.
 
 ### Huấn luyện bằng dòng lệnh
 
@@ -61,11 +55,21 @@ Mo_hinh/
 
 Các bước trong `Chuan_bi_chung/` chạy theo thứ tự số. Bước 5 có sẵn hai bộ dữ liệu, mỗi bộ gồm 18 tệp Parquet chia theo dịch vụ, tập dữ liệu và fold. Bốn mô hình gốc và Random Forest V2 dùng `Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/Ket_qua/`. Linear Regression V2 dùng `Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/Ket_qua_v2/`.
 
-Mỗi mô hình lưu kết quả chính trong `Ket_qua/` và kết quả chạy thử trong `Thu_chay/` cạnh tệp huấn luyện. Git bỏ qua cả hai thư mục này trong `Mo_hinh/`. Mã dùng chung nằm ở [Mo_hinh/_dung_chung/training.py](Mo_hinh/_dung_chung/training.py).
+Decision Tree lưu bản cuối trong `Mo_hinh/03_Decision_Tree/Ket_qua_chinh/`. Các mô hình khác lưu kết quả chính trong `Ket_qua/` và kết quả chạy thử trong `Thu_chay/` cạnh tệp huấn luyện. Git bỏ qua cả hai thư mục này trong `Mo_hinh/`. Mã dùng chung nằm ở [Mo_hinh/_dung_chung/training.py](Mo_hinh/_dung_chung/training.py).
 
 ## Quy tắc dữ liệu và đánh giá
 
-Mỗi dịch vụ: train tháng 1–4 có 27.110 mẫu; validation tháng 5 có 7.440 mẫu; test tháng 6 có 7.200 mẫu. CV ba fold mở rộng chỉ trong train. Fit tiền xử lý trong từng fold; không shuffle hoặc tự fit scaler trên validation/test. Dự đoán âm chặn 0, không làm tròn khi tính MAE/RMSE. Dự báo từng bước được dùng lịch sử đã quan sát. Chưa chấm test cuối; chỉ thực hiện sau khi nhóm chốt phương án.
+Mỗi dịch vụ: train tháng 1–4 có 27.110 mẫu; validation tháng 5 có 7.440 mẫu; test tháng 6 có 7.200 mẫu. CV ba fold mở rộng chỉ trong train. Fit tiền xử lý trong từng fold; không shuffle hoặc tự fit scaler trên validation/test. Dự đoán âm chặn 0, không làm tròn khi tính MAE/RMSE. Dự báo từng bước được dùng lịch sử đã quan sát. Giữ nguyên cách chia này trong mọi báo cáo. Decision Tree đã có điểm tháng 6; ghi rõ test đã từng được xem khi diễn giải kết quả.
+
+## Mở rộng tùy chọn: ensemble
+
+1. Từ thư mục gốc, chạy `python -m pip install -r requirements.txt` trong môi trường Python của dự án.
+2. Mở [Mo_hinh/ensemble/train.ipynb](Mo_hinh/ensemble/train.ipynb) trong VS Code hoặc Jupyter và chọn kernel của môi trường vừa cài.
+3. Chọn **Run All** để huấn luyện riêng cho Yellow và Green. Notebook so sánh Random Forest V2, Linear V2 và boosting, rồi chọn trọng số theo MAE trung bình trên ba fold thời gian của tháng 1–4. Tháng 5 dùng để đánh giá. Tập test tháng 6 được giữ riêng.
+
+Notebook đọc dữ liệu bước 5 đã có trong repo. Mỗi lượt chạy lưu mô hình, bảng so sánh, dự báo và kết quả CV trong `Mo_hinh/ensemble/Ket_qua/<dịch vụ>/<mã lượt chạy>/`. Tệp `pipeline.joblib` lưu mô hình kết hợp theo CV. Tệp `best_validation.json` chỉ đến phương án có MAE thấp nhất trong bốn phương án trên tháng 5. Khi dự báo, cần đủ dữ liệu từng giờ đã quan sát từ cuối train đến thời điểm dự báo.
+
+Phần ensemble là thử nghiệm ngoài bốn thuật toán chính, không thay thế kết quả riêng của từng thành viên.
 
 ## Muốn tạo lại từ raw
 
@@ -91,4 +95,4 @@ python Chuan_bi_chung/07_Kiem_tra_va_ban_giao/kiem_tra_ban_giao.py
 python Chuan_bi_chung/07_Kiem_tra_va_ban_giao/kiem_tra_grid_mo_hinh.py
 ```
 
-Unit test dùng dữ liệu giả; kiểm tra bàn giao dùng tập bước 5 và baseline đã có. Các kiểm tra nền tảng từ raw cần tải nguồn và tái tạo đầu ra trước. Kết quả thử ghi Thu_chay; không dùng làm kết quả chính. Phần mở rộng kiến thức ML mới để lấy điểm cộng chưa được chốt.
+Unit test dùng dữ liệu giả; kiểm tra bàn giao dùng tập bước 5 và baseline đã có. Các kiểm tra nền tảng từ raw cần tải nguồn và tái tạo đầu ra trước. Kết quả thử ghi Thu_chay; không dùng làm kết quả chính. Các lượt chạy thử có thể tạo lại bằng --smoke; không cần lưu nhiều bản trùng. Giữ riêng kết quả của bốn thuật toán chính và các thử nghiệm mở rộng.

@@ -1,0 +1,64 @@
+{
+  "status": "frozen_F1_only_before_updated_June_evaluation",
+  "family": "R2_F1_only_shared",
+  "train": "2023-01 through 2023-04 only; do not refit on May/June",
+  "evaluation": {
+    "primary": "MAE",
+    "secondary": "RMSE",
+    "baseline": "lag_168",
+    "development": "May used adaptively",
+    "test": "June previously inspected; report limitation, no further tuning",
+    "mode": "rolling one-hour with observed past history"
+  },
+  "services": {
+    "yellow": {
+      "variant": "R2_F1_only",
+      "params": {
+        "leaf_prior": 60.0,
+        "max_depth": 12,
+        "min_samples_leaf": 50
+      },
+      "source_model": "Mo_hinh/03_Decision_Tree/Ket_qua_chinh/models/yellow_r2.joblib",
+      "original_model": "Mo_hinh\\03_Decision_Tree\\Tong_hop_ket_qua\\01_Ket_qua_chinh\\Yellow\\pipeline.joblib",
+      "original_sha256": "b6e0f5bd51ec8b314d764600da94d3ee68cc60d5338ccf23d524c16691b4972e",
+      "expected_May_MAE": 22.616167277164717,
+      "expected_May_RMSE": 34.171298761886526,
+      "training_method": "fixed parameters, Jan-Apr only, original F1 with zone one-hot"
+    },
+    "green": {
+      "variant": "R2_F1_only",
+      "params": {
+        "leaf_prior": 60.0,
+        "max_depth": 10,
+        "min_samples_leaf": 50
+      },
+      "source_model": "Mo_hinh/03_Decision_Tree/Ket_qua_chinh/models/green_r2.joblib",
+      "original_model": "Mo_hinh\\03_Decision_Tree\\Tong_hop_ket_qua\\01_Ket_qua_chinh\\Green\\pipeline.joblib",
+      "original_sha256": "b5b1451fd1d7e857e61b54412adc8919b8500b0c9dcfab99a25e35dff1487945",
+      "expected_May_MAE": 1.939492826465888,
+      "expected_May_RMSE": 3.065241894095946,
+      "training_method": "fixed parameters, Jan-Apr only, original F1 with zone one-hot"
+    }
+  },
+  "scope_months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "feature_policy": {
+    "raw_features": 9,
+    "derived_features": 0,
+    "zone_encoding": "one-hot",
+    "encoded_columns_per_service": 18
+  },
+  "selection": {
+    "reason": "User chose original F1 after CV/May ablation; simpler representation with small differences",
+    "evidence": "evidence/F1_ablation_summary.csv",
+    "test_used_for_this_change": false,
+    "frozen_utc": "2026-12-18T14:07:05.256484+00:00",
+    "previous_34_column_backup": "outputs/tree_f1_switch_eaec3468/previous_34_column_package.zip"
+  }
+}

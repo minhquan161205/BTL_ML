@@ -1,143 +1,65 @@
-# Decision Tree — công việc của thành viên phụ trách
+# Decision Tree — bản R2 chung
 
-## 1. Bạn cần hoàn thành gì?
+Phương án chính là **R2 dùng F1 gốc cho cả Yellow và Green**, mỗi dataset học một cây CART riêng. Giữ bản gốc để đối chứng. Cấu hình cuối chỉ học từ tháng 1–4/2023, không ghép validation vào train.
 
-Huấn luyện **Decision Tree riêng cho Yellow và Green**, thử tham số bằng CV, đánh giá validation, so baseline và bàn giao đủ code/kết quả/nhận xét. Không làm lại bước 1–6. Chưa chấm test tháng 6.
+Xem [báo cáo tổng hợp](Ket_qua_chinh/BAO_CAO_TONG_HOP.md) và [bảng điểm](Ket_qua_chinh/metrics.csv).
 
-File bạn chỉnh và chạy: **`train_decision_tree.py`** trong thư mục này. Khung đã chạy thử thành công; kết quả chính cần bạn chạy và phân tích.
+| Dataset | Độ sâu | Mẫu tối thiểu/lá | MAE tháng 5 | MAE tháng 6 |
+|---|---:|---:|---:|---:|
+| Yellow | 12 | 50 | 22.616167 | 22.985156 |
+| Green | 10 | 50 | 1.939493 | 1.894822 |
 
-## 2. Đầu vào đã chuẩn bị
+R2 giữ nguyên 9 đặc trưng F1, không tạo thêm biến chênh lệch/tỷ lệ/sin-cos/trung bình. Mã hóa 10 vùng bằng one-hot tạo 18 cột cho cây. Mô hình học phần dư trên thang căn so với mức nền lag cố định, và co giá trị lá về nút cha với prior 60. Vẫn chỉ có một cây; không huấn luyện GBDT hay Forest. Chi tiết công thức nằm trong báo cáo.
 
-Giữ `Mo_hinh/` và `Chuan_bi_chung/` cạnh nhau trong thư mục `BTL`. Không cần raw để train. Dữ liệu đọc tại:
+**Chỉ dùng tháng 1–6/2023:** train tháng 1–4, CV bên trong train, validation tháng 5, test tháng 6. Tháng 6 đã được xem trước trong quá trình thử nghiệm; ghi rõ hạn chế này, không coi là kiểm chứng hoàn toàn độc lập.
 
-```text
-Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/Ket_qua/
-  Yellow/01_Train/yellow_train.parquet
-  Yellow/02_Validation/yellow_validation.parquet
-  Green/01_Train/green_train.parquet
-  Green/02_Validation/green_validation.parquet
-```
-
-| Phần | Nội dung |
+| File/thư mục | Mục đích |
 |---|---|
-| Một mẫu | Một vùng tại đầu giờ dự báo; y đếm lượt đón trong giờ đó |
-| Train | Tháng 1–4/2023, 27.110 mẫu mỗi bộ |
-| Validation | Tháng 5/2023, 7.440 mẫu mỗi bộ |
-| Test — để sau | Tháng 6/2023, 7.200 mẫu mỗi bộ; script này không đọc |
-| Phạm vi | 10 vùng riêng mỗi dịch vụ; hai bộ cùng schema nhưng khác số lượt và có thể khác vùng |
+| `decision_tree_r2.py` | Bộ ước lượng R2 tự chứa và lệnh tái huấn luyện cấu hình cố định |
+| `train_decision_tree.py` | Luồng thuật toán cơ bản theo bộ huấn luyện chung |
+| `finalize_r2.py` | Tổng hợp điểm, ổn định theo tháng/vùng/giờ và biểu đồ |
+| `verify_final.py`, `test_r2_final.py` | Kiểm chứng mô hình, dữ liệu dự đoán, điểm và tính độc lập từng dòng |
+| `Ket_qua_chinh/models/` | Hai mô hình R2 đã khóa và hai cây gốc đối chứng |
+| `Ket_qua_chinh/evidence/` | Bảng thử nghiệm/CV và bằng chứng lựa chọn chung |
 
-X mặc định **F1 gồm 9 cột**:
-
-| Đặc trưng | Ý nghĩa |
-|---|---|
-| zone_id | Mã vùng; là danh mục, không coi là khoảng cách số học |
-| hour, day_of_week, is_weekend | Giờ 0–23; thứ 0=thứ Hai đến 6=Chủ nhật; cờ cuối tuần |
-| lag_1, lag_2, lag_24, lag_168 | Số lượt của vùng cách thời điểm dự báo 1, 2, 24, 168 giờ đã trôi qua |
-| rolling_mean_24 | Trung bình số lượt của 24 giờ trước; không chứa giờ đang dự báo |
-
-Nhãn **y = pickup_count**. Không đưa nhãn, timestamp hoặc cờ quản lý vào X. Tiền xử lý: One-hot 4 cột phân loại, giữ nguyên thang đo 5 cột số; cây không cần StandardScaler. Tiền xử lý chỉ fit trên train của mỗi fold.
-
-## 3. Chạy theo thứ tự
-
-Mở terminal tại **BTL**, không phải bên trong thư mục thuật toán. Dùng môi trường có pandas, numpy, pyarrow, scikit-learn, scipy, joblib, threadpoolctl, tzdata. Phiên bản đã kiểm chứng nằm trong `requirements.txt`; chưa kiểm chứng cài mới trên Colab.
-
-**A. Thử luồng trước:**
+Chạy từ thư mục gốc BTL:
 
 ```powershell
-python Mo_hinh/03_Decision_Tree/train_decision_tree.py --smoke --service yellow
+python -X utf8 Mo_hinh/03_Decision_Tree/verify_final.py
+python -X utf8 -m unittest discover -s Mo_hinh/03_Decision_Tree -p test_r2_final.py -v
+# Tái huấn luyện vào một thư mục chưa tồn tại, không ghi đè mô hình đã khóa:
+python -X utf8 Mo_hinh/03_Decision_Tree/decision_tree_r2.py --output outputs/R2_tai_lap_moi
 ```
 
-Cần thấy `PASS`; kết quả nằm trong `Thu_chay/Yellow/<run_id>/`. Smoke vẫn dùng dữ liệu thật nhưng chỉ một cấu hình nhỏ; không lấy điểm này làm kết quả chính.
+Lệnh tổng hợp chỉ fit lại các fold CV với cấu hình cố định để phân tích ổn định; không fit lại hai R2 cuối hoặc chọn thêm tham số. Khi nạp joblib từ chương trình khác, thêm thư mục này vào `sys.path` và truyền DataFrame 9 đặc trưng F1.
 
-**B. Đọc cấu hình ở mục 4, rồi chạy chính:**
+Các file thử nghiệm không còn dùng đã được lưu đầy đủ, kiểm tra CRC/SHA256 rồi xóa khỏi thư mục làm việc. Bản khôi phục: `outputs/decision_tree_backup_4d6094a3/DecisionTree_before_cleanup.zip`; danh sách và hash trong `Ket_qua_chinh/cleanup_receipt.json`. Không xóa dữ liệu dùng chung hoặc phần mô hình của thành viên khác.
+
+Biên nhận dọn phạm vi và lượt smoke: `Ket_qua_chinh/scope_cleanup_receipt.json`.
+
+Bản 34 cột trước đây đã được thay thế theo yêu cầu người dùng; giữ nguyên tham số, học phần dư và co giá trị lá. Lựa chọn dựa vào CV/tháng 5 trước khi chấm lại tháng 6. Bằng chứng: `Ket_qua_chinh/evidence/F1_ablation_summary.csv`. Bản sao phục hồi: `outputs/tree_f1_switch_eaec3468/previous_34_column_package.zip`.
+
+## Kết quả trực quan để đưa lên web
+
+Đã có [bộ tài nguyên web](Truc_quan_web/README.md): 8 biểu đồ SVG + PNG, dữ liệu KPI, bảng CSV và JSON đầy đủ dự đoán test của 10 vùng mỗi dịch vụ. Dùng SVG/PNG trực tiếp với HTML/CSS; bộ lọc tương tác cần JavaScript, dự báo mới cần backend Python.
 
 ```powershell
-python Mo_hinh/03_Decision_Tree/train_decision_tree.py --service both
+python -B -X utf8 Mo_hinh/03_Decision_Tree/export_web_assets.py
+python -B -X utf8 Mo_hinh/03_Decision_Tree/export_web_assets.py --check
 ```
 
-Muốn chạy riêng, thay `both` bằng `yellow` hoặc `green`. Không cần tự viết vòng lặp CV hay tự fit scaler. Mỗi lần chạy tạo run_id mới, không ghi đè lần trước.
+Lệnh này không huấn luyện lại, không chọn lại mô hình hoặc sửa gói kết quả chính. Khi tạo lại metrics/dự đoán chính, chạy lại lệnh xuất để cập nhật tài nguyên web.
 
-## 4. Bạn sửa gì trong code?
+## Thử thêm lịch và thời tiết
 
-- `ESTIMATOR`: đối tượng thuật toán. Giữ đúng mô hình hồi quy được giao.
-- `PARAM_GRID`: tham số cho thí nghiệm chính. Tiền tố `model__` chỉ bước model trong Pipeline.
-- `SMOKE_GRID`: cấu hình thử luồng; không dùng để thay thế tìm tham số chính.
-- Không tự sửa `_dung_chung/training.py`, schema, chia tập hoặc cách tính điểm riêng cho mô hình mình; nếu cần đổi, thống nhất với nhóm.
+Đã thử 8 phiên bản × 2 dịch vụ × 3 fold CV và validation tháng 5, giữ nguyên siêu tham số và lõi R2. [Báo cáo đầy đủ](Ket_qua_bo_sung_dac_trung/BAO_CAO_THU_NGHIEM.md), [bảng điểm](Ket_qua_bo_sung_dac_trung/summary.csv).
 
-| Tham số hiện có | Giá trị thử | Cần hiểu |
-|---|---|---|
-| `max_depth` | `[5, 10, 15]` | Giới hạn độ sâu cây; cây sâu hơn có thể quá khớp. |
-| `min_samples_leaf` | `[5, 20, 50]` | Số mẫu tối thiểu ở mỗi lá; tăng lên giúp lá bớt phụ thuộc vài mẫu. |
+Dữ liệu F2 hiện có đủ thời tiết/lịch Jan–May để thử, không cần tải thêm. Cache được trích từ Parquet đã xử lý, không được gọi là CSV nguồn gốc phục hồi. CSV nguồn thời tiết/tọa độ vẫn thiếu nên chưa xác minh được phiên bản và độ trễ công bố của thời tiết gốc.
 
-Grid hiện tại có **9 cấu hình**. Mỗi bộ chạy **27 lượt fit CV + 1 lượt refit** trên toàn bộ train. Đây là grid khởi đầu, chưa phải tham số tối ưu đã chốt.
+Bản dùng thời tiết giờ trước không cải thiện rõ. Lịch ngày lễ/cao điểm giảm MAE chuẩn hóa chung khoảng 0,19% trên tháng 5 và 0,29% trên CV; lợi ích nhỏ. Giữ F1 gốc làm bản chính, không tự động thay thế hoặc chấm lại June. Hai bản dùng thời tiết giờ đích chỉ là đối chứng có điều kiện, không coi là thử nghiệm dự báo thời tiết thực tế.
 
-**Việc tiếp theo của bạn:** Chạy 9 tổ hợp hiện có. Dựa vào CV để cân nhắc thêm độ sâu hoặc kích thước lá; giữ cùng dữ liệu và ghi lý do. Có thể trình bày một phần cây để giải thích cách ra dự đoán, nếu tự bổ sung code.
-
-## 5. Chương trình tự làm gì?
-
-1. Đọc X/y/khóa của train và validation; giữ nguyên thứ tự mẫu.
-2. Tạo 3 fold: train tháng 1 → tháng 2; train tháng 1–2 → tháng 3; train tháng 1–3 → tháng 4. Kích thước lần lượt 5.760/6.720, 12.480/7.430, 19.910/7.200.
-3. GridSearchCV fit cả pipeline riêng trong từng fold; chọn **MAE trung bình CV thấp nhất**, hòa điểm theo thứ tự grid.
-4. Fit lại cấu hình chọn trên train tháng 1–4, dự đoán tháng 5; không học từ nhãn tháng 5.
-5. Chặn dự đoán âm về 0 khi chấm, không làm tròn; lưu cả dự đoán thô, pipeline và kết quả.
-
-Đây là dự báo từng giờ: được dùng số lượt của các giờ trước đã kết thúc trong validation. Không phải dự báo một lần toàn tháng khi chưa có lịch sử.
-
-## 6. Đọc kết quả và nhận xét
-
-Kết quả chính ở `Ket_qua/Yellow/<run_id>/` và `Ket_qua/Green/<run_id>/` của thư mục này.
-
-| File | Bạn phải kiểm tra |
-|---|---|
-| run_manifest.json | `status=completed`, `smoke_only=false`, đúng service/feature_group; `pipeline_reload_matches=true` |
-| best_params.json | Tham số chọn và best_cv_MAE; giải thích vì sao chọn |
-| cv_results.csv | So mean_cv_MAE, mean_cv_RMSE và std_cv_*; thấp hơn tốt hơn; std phản ánh biến động giữa fold |
-| validation_metrics.json | MAE: trung bình số lượt sai tuyệt đối; RMSE: sai số căn bình phương trung bình, nhạy với lệch lớn; cùng đơn vị lượt/mẫu vùng–giờ |
-| validation_predictions.parquet | Khóa vùng–giờ, y_true, y_pred_raw, y_pred và lỗi; xem những mẫu lệch lớn |
-| baseline_comparison.json | MAE_difference = MAE mô hình − MAE baseline; âm nghĩa là mô hình có lỗi thấp hơn |
-| run_configuration.json và Ma_nguon_lan_chay/ | Toàn bộ grid, tham số estimator, phiên bản thư viện, hash và bản sao code thực sự đã chạy; dùng truy vết khi code hiện tại đã đổi |
-| pipeline.joblib | Cả tiền xử lý và mô hình đã fit; dùng nạp lại/demo trong môi trường tương thích |
-
-Trong CSV, `mean_test_MAE/RMSE` và `split*_test_*` là **điểm âm trên phần validation của CV**, không phải test tháng 6. Đọc cột `mean_cv_*` đã đổi sang sai số dương; std không đổi dấu.
-
-Baseline cố định `lag_168` trên validation: Yellow MAE **30,768817**, RMSE **48,503046**; Green MAE **2,436828**, RMSE **3,999227**. So trong cùng dịch vụ. Không kết luận Green tốt hơn chỉ vì MAE nhỏ hơn Yellow; quy mô lượt đón khác nhau.
-
-## 7. Làm thêm và bàn giao
-
-Nếu nhóm triển khai so sánh đặc trưng, chạy thêm cùng grid:
+Mã thử riêng: `weather_experiments.py`; kiểm thử căn giờ quá khứ, DST và hợp đồng đầu vào:
 
 ```powershell
-python Mo_hinh/03_Decision_Tree/train_decision_tree.py --service both --feature-group F0
-python Mo_hinh/03_Decision_Tree/train_decision_tree.py --service both --feature-group F_lag
+python -B -X utf8 -m unittest discover -s Mo_hinh/03_Decision_Tree -p test_weather_experiments.py -v
 ```
-
-F0 chỉ 4 biến lịch/vùng; F_lag thêm 4 lag; F1 thêm rolling. Cùng các mẫu đã đủ lịch sử, không tự chia lại dữ liệu. Đây là thí nghiệm bổ sung, không tự suy ra đã đáp ứng toàn bộ yêu cầu điểm cộng của môn.
-
-Bàn giao **một run_id chính cho Yellow, một cho Green**, toàn bộ 8 file và thư mục Ma_nguon_lan_chay trong mỗi run, code đã dùng và nhận xét. Mỗi run tự lưu code/cấu hình; giữ nguyên cả thư mục run và các lần thử để truy vết. Không gộp pipeline của lần này với điểm lần khác.
-
-Điền nhận xét ngay cuối README này:
-
-| Nội dung | Yellow | Green |
-|---|---|---|
-| Run_id và nhóm đặc trưng chọn | Chưa chạy chính | Chưa chạy chính |
-| Tham số tốt nhất, MAE CV | Chưa có | Chưa có |
-| MAE/RMSE validation | Chưa có | Chưa có |
-| Tốt hơn baseline không? Chênh bao nhiêu? | Chưa có | Chưa có |
-| Đã thử thêm gì, vì sao giữ/bỏ? | Chưa có | Chưa có |
-| Lỗi lớn thường ở vùng/giờ nào, giới hạn gì? | Chưa có | Chưa có |
-
-## 8. Cần hiểu để bảo vệ; xử lý lỗi
-
-**Thuật toán riêng:** Hiểu cách chia nút để giảm sai số bình phương, dự đoán trung bình nhãn ở lá và ảnh hưởng của độ sâu/kích thước lá. Dùng DecisionTreeRegressor, không dùng Classifier. random_state=42 cố định lần thử.
-
-**Code cần chỉ được:** `train_decision_tree.py` khai báo thuật toán/grid; `../_dung_chung/training.py` chạy CV/refit/lưu; bước 5 `split_data.py` đọc X/y và chỉ số fold, `preprocessing.py` one-hot/scale; bước 6 `evaluation.py` chấm điểm. Không cần đọc lại tài liệu khác để bắt đầu, nhưng cần đọc các đoạn code này để giải thích mã nguồn.
-
-| Tình huống | Cách xử lý |
-|---|---|
-| ModuleNotFoundError | Cài thư viện thiếu trong đúng môi trường Python đang chạy; kiểm tra `python --version` và `python -m pip --version` |
-| Không tìm thấy dữ liệu | Kiểm tra đủ đầu ra bước 5 và giữ Mo_hinh cạnh Chuan_bi_chung; không cần tải lại raw để train |
-| Baseline and model input versions differ | Báo người phụ trách phần chung để đồng bộ bước 5–6; không bỏ kiểm tra hash |
-| Chạy chậm/hết RAM | Chạy riêng từng dịch vụ; giữ n_jobs=1; thu nhỏ grid có ghi nhận, không tự cắt/shuffle dữ liệu |
-| status=failed hoặc traceback | Không dùng kết quả dở; đọc lỗi, sửa rồi chạy lại tạo run_id mới |
-
-**Chưa mở/chấm test. Không scale trước CV, thêm y vào X hoặc chỉnh dữ liệu riêng để tăng điểm.** Việc tổng hợp mô hình và chấm test cuối thực hiện sau khi nhóm chốt phương án.

@@ -1,0 +1,388 @@
+{
+  "status": "completed",
+  "test_opened": false,
+  "historical_test_already_seen": true,
+  "selection": "CV MAE within version; May MAE across versions; balanced <=1% from best May then lowest tier then leaves",
+  "validation_is_adaptive_development": true,
+  "balanced_tolerance": 0.01,
+  "source_sha256": {
+    "Mo_hinh\\03_Decision_Tree\\experiment_single_tree.py": "dc4f07e366d04713b906ed7bc240dbaa9860ec060d9e96fc8872efdfc354457e",
+    "Mo_hinh\\03_Decision_Tree\\single_tree_extensions.py": "1b056256ad5db0869bb868ce331fbbe9eca466f84581134c379d4ea508a4454c",
+    "Chuan_bi_chung\\05_Chia_tap_va_tien_xu_ly\\split_data.py": "5c8221f854616f16662cd320e7cf017f106a95e406310ec618cc3d65ddae3ced",
+    "Chuan_bi_chung\\05_Chia_tap_va_tien_xu_ly\\Ket_qua\\feature_schema.json": "e9eeee0bb231916c8cb1e0553b37b302f271da687f35b0bac9805991f1f42e26",
+    "Chuan_bi_chung\\06_Baseline_va_danh_gia\\evaluation.py": "6f8cb569e5b8fa23830204279390093e5a031716d2ff61feeedfcc5fd44d3101",
+    "Chuan_bi_chung\\05_Chia_tap_va_tien_xu_ly\\Ket_qua\\Yellow\\01_Train\\yellow_train.parquet": "a92dcd003a6aee28c0223b5130d695968e5b8102515c70e1b1564ae29cc754fc",
+    "Chuan_bi_chung\\05_Chia_tap_va_tien_xu_ly\\Ket_qua\\Yellow\\02_Validation\\yellow_validation.parquet": "ac39eb6c8eb42bd4f2a4320795c518f2a9b416ed7da7338792757356706ac927",
+    "Chuan_bi_chung\\05_Chia_tap_va_tien_xu_ly\\Ket_qua\\Green\\01_Train\\green_train.parquet": "99d0949d5a576e1baba5118b7bc2c23dc02ea4b24bb14830c04cd84daf3ba5eb",
+    "Chuan_bi_chung\\05_Chia_tap_va_tien_xu_ly\\Ket_qua\\Green\\02_Validation\\green_validation.parquet": "b650f5b2bfec100539d65efba2bdeb5498ed80205717ccf36d52e32d54b13d78"
+  },
+  "specifications": [
+    [
+      "V0_original",
+      0,
+      {},
+      {
+        "max_depth": [
+          8,
+          10,
+          12
+        ],
+        "min_samples_leaf": [
+          10,
+          20,
+          30,
+          40
+        ]
+      }
+    ],
+    [
+      "V1_features",
+      1,
+      {
+        "features": "derived"
+      },
+      {
+        "max_depth": [
+          8,
+          10,
+          12,
+          14
+        ],
+        "min_samples_leaf": [
+          15,
+          40,
+          80
+        ]
+      }
+    ],
+    [
+      "V2_poisson",
+      2,
+      {
+        "features": "derived",
+        "criterion": "poisson"
+      },
+      {
+        "max_depth": [
+          8,
+          10,
+          12,
+          14
+        ],
+        "min_samples_leaf": [
+          15,
+          40,
+          80
+        ]
+      }
+    ],
+    [
+      "V3_absolute",
+      2,
+      {
+        "features": "derived",
+        "criterion": "absolute_error"
+      },
+      {
+        "max_depth": [
+          8,
+          12
+        ],
+        "min_samples_leaf": [
+          40,
+          80
+        ]
+      }
+    ],
+    [
+      "V4_sqrt",
+      2,
+      {
+        "features": "derived",
+        "power": 0.5
+      },
+      {
+        "max_depth": [
+          8,
+          10,
+          12,
+          14
+        ],
+        "min_samples_leaf": [
+          15,
+          40,
+          80
+        ]
+      }
+    ],
+    [
+      "V5_log",
+      2,
+      {
+        "features": "derived",
+        "power": 0
+      },
+      {
+        "max_depth": [
+          8,
+          10,
+          12,
+          14
+        ],
+        "min_samples_leaf": [
+          15,
+          40,
+          80
+        ]
+      }
+    ],
+    [
+      "V6_median_leaves",
+      2,
+      {
+        "features": "derived",
+        "leaf_median": true
+      },
+      {
+        "max_depth": [
+          8,
+          10,
+          12,
+          14
+        ],
+        "min_samples_leaf": [
+          15,
+          40,
+          80
+        ]
+      }
+    ],
+    [
+      "V7_week_residual",
+      3,
+      {
+        "features": "derived",
+        "baseline": "week"
+      },
+      {
+        "max_depth": [
+          8,
+          10,
+          12,
+          14
+        ],
+        "min_samples_leaf": [
+          15,
+          40,
+          80
+        ],
+        "learning_rate": [
+          0.5,
+          1.0
+        ]
+      }
+    ],
+    [
+      "V8_blend_residual",
+      3,
+      {
+        "features": "derived",
+        "baseline": "blend"
+      },
+      {
+        "max_depth": [
+          8,
+          10,
+          12,
+          14
+        ],
+        "min_samples_leaf": [
+          15,
+          40,
+          80
+        ],
+        "learning_rate": [
+          0.5,
+          1.0
+        ]
+      }
+    ],
+    [
+      "V9_sqrt_residual",
+      4,
+      {
+        "features": "derived",
+        "baseline": "blend",
+        "power": 0.5
+      },
+      {
+        "max_depth": [
+          8,
+          10,
+          12,
+          14
+        ],
+        "min_samples_leaf": [
+          15,
+          40,
+          80
+        ],
+        "learning_rate": [
+          0.5,
+          1.0
+        ]
+      }
+    ],
+    [
+      "V10_recency",
+      3,
+      {
+        "features": "derived",
+        "recency_days": 30
+      },
+      {
+        "max_depth": [
+          8,
+          10,
+          12,
+          14
+        ],
+        "min_samples_leaf": [
+          15,
+          40,
+          80
+        ]
+      }
+    ],
+    [
+      "V11_leaf_budget",
+      2,
+      {
+        "features": "derived",
+        "max_depth": null
+      },
+      {
+        "max_leaf_nodes": [
+          64,
+          128,
+          256,
+          512
+        ],
+        "min_samples_leaf": [
+          20,
+          50,
+          100
+        ]
+      }
+    ]
+  ],
+  "packages": {
+    "numpy": "2.4.2",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.8.0",
+    "joblib": "1.5.3"
+  },
+  "artifact_sha256": {
+    "accuracy_complexity.png": "dda0346643750ab7478c2df9cf643b2fb2c5ef5d55b8437efd5912c02d79f999",
+    "comparison.csv": "d7a6286e3f7d0ff77331f29cf2f7c885b2ef33fe51e70b93a55249c282c72ca3",
+    "comparison.png": "64001e0b018be95355c1c37da57f2ba74a7d7849551549841b7c01fd7a689c2a",
+    "cv_all.csv": "ff6b5c12f00bf9da40bf79a4d2fae64e4e6825c81bbdd8b4f585747ce045067e",
+    "green_cv_locked.json": "37904db7c8e89102855fd3dc0632cd52dca9bb3bfa5fc04107e01b6aa5c50b8f",
+    "green_top5.csv": "e42b4e9717b2852b05edc843733fdb0cb35995184efc1f8d9127262f435d9fad",
+    "README.md": "ff9c2078deb904063b838d2a28b0e30e1f2d8395be0a183f34c50a81b1b6616b",
+    "selection.json": "e957c427c51bf208a2776bea1d01989659b342d3f292e470f75d73351291e435",
+    "yellow_cv_locked.json": "a3aa0ffa48faa8f024d90251bc0c42d2557534384ce8307a285859a9ff64a5c2",
+    "yellow_top5.csv": "6be27a34a2321694e30e63e7a222fdc06c8a2c3f2e23b19b8050fc27d746fee0",
+    "source\\experiment_single_tree.py": "dc4f07e366d04713b906ed7bc240dbaa9860ec060d9e96fc8872efdfc354457e",
+    "source\\single_tree_extensions.py": "1b056256ad5db0869bb868ce331fbbe9eca466f84581134c379d4ea508a4454c",
+    "source\\test_single_tree_extensions.py": "e2934af49b07b366d83d68747b08be5cd1c9d89a765c2adaa300b30af6032794",
+    "source\\verify_single_tree_run.py": "4834371905f15fc58539bb659398ea78d845db084dc38f48bffac6033d026f79",
+    "yellow\\V0_original\\metrics.json": "512a15537a62412c2c6a11970fae33474a772c4a89fe4f8a9510d2ed21c52983",
+    "yellow\\V0_original\\pipeline.joblib": "94f58221cf29ff14c280a973e1c47417c9adfed018f66c497e2414a6f4243d0a",
+    "yellow\\V0_original\\validation_predictions.parquet": "239e70baec73ea870d1718ffb1a4906ea742740bfd246a82dc9a827fd1eb3852",
+    "yellow\\V10_recency\\metrics.json": "e4b92f9d28bbd812b3c598d0008f764d50a8b9431ccdcc5af2df244af2b36d2d",
+    "yellow\\V10_recency\\pipeline.joblib": "b863fe890822533986a929ea0b0b7415ca85dc1aed44ee29203e9412247f7ee6",
+    "yellow\\V10_recency\\validation_predictions.parquet": "0add6c78fa3a34ade1ea6da454091e088e4fceae08aa3cab5a5313baff1a7abb",
+    "yellow\\V11_leaf_budget\\metrics.json": "f4509606d84cdd22e7c5af6c894f13cd6d7be19fa7e4528d6abb7c968919328b",
+    "yellow\\V11_leaf_budget\\pipeline.joblib": "ace329a921811472b468c3a8e61cab70d7ceb0f8e7c527d1e2db03690c27ca75",
+    "yellow\\V11_leaf_budget\\validation_predictions.parquet": "b8049d4cfd32405c172b074264434a1013e8b041244361f52029836086a655ff",
+    "yellow\\V1_features\\metrics.json": "1c1a04ff6c861c9e8cd270521f6ea127267b655d4e72d8709d2ed5cf5b60593f",
+    "yellow\\V1_features\\pipeline.joblib": "12260f74589a2541175da2636c8bafdf3341b2cd5247709d4533d2464c8122ef",
+    "yellow\\V1_features\\validation_predictions.parquet": "4bf6e2eee6f67218ba77213e6e0d11f10ff7bdf60f29dc39e0357c507dff1d51",
+    "yellow\\V2_poisson\\metrics.json": "cac8073f3b131c887b9ddba9e3b343296a15aec82d61d4c37f5267adbf70e8f5",
+    "yellow\\V2_poisson\\pipeline.joblib": "99e2ad3e7a85d24ddeb44fc57b9a3706be4ec2e817d8de7599a2686297bb7274",
+    "yellow\\V2_poisson\\validation_predictions.parquet": "826479440a07292552f559c684f08ab7b7cd8cb9b2fc8e7ba8328fefc1b17fb7",
+    "yellow\\V3_absolute\\metrics.json": "e7460b3913b57779e67adca4054fb940a4134787e24da19649b09850a66e5ecb",
+    "yellow\\V3_absolute\\pipeline.joblib": "5d94e735d7ab47bc233fe7ccd3fa8ad8963a583cc0168b7dff3237f4401927ae",
+    "yellow\\V3_absolute\\validation_predictions.parquet": "7292d2bd089133e17ffd7b6741bb2acea300d50479529f1e2bfe42730d7cafd3",
+    "yellow\\V4_sqrt\\metrics.json": "5163ea6b45ffd93c61058ea0c2c07d465ce97d154c8f885fd019e2088c90ed7a",
+    "yellow\\V4_sqrt\\pipeline.joblib": "db93c5eeab9c3968329002167246563339b53c1e162a7591f652faa900c0d47b",
+    "yellow\\V4_sqrt\\validation_predictions.parquet": "9b09d32b9c348ad75af929fb0c497c8376ffdf1afcfde5687411fb0fdccedc77",
+    "yellow\\V5_log\\metrics.json": "a1a50ebb8554162febe3a34e6fcf8a7610ee8ee2a8acf5f5eb990789ce3707be",
+    "yellow\\V5_log\\pipeline.joblib": "20cc8919679f454c350a0aebe8fa303f1e802a9d1a8807eb191d6594e7599ad9",
+    "yellow\\V5_log\\validation_predictions.parquet": "6ea4eba452d51851b9f4a2eb5e05f960b87f231b688b56e3244d3ec82e72cfe8",
+    "yellow\\V6_median_leaves\\metrics.json": "8ee573c44b16955403de633d48499d27b4cd77976d5647eef9f844046f30536c",
+    "yellow\\V6_median_leaves\\pipeline.joblib": "15098b479a95d39e527112560866a142476ea85e4d9dd00d22146cc872c2b188",
+    "yellow\\V6_median_leaves\\validation_predictions.parquet": "461186edf1887bfbcfafa96fb2c53463028f95a2f96319bb26353ad845fbf5a0",
+    "yellow\\V7_week_residual\\metrics.json": "eedd8cffc7cecd4b21bddcbcfa99ad6a3663f2feb1604abbf834c26b9409be63",
+    "yellow\\V7_week_residual\\pipeline.joblib": "545088a0eb43b420d09ab0225e5f7129e5433a3cc6ae10757a8ee627a0f9b9b3",
+    "yellow\\V7_week_residual\\validation_predictions.parquet": "31be574aaf2d6f1f00bc208fd42deed294d47ee7490c43ad0560c9c47375f6df",
+    "yellow\\V8_blend_residual\\metrics.json": "173e4d3e6bd321eb872e8204ad88f9b3b972a07c87f12fc349305fed5d590161",
+    "yellow\\V8_blend_residual\\pipeline.joblib": "6e77c72db1cb0eb2aa395a6951f1b646600f9e6940f6902212f78df4975a3a30",
+    "yellow\\V8_blend_residual\\validation_predictions.parquet": "8acf30dac95c4e991b453e43864fe4b09f4cd46040a4335e001c49c8b633a8fa",
+    "yellow\\V9_sqrt_residual\\metrics.json": "d99b4fe224f3c43b64245cf05a98f337467e2db4abe02689b80754a255f1a4c0",
+    "yellow\\V9_sqrt_residual\\pipeline.joblib": "da942f04d240519dad5d84ffdf1a211683b8a431a3496fc707810113034f57d2",
+    "yellow\\V9_sqrt_residual\\validation_predictions.parquet": "b657c52b65ef30446e52a2917a8fbd4fd990de64ebe7606b3056aace852e30b4",
+    "green\\V0_original\\metrics.json": "adffd0b2529a9e61bdab1271c64a5c3c2ef8384b9652e85d1e8c53d4008bff57",
+    "green\\V0_original\\pipeline.joblib": "86eeff9dee7144e6683f1d825ae9fb89f6e26771ff7a3333ad8b5faa97517f56",
+    "green\\V0_original\\validation_predictions.parquet": "6a1a24276465dfe4823522e765450dc93a4eccaee76ab1d31a3340dc736de02b",
+    "green\\V10_recency\\metrics.json": "081652102b1e04b3f646b8ffc30eeccd1d46990f0bbd49d58acaf92340c81d15",
+    "green\\V10_recency\\pipeline.joblib": "7837d21080ce7bf8fd503393bd3807d8eb62c61505160a236285cdcaead7803e",
+    "green\\V10_recency\\validation_predictions.parquet": "a51acb8a2ecbcb04f980994b7bd8599ac21d65aa9610cc9b285239c0b0857200",
+    "green\\V11_leaf_budget\\metrics.json": "1eb1f411e477237b762938fce7fb1c697855fdf54e5e1c49c624acb25d63ee1f",
+    "green\\V11_leaf_budget\\pipeline.joblib": "91a74f9243d6ad9e8e556b33fbb88ea01ebaaefa169cdbf24b85b6444272abf3",
+    "green\\V11_leaf_budget\\validation_predictions.parquet": "11146d0839aae214cb154a6e4c649bda9f98695667ba3fdf4ebc759779e85eea",
+    "green\\V1_features\\metrics.json": "7f58cdc1fc4bc0f09d2c8650fc822f0f47dee2c37d5d85b3349b81ba5eceb23f",
+    "green\\V1_features\\pipeline.joblib": "82f2639580f45f0a973c3263d0c216854f91984422a35b44b991b33568141fda",
+    "green\\V1_features\\validation_predictions.parquet": "8abdfd2f1a8d46ce08f997d32847c6cfd533a35b799d317a874798f7ba45d688",
+    "green\\V2_poisson\\metrics.json": "903e07745281c7dbc51f3258c33093f215c392dd8782cdda3a811d315283cb67",
+    "green\\V2_poisson\\pipeline.joblib": "73d6d9f2adcb214aef14cc3f7d1d6498735223aa958c7ebeaf7a7b67fabe4756",
+    "green\\V2_poisson\\validation_predictions.parquet": "55c1fabc9df7e933b0aa131c89157dc218b2a8a2918ef7cf2418caa7367b6416",
+    "green\\V3_absolute\\metrics.json": "2007fe1db60628d1c5070dd8a6a5b0ae1c231adfe45086491b6b9bee810eee89",
+    "green\\V3_absolute\\pipeline.joblib": "ee1e7665766b35fd50ffcb5c3e447c23c718c8cdba9c5bc3d0a190059cebddd5",
+    "green\\V3_absolute\\validation_predictions.parquet": "135c572b6583ce497b8b1dffecd05cf4f217de3a17b83b5db0822e9f0f6155ae",
+    "green\\V4_sqrt\\metrics.json": "8b774d603b1231058379c85ac3e9d06aea82c08524ec2d82f7c8902a87aea4af",
+    "green\\V4_sqrt\\pipeline.joblib": "16d33e5d59fbaf15fbd1a3b45c4039986c33d468eca13ccc72041403d21a8952",
+    "green\\V4_sqrt\\validation_predictions.parquet": "14dd232869078da78558123dd57306e14feed02facbe5cefe53d7bb37a891b2c",
+    "green\\V5_log\\metrics.json": "1b543e04032069c387bccba9e33feea81ddb419ed87ed7a2ec99b7df42791e4c",
+    "green\\V5_log\\pipeline.joblib": "b89529b38135c220166123b1c5b1e954efc9e393eb02e679a6633264ebe2b4ec",
+    "green\\V5_log\\validation_predictions.parquet": "c527418b67566a7df9c94a5e86cf2a18a10e1fd70e30d762cec6ec22ce43b502",
+    "green\\V6_median_leaves\\metrics.json": "9ca12b9c902d02f62d3a5daecb39e068a6d47e3a7e3ce32f756a949c4b26278b",
+    "green\\V6_median_leaves\\pipeline.joblib": "234169b48939566cfe0f8a7a32806ab7afd0730f7dfec89d0e56d77bbb8a6441",
+    "green\\V6_median_leaves\\validation_predictions.parquet": "8b5105ce4b5d494608b4eb80fb36843f1e62136badf6501570d2ecd9afc92046",
+    "green\\V7_week_residual\\metrics.json": "9431698d2cb42b6c7381210f5e6a48ccaef4a811e43d41054a796cbab12c442c",
+    "green\\V7_week_residual\\pipeline.joblib": "d3ace391773469b52bbb5476bfd9d324176358b37efc2a27cc8425b737d2a3f3",
+    "green\\V7_week_residual\\validation_predictions.parquet": "99ff140adc68bd6786d5ef290321a74dc6fb00c03cce78829cdb0de547f1a2c2",
+    "green\\V8_blend_residual\\metrics.json": "dbbf4e640b8c33277039238c194e55866f519986560d4e301d29aedd3943da85",
+    "green\\V8_blend_residual\\pipeline.joblib": "39637016a3064267ab34f6d2a8e63d2b2645502e8f385e346d9fb581cc1c4db4",
+    "green\\V8_blend_residual\\validation_predictions.parquet": "8780bc7ef7213e3c9126a4c240b654b9d1bfe34ec422db29d0917fa8e27eb607",
+    "green\\V9_sqrt_residual\\metrics.json": "8df866a8ce01dd6968099ae80cbe43f9ba8db6e6b796acf1cda35cb6527a7d5f",
+    "green\\V9_sqrt_residual\\pipeline.joblib": "2612ab9f71c3fcb1369b49014d78bf5de846a14dec0c936f8abd163223ae2e44",
+    "green\\V9_sqrt_residual\\validation_predictions.parquet": "e1b7fa37b3de4bed0bb0dcfce5d212070892f7c7fb5ddf32dafed6feece39bd9"
+  },
+  "n_versions": 12,
+  "n_candidates": 344,
+  "n_cv_fits": 1032,
+  "saved_models": 24,
+  "selected": {
+    "yellow": "V9_sqrt_residual",
+    "green": "V9_sqrt_residual"
+  },
+  "verification": {
+    "status": "passed",
+    "models": 24,
+    "unit_tests": 4,
+    "predict_only": true,
+    "test_read": false
+  }
+}

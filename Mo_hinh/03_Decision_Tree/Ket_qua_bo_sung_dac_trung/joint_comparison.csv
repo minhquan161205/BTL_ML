@@ -1,0 +1,9 @@
+variant,label,diagnostic,CV_MAE_change_pct,May_MAE_change_pct
+D_calendar,"+ Ngày lễ, cao điểm",False,-0.28501541670314934,-0.19302454064436536
+E_calendar_weather,"+ Lịch và mưa, nhiệt độ giờ trước",False,-0.10412480802433621,-0.039817157575255946
+A_F1,F1 gốc,False,0.0,0.0
+B_rain_lag1,+ Mưa giờ trước,False,0.020854517528734462,0.0548683730369981
+C_rain_temp_lag1,"+ Mưa, nhiệt độ giờ trước",False,0.2347941433566203,0.14153873249074245
+F_weather_lag1,"+ Mưa, nhiệt độ, gió giờ trước",False,0.4226502490977224,0.25604811355991464
+X_rain_target,Đối chứng: mưa giờ đích,True,-0.002418036992846151,0.011509684487676086
+Y_rain_temp_target,"Đối chứng: mưa, nhiệt độ giờ đích",True,0.11949970701292667,0.1662408039274088

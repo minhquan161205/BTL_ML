@@ -1,0 +1,84 @@
+{
+  "model": "Decision Tree R2 — F1 gốc",
+  "raw_features": 9,
+  "encoded_columns": 18,
+  "derived_features": 0,
+  "scope": "2023-01 through 2023-06",
+  "train": "January-April",
+  "validation": "May",
+  "test": "June",
+  "timezone": "America/New_York",
+  "unit": "lượt đón / mẫu vùng–giờ",
+  "forecast_mode": "Một giờ với lịch sử thật đã quan sát",
+  "limitation": "Test tháng 6 đã từng được xem; không phải kiểm chứng hoàn toàn độc lập.",
+  "datasets": {
+    "yellow": {
+      "train_samples": 27110,
+      "validation_samples": 7440,
+      "test_samples": 7200,
+      "zones": 10,
+      "params": {
+        "leaf_prior": 60.0,
+        "max_depth": 12,
+        "min_samples_leaf": 50
+      },
+      "test": {
+        "r2": {
+          "MAE": 22.985156064057307,
+          "RMSE": 34.4571039233274,
+          "mean_error": -1.0799784365336564
+        },
+        "original": {
+          "MAE": 26.864469586996783,
+          "RMSE": 40.07028190493452,
+          "mean_error": 0.4918756681241609
+        },
+        "lag_168": {
+          "MAE": 34.03194444444444,
+          "RMSE": 52.66578585761348,
+          "mean_error": -1.0327777777777778
+        }
+      },
+      "validation": {
+        "MAE": 22.616167277164717,
+        "RMSE": 34.171298761886526
+      },
+      "MAE_reduction_vs_baseline_pct": 32.46005645789796,
+      "MAE_reduction_vs_original_pct": 14.440313107157642
+    },
+    "green": {
+      "train_samples": 27110,
+      "validation_samples": 7440,
+      "test_samples": 7200,
+      "zones": 10,
+      "params": {
+        "leaf_prior": 60.0,
+        "max_depth": 10,
+        "min_samples_leaf": 50
+      },
+      "test": {
+        "r2": {
+          "MAE": 1.8948221257157376,
+          "RMSE": 2.994843671252746,
+          "mean_error": -0.1947723408343573
+        },
+        "original": {
+          "MAE": 2.0861351957328944,
+          "RMSE": 3.4272850983522827,
+          "mean_error": 0.0883815462351566
+        },
+        "lag_168": {
+          "MAE": 2.4890277777777774,
+          "RMSE": 4.20771447594904,
+          "mean_error": 0.0329166666666666
+        }
+      },
+      "validation": {
+        "MAE": 1.939492826465888,
+        "RMSE": 3.065241894095946
+      },
+      "MAE_reduction_vs_baseline_pct": 23.8730020358612,
+      "MAE_reduction_vs_original_pct": 9.17069375026508
+    }
+  }
+}

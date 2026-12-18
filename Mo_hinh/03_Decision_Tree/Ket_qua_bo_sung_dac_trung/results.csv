@@ -1,0 +1,65 @@
+service,variant,label,diagnostic,stage,raw_features,encoded_columns,prediction_file,n_samples,MAE,RMSE,mean_error,zero_target_fraction
+yellow,A_F1,F1 gốc,False,CV_1,9,18,predictions/yellow_A_F1_CV_1.parquet,6720,21.652891899309804,32.36487681279141,-0.052322758525390575,0.007291666666666667
+yellow,A_F1,F1 gốc,False,CV_2,9,18,predictions/yellow_A_F1_CV_2.parquet,7430,22.472903427084788,33.491313609076165,-1.359114344768434,0.006998654104979811
+yellow,A_F1,F1 gốc,False,CV_3,9,18,predictions/yellow_A_F1_CV_3.parquet,7200,21.325811241323745,31.873166604243064,-1.9954755368583883,0.007222222222222222
+yellow,A_F1,F1 gốc,False,May_validation,9,18,predictions/yellow_A_F1_May_validation.parquet,7440,22.616167277164713,34.171298761886526,0.07905960915643842,0.008333333333333333
+yellow,B_rain_lag1,+ Mưa giờ trước,False,CV_1,10,19,predictions/yellow_B_rain_lag1_CV_1.parquet,6720,21.6736286275343,32.382001905790844,-0.0831638488157862,0.007291666666666667
+yellow,B_rain_lag1,+ Mưa giờ trước,False,CV_2,10,19,predictions/yellow_B_rain_lag1_CV_2.parquet,7430,22.47290342708478,33.49131360907617,-1.359114344768442,0.006998654104979811
+yellow,B_rain_lag1,+ Mưa giờ trước,False,CV_3,10,19,predictions/yellow_B_rain_lag1_CV_3.parquet,7200,21.32851259197141,31.896021206067505,-2.114008908234491,0.007222222222222222
+yellow,B_rain_lag1,+ Mưa giờ trước,False,May_validation,10,19,predictions/yellow_B_rain_lag1_May_validation.parquet,7440,22.640985523221328,34.20461138560797,0.0207599872658208,0.008333333333333333
+yellow,C_rain_temp_lag1,"+ Mưa, nhiệt độ giờ trước",False,CV_1,11,20,predictions/yellow_C_rain_temp_lag1_CV_1.parquet,6720,21.74844906055303,32.52057011731578,-0.41307594416499666,0.007291666666666667
+yellow,C_rain_temp_lag1,"+ Mưa, nhiệt độ giờ trước",False,CV_2,11,20,predictions/yellow_C_rain_temp_lag1_CV_2.parquet,7430,22.549233610806848,33.629963556828436,-1.2596913422831533,0.006998654104979811
+yellow,C_rain_temp_lag1,"+ Mưa, nhiệt độ giờ trước",False,CV_3,11,20,predictions/yellow_C_rain_temp_lag1_CV_3.parquet,7200,21.403410083570275,32.03281862740752,-2.539062306363926,0.007222222222222222
+yellow,C_rain_temp_lag1,"+ Mưa, nhiệt độ giờ trước",False,May_validation,11,20,predictions/yellow_C_rain_temp_lag1_May_validation.parquet,7440,22.66602783510319,34.213103483389496,-0.20931315936707456,0.008333333333333333
+yellow,D_calendar,"+ Ngày lễ, cao điểm",False,CV_1,11,20,predictions/yellow_D_calendar_CV_1.parquet,6720,21.620865834546102,32.24530634148917,0.2761454468910371,0.007291666666666667
+yellow,D_calendar,"+ Ngày lễ, cao điểm",False,CV_2,11,20,predictions/yellow_D_calendar_CV_2.parquet,7430,22.489654997447282,33.507483848515285,-1.1192629076081735,0.006998654104979811
+yellow,D_calendar,"+ Ngày lễ, cao điểm",False,CV_3,11,20,predictions/yellow_D_calendar_CV_3.parquet,7200,21.319071067356727,31.87915992834788,-1.9671341037578447,0.007222222222222222
+yellow,D_calendar,"+ Ngày lễ, cao điểm",False,May_validation,11,20,predictions/yellow_D_calendar_May_validation.parquet,7440,22.52590597033738,33.980992230402215,0.0247772918237881,0.008333333333333333
+yellow,E_calendar_weather,"+ Lịch và mưa, nhiệt độ giờ trước",False,CV_1,13,22,predictions/yellow_E_calendar_weather_CV_1.parquet,6720,21.697552845233826,32.38565126143808,0.1501484294678602,0.007291666666666667
+yellow,E_calendar_weather,"+ Lịch và mưa, nhiệt độ giờ trước",False,CV_2,13,22,predictions/yellow_E_calendar_weather_CV_2.parquet,7430,22.492393325168322,33.50736291777487,-0.9116154788578917,0.006998654104979811
+yellow,E_calendar_weather,"+ Lịch và mưa, nhiệt độ giờ trước",False,CV_3,13,22,predictions/yellow_E_calendar_weather_CV_3.parquet,7200,21.316716241007985,31.932934459797437,-2.3450957829476895,0.007222222222222222
+yellow,E_calendar_weather,"+ Lịch và mưa, nhiệt độ giờ trước",False,May_validation,13,22,predictions/yellow_E_calendar_weather_May_validation.parquet,7440,22.584569533549132,34.0703126316245,-0.12551860439271978,0.008333333333333333
+yellow,F_weather_lag1,"+ Mưa, nhiệt độ, gió giờ trước",False,CV_1,12,21,predictions/yellow_F_weather_lag1_CV_1.parquet,6720,21.865489726880934,32.66335096820144,-0.3750731572094951,0.007291666666666667
+yellow,F_weather_lag1,"+ Mưa, nhiệt độ, gió giờ trước",False,CV_2,12,21,predictions/yellow_F_weather_lag1_CV_2.parquet,7430,22.61830685460082,33.72379996896541,-1.4440080778814612,0.006998654104979811
+yellow,F_weather_lag1,"+ Mưa, nhiệt độ, gió giờ trước",False,CV_3,12,21,predictions/yellow_F_weather_lag1_CV_3.parquet,7200,21.42672960569456,32.06277926534663,-2.5002778848433587,0.007222222222222222
+yellow,F_weather_lag1,"+ Mưa, nhiệt độ, gió giờ trước",False,May_validation,12,21,predictions/yellow_F_weather_lag1_May_validation.parquet,7440,22.710453225679803,34.27009182126209,-0.06475185738753782,0.008333333333333333
+yellow,X_rain_target,Đối chứng: mưa giờ đích,True,CV_1,10,19,predictions/yellow_X_rain_target_CV_1.parquet,6720,21.645331202510302,32.37343972372698,-0.21374095340781307,0.007291666666666667
+yellow,X_rain_target,Đối chứng: mưa giờ đích,True,CV_2,10,19,predictions/yellow_X_rain_target_CV_2.parquet,7430,22.472903427084788,33.491313609076165,-1.3591143447684422,0.006998654104979811
+yellow,X_rain_target,Đối chứng: mưa giờ đích,True,CV_3,10,19,predictions/yellow_X_rain_target_CV_3.parquet,7200,21.325811241323745,31.873166604243064,-1.995475536858388,0.007222222222222222
+yellow,X_rain_target,Đối chứng: mưa giờ đích,True,May_validation,10,19,predictions/yellow_X_rain_target_May_validation.parquet,7440,22.621373376158324,34.15547165041293,-0.024781020600729346,0.008333333333333333
+yellow,Y_rain_temp_target,"Đối chứng: mưa, nhiệt độ giờ đích",True,CV_1,11,20,predictions/yellow_Y_rain_temp_target_CV_1.parquet,6720,21.674059696158455,32.40696178046143,-0.0969233893599948,0.007291666666666667
+yellow,Y_rain_temp_target,"Đối chứng: mưa, nhiệt độ giờ đích",True,CV_2,11,20,predictions/yellow_Y_rain_temp_target_CV_2.parquet,7430,22.449221261485782,33.49528564944692,-1.456951635640137,0.006998654104979811
+yellow,Y_rain_temp_target,"Đối chứng: mưa, nhiệt độ giờ đích",True,CV_3,11,20,predictions/yellow_Y_rain_temp_target_CV_3.parquet,7200,21.413004322114553,32.05943874596669,-2.506886077441467,0.007222222222222222
+yellow,Y_rain_temp_target,"Đối chứng: mưa, nhiệt độ giờ đích",True,May_validation,11,20,predictions/yellow_Y_rain_temp_target_May_validation.parquet,7440,22.665401751656564,34.172894011049735,0.0681996887937521,0.008333333333333333
+green,A_F1,F1 gốc,False,CV_1,9,18,predictions/green_A_F1_CV_1.parquet,6720,2.0748603093222884,3.248889754384761,-0.23364272921019485,0.20729166666666668
+green,A_F1,F1 gốc,False,CV_2,9,18,predictions/green_A_F1_CV_2.parquet,7430,2.0210669813127886,3.1900244983824066,-0.22843352235299266,0.20767160161507403
+green,A_F1,F1 gốc,False,CV_3,9,18,predictions/green_A_F1_CV_3.parquet,7200,1.912085950660042,2.9722000482859117,-0.21586400761113939,0.21875
+green,A_F1,F1 gốc,False,May_validation,9,18,predictions/green_A_F1_May_validation.parquet,7440,1.9394928264658877,3.065241894095946,-0.17509204940765696,0.210752688172043
+green,B_rain_lag1,+ Mưa giờ trước,False,CV_1,10,19,predictions/green_B_rain_lag1_CV_1.parquet,6720,2.075214737112861,3.248871700811703,-0.23309620814684795,0.20729166666666668
+green,B_rain_lag1,+ Mưa giờ trước,False,CV_2,10,19,predictions/green_B_rain_lag1_CV_2.parquet,7430,2.0210669813127886,3.190024498382406,-0.22843352235299264,0.20767160161507403
+green,B_rain_lag1,+ Mưa giờ trước,False,CV_3,10,19,predictions/green_B_rain_lag1_CV_3.parquet,7200,1.912085950660042,2.9722000482859117,-0.21586400761113922,0.21875
+green,B_rain_lag1,+ Mưa giờ trước,False,May_validation,10,19,predictions/green_B_rain_lag1_May_validation.parquet,7440,1.9394928264658877,3.0652418940959456,-0.17509204940765719,0.210752688172043
+green,C_rain_temp_lag1,"+ Mưa, nhiệt độ giờ trước",False,CV_1,11,20,predictions/green_C_rain_temp_lag1_CV_1.parquet,6720,2.0755921880866173,3.248754899922965,-0.23267474190736437,0.20729166666666668
+green,C_rain_temp_lag1,"+ Mưa, nhiệt độ giờ trước",False,CV_2,11,20,predictions/green_C_rain_temp_lag1_CV_2.parquet,7430,2.023029541083669,3.191015142331667,-0.22687759257229093,0.20767160161507403
+green,C_rain_temp_lag1,"+ Mưa, nhiệt độ giờ trước",False,CV_3,11,20,predictions/green_C_rain_temp_lag1_CV_3.parquet,7200,1.9147032999290552,2.9766865396128632,-0.2467000142164831,0.21875
+green,C_rain_temp_lag1,"+ Mưa, nhiệt độ giờ trước",False,May_validation,11,20,predictions/green_C_rain_temp_lag1_May_validation.parquet,7440,1.9407072057615022,3.069627938514804,-0.18917860281459745,0.210752688172043
+green,D_calendar,"+ Ngày lễ, cao điểm",False,CV_1,11,20,predictions/green_D_calendar_CV_1.parquet,6720,2.0607370602894357,3.234259191299406,-0.27245619026091444,0.20729166666666668
+green,D_calendar,"+ Ngày lễ, cao điểm",False,CV_2,11,20,predictions/green_D_calendar_CV_2.parquet,7430,2.002330892104333,3.1116498031252413,-0.2123792888854155,0.20767160161507403
+green,D_calendar,"+ Ngày lễ, cao điểm",False,CV_3,11,20,predictions/green_D_calendar_CV_3.parquet,7200,1.9127185580862311,2.971429610758717,-0.1939351583223343,0.21875
+green,D_calendar,"+ Ngày lễ, cao điểm",False,May_validation,11,20,predictions/green_D_calendar_May_validation.parquet,7440,1.939745963810821,3.064167223101645,-0.1747852416948323,0.210752688172043
+green,E_calendar_weather,"+ Lịch và mưa, nhiệt độ giờ trước",False,CV_1,13,22,predictions/green_E_calendar_weather_CV_1.parquet,6720,2.070104995007897,3.255578631055599,-0.2543189541810173,0.20729166666666668
+green,E_calendar_weather,"+ Lịch và mưa, nhiệt độ giờ trước",False,CV_2,13,22,predictions/green_E_calendar_weather_CV_2.parquet,7430,2.003675646621612,3.1078028491105303,-0.21837870116013736,0.20767160161507403
+green,E_calendar_weather,"+ Lịch và mưa, nhiệt độ giờ trước",False,CV_3,13,22,predictions/green_E_calendar_weather_CV_3.parquet,7200,1.9166671823897066,2.9769687962831033,-0.2176839172331846,0.21875
+green,E_calendar_weather,"+ Lịch và mưa, nhiệt độ giờ trước",False,May_validation,13,22,predictions/green_E_calendar_weather_May_validation.parquet,7440,1.9406580497776218,3.06885712081117,-0.19120720627162166,0.210752688172043
+green,F_weather_lag1,"+ Mưa, nhiệt độ, gió giờ trước",False,CV_1,12,21,predictions/green_F_weather_lag1_CV_1.parquet,6720,2.07662000859754,3.2497422498165753,-0.2351750012802565,0.20729166666666668
+green,F_weather_lag1,"+ Mưa, nhiệt độ, gió giờ trước",False,CV_2,12,21,predictions/green_F_weather_lag1_CV_2.parquet,7430,2.025370336958183,3.19274432391947,-0.22451431570596173,0.20767160161507403
+green,F_weather_lag1,"+ Mưa, nhiệt độ, gió giờ trước",False,CV_3,12,21,predictions/green_F_weather_lag1_CV_3.parquet,7200,1.9146829553721518,2.9769546649864815,-0.2459955688697422,0.21875
+green,F_weather_lag1,"+ Mưa, nhiệt độ, gió giờ trước",False,May_validation,12,21,predictions/green_F_weather_lag1_May_validation.parquet,7440,1.9413392236008813,3.070712199181188,-0.18632657268292804,0.210752688172043
+green,X_rain_target,Đối chứng: mưa giờ đích,True,CV_1,10,19,predictions/green_X_rain_target_CV_1.parquet,6720,2.075263778006124,3.2488688038182665,-0.23293728919000084,0.20729166666666668
+green,X_rain_target,Đối chứng: mưa giờ đích,True,CV_2,10,19,predictions/green_X_rain_target_CV_2.parquet,7430,2.021066981312788,3.190024498382406,-0.22843352235299264,0.20767160161507403
+green,X_rain_target,Đối chứng: mưa giờ đích,True,CV_3,10,19,predictions/green_X_rain_target_CV_3.parquet,7200,1.912085950660042,2.9722000482859117,-0.21586400761113922,0.21875
+green,X_rain_target,Đối chứng: mưa giờ đích,True,May_validation,10,19,predictions/green_X_rain_target_May_validation.parquet,7440,1.9394928264658877,3.0652418940959456,-0.17509204940765696,0.210752688172043
+green,Y_rain_temp_target,"Đối chứng: mưa, nhiệt độ giờ đích",True,CV_1,11,20,predictions/green_Y_rain_temp_target_CV_1.parquet,6720,2.0750780999774534,3.2485753925010545,-0.23388747326634066,0.20729166666666668
+green,Y_rain_temp_target,"Đối chứng: mưa, nhiệt độ giờ đích",True,CV_2,11,20,predictions/green_Y_rain_temp_target_CV_2.parquet,7430,2.024663660556544,3.1958173191049104,-0.22906652232715913,0.20767160161507403
+green,Y_rain_temp_target,"Đối chứng: mưa, nhiệt độ giờ đích",True,CV_3,11,20,predictions/green_Y_rain_temp_target_CV_3.parquet,7200,1.9148576661794217,2.9783131549049973,-0.23938615025851945,0.21875
+green,Y_rain_temp_target,"Đối chứng: mưa, nhiệt độ giờ đích",True,May_validation,11,20,predictions/green_Y_rain_temp_target_May_validation.parquet,7440,1.94171908655596,3.0715836365066225,-0.1882165698138561,0.210752688172043

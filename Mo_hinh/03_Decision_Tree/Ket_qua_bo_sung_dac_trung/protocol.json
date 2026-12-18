@@ -1,0 +1,172 @@
+{
+  "status": "completed",
+  "started_utc": "2026-12-18T14:30:29.845960+00:00",
+  "variants": {
+    "A_F1": {
+      "label": "F1 gốc",
+      "extra": [],
+      "diagnostic": false
+    },
+    "B_rain_lag1": {
+      "label": "+ Mưa giờ trước",
+      "extra": [
+        "precipitation_lag1"
+      ],
+      "diagnostic": false
+    },
+    "C_rain_temp_lag1": {
+      "label": "+ Mưa, nhiệt độ giờ trước",
+      "extra": [
+        "precipitation_lag1",
+        "temperature_2m_lag1"
+      ],
+      "diagnostic": false
+    },
+    "D_calendar": {
+      "label": "+ Ngày lễ, cao điểm",
+      "extra": [
+        "is_holiday",
+        "is_rush_hour"
+      ],
+      "diagnostic": false
+    },
+    "E_calendar_weather": {
+      "label": "+ Lịch và mưa, nhiệt độ giờ trước",
+      "extra": [
+        "is_holiday",
+        "is_rush_hour",
+        "precipitation_lag1",
+        "temperature_2m_lag1"
+      ],
+      "diagnostic": false
+    },
+    "F_weather_lag1": {
+      "label": "+ Mưa, nhiệt độ, gió giờ trước",
+      "extra": [
+        "precipitation_lag1",
+        "temperature_2m_lag1",
+        "wind_speed_10m_lag1"
+      ],
+      "diagnostic": false
+    },
+    "X_rain_target": {
+      "label": "Đối chứng: mưa giờ đích",
+      "extra": [
+        "precipitation"
+      ],
+      "diagnostic": true
+    },
+    "Y_rain_temp_target": {
+      "label": "Đối chứng: mưa, nhiệt độ giờ đích",
+      "extra": [
+        "precipitation",
+        "temperature_2m"
+      ],
+      "diagnostic": true
+    }
+  },
+  "params": {
+    "yellow": {
+      "leaf_prior": 60.0,
+      "max_depth": 12,
+      "min_samples_leaf": 50
+    },
+    "green": {
+      "leaf_prior": 60.0,
+      "max_depth": 10,
+      "min_samples_leaf": 50
+    }
+  },
+  "training": "Jan-Apr; original shared temporal folds; May validation",
+  "June_scored": false,
+  "production_promoted": false,
+  "hyperparameter_search": false,
+  "selection_rule": "Compare shared families on mean of dataset MAE divided by its F1 baseline MAE; select only lag1/calendar candidates; report CV and May separately",
+  "source_sha256": {
+    "Mo_hinh\\03_Decision_Tree\\weather_experiments.py": "6deae29058d71327bcaea10d8a5f28bc76091e29684c181e71b10cbb8425d70f",
+    "Mo_hinh\\03_Decision_Tree\\decision_tree_r2.py": "b6f0dd947e967fced54aeecbd1f266a12dcc58bce5953f48c2e8193647efaf61",
+    "Chuan_bi_chung\\05_Chia_tap_va_tien_xu_ly\\split_data.py": "5c8221f854616f16662cd320e7cf017f106a95e406310ec618cc3d65ddae3ced",
+    "Chuan_bi_chung\\06_Baseline_va_danh_gia\\evaluation.py": "6f8cb569e5b8fa23830204279390093e5a031716d2ff61feeedfcc5fd44d3101",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\cau_hinh_chot.json": "7e4a55139d6611955681104e597365dbdc60147e1f6fe5c6fd8be0aa2f3e6d4a",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\final_manifest.json": "5dd743dc4d0a9984eb16994cc660ef242e8d5aeec53726a1eab30d8c7804d715",
+    "Chuan_bi_chung\\05_Chia_tap_va_tien_xu_ly\\Ket_qua\\feature_schema.json": "e9eeee0bb231916c8cb1e0553b37b302f271da687f35b0bac9805991f1f42e26",
+    "Chuan_bi_chung\\05_Chia_tap_va_tien_xu_ly\\Ket_qua_v2\\feature_schema_v2.json": "3211ee277214c197e1387c0df94bc69b613d1e9475e121caaf39cad5efdd0b88",
+    "Chuan_bi_chung\\05_Chia_tap_va_tien_xu_ly\\Ket_qua\\Yellow\\01_Train\\yellow_train.parquet": "a92dcd003a6aee28c0223b5130d695968e5b8102515c70e1b1564ae29cc754fc",
+    "Chuan_bi_chung\\05_Chia_tap_va_tien_xu_ly\\Ket_qua\\Yellow\\02_Validation\\yellow_validation.parquet": "ac39eb6c8eb42bd4f2a4320795c518f2a9b416ed7da7338792757356706ac927",
+    "Chuan_bi_chung\\04_Tao_dac_trung\\Ket_qua_v2\\yellow_features_all_v2.parquet": "f8fe15ec8fec65429dec25385f9d8c3ff1a008326559ee6b1fe96419b5012e43",
+    "Chuan_bi_chung\\05_Chia_tap_va_tien_xu_ly\\Ket_qua\\Green\\01_Train\\green_train.parquet": "99d0949d5a576e1baba5118b7bc2c23dc02ea4b24bb14830c04cd84daf3ba5eb",
+    "Chuan_bi_chung\\05_Chia_tap_va_tien_xu_ly\\Ket_qua\\Green\\02_Validation\\green_validation.parquet": "b650f5b2bfec100539d65efba2bdeb5498ed80205717ccf36d52e32d54b13d78",
+    "Chuan_bi_chung\\04_Tao_dac_trung\\Ket_qua_v2\\green_features_all_v2.parquet": "9ebc302280eccd64857da0a6636dc011a2db929ddc0a16847b04c0377a168135"
+  },
+  "canonical_sha256_before": {
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\BAO_CAO_TONG_HOP.md": "f83aa37f681fa82dafe5303815e820fa9e560b3aba42a538aaa052c5467305f7",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\cau_hinh_chot.json": "7e4a55139d6611955681104e597365dbdc60147e1f6fe5c6fd8be0aa2f3e6d4a",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\cleanup_receipt.json": "cb8f8b908fee4832d282c493f44ce847d0218c21475f67f5129268210b657f01",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\conversion_receipt.json": "80af84579ec3fd34fc89c80c49d3edb297cbd4248dd0c5176fa4005c8c8c0eff",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\final_manifest.json": "5dd743dc4d0a9984eb16994cc660ef242e8d5aeec53726a1eab30d8c7804d715",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\largest_errors.csv": "f6459511457a11a73bc77ad75eaf16bb8fd6595e9cf219079e943d15d2bf08fc",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\metrics.csv": "d2c3c1bc83f85e0fa9d5f5bbc84d62a84ab90794d08e294fcb9e16beeb108b7d",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\scope_cleanup_receipt.json": "7ba641daeb9ebfb81a39703eab47b4ea8dccf14b05213436519935d22a433419",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\stability_by_hour.csv": "aab0d35cc5835f85633ff500182fdaac8a62277f94fee331c58a49590e0a9c11",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\stability_by_zone.csv": "41cfcd753aac344e43e085678a342141018ea5e526706ebd97875f57015a619a",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\evidence\\20261218T085441Z_b43d50d0_manifest.json": "1ba8082bde69a8c5669d69fceab9ccdf1e66a2d0374a14e6048e5a8eae033e64",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\evidence\\all_experiment_comparisons.csv": "6bcb1834582164de63227d98618b5ade16de6d43968e501c3e87e968b92fee8c",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\evidence\\all_experiment_cv.csv": "da6071e244587d0c8c9fadd360b2f73d1f45edc61e05b2a12bd13eb26f20433d",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\evidence\\F1_ablation_protocol.json": "625c8bbe7920d57a601efc56c307cd05d725667d6642d77de855777eb3682db5",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\evidence\\F1_ablation_results.csv": "26bf51d317a4f3c8827d4aa19acb2a15bc445ed7da9662a446a9c68df8948d7e",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\evidence\\F1_ablation_summary.csv": "fcb814551ebd497e30db3a213c8d8cf205f6df9be024eb0c11e3e614c7fb2bb0",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\evidence\\historical_joint_choice_34_columns.json": "ea9d6c816c99d2b5939845cec367da872b50c167b64256082177262cbbc3be3f",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\evidence\\historical_separate_dataset_selection.json": "9271d11a6365ea96d526b1146602cb474e22a4b87b3ba5f552df0cd74dcda8a8",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\evidence\\joint_choice.json": "81268867bc8f342f1be1d428822c4305e38e32b2abc5c83ad70e7a9a22e7951b",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\evidence\\joint_family_comparison.csv": "b6dab710aebaad13f87bfb0240e0523ba5aabd9f10fdad2de8a14d410fe3ff46",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\evidence\\original_tree_previous_summary.csv": "7c0beaab68c92d760c51d9b767e31779cc9610ee8f210989d9ab66b9d333672c",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\evidence\\README.md": "4567f6e7fa5146999e27dedc678020ff2967d4ba27e03a2c0ddb1bc9732ea4b0",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\evidence\\round2_20261218T112441Z_382d1506_manifest.json": "64188ff79244675a156dfc117b134e97df0b5a2c2e063a722c97e6dbad555489",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\evidence\\round3_20261218T115851Z_ed210f7b_manifest.json": "0eeb26c77925b765e1f4c4a8bd1a01f47bae9b80c9afe276945130521427ab7d",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\figures\\hour_stability.png": "aed684f6a50a8ed45afc12837cff7a8734ef05656fc8fa4dad81e324b0113fe8",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\figures\\monthly_stability.png": "c28dc0dd94e6dc8b30bf1133f8c2ff21bd477cb3bcae9d10e5e6136da04e1649",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\figures\\tree_top_levels.png": "b6814413e8c0ccdf9fadcfbd90c7f8e55faeb74a740364be0b7dd8659b691c14",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\figures\\zone_stability.png": "a6737a0e055897ef5595b3c9abfdff44423965595a4fdff363938871d69a647f",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\models\\green_original.joblib": "b5b1451fd1d7e857e61b54412adc8919b8500b0c9dcfab99a25e35dff1487945",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\models\\green_r2.joblib": "60201d3ee40cdec9aeebe845f4311d0a9b5be1510fa00afcd4491fba28f196ae",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\models\\yellow_original.joblib": "b6e0f5bd51ec8b314d764600da94d3ee68cc60d5338ccf23d524c16691b4972e",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\models\\yellow_r2.joblib": "042868fded60b9946d264ca38c95e555f40011705c8a26181150aca70a85811f",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\predictions\\green_02_lag_168.parquet": "f9d07f22bacd9844e5a2480831c225161c9c7dfe235dc35dc2c281f7ee4bc2e2",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\predictions\\green_02_original.parquet": "2e9d36d78e1935ff7fd8e2bc1922e013e2051235526a2d99aabf3743ab312b64",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\predictions\\green_02_r2.parquet": "606c02ee33e0b5201c8ab36917aa782cb42221120299f56a92a8b5e24d676a8b",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\predictions\\green_03_lag_168.parquet": "eac9b1668a2fccbc4f341b61bf8ecfaea612f384ee022d8cc2097cc66e3b7397",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\predictions\\green_03_original.parquet": "849be638d706ac077760594387582dfec5a78cdd5b31620ab35f14d8b35dfb6c",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\predictions\\green_03_r2.parquet": "6f5f306942cbbdbd26187703d09554a8b22483e74434d10d3e6d81bbb5db0b44",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\predictions\\green_04_lag_168.parquet": "40bdba67034f4736f7a843461608a8bdeb2c91ec1ef332d1e5e1795bcc6f75da",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\predictions\\green_04_original.parquet": "7ab8673c9539d27a21bd21abd929000b187065719b121b4b3fec273a82ef8131",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\predictions\\green_04_r2.parquet": "72e0b0a2793a86169acff0e5293782feeb2c888a36152f413bd0990ca6b8fbd7",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\predictions\\green_05_lag_168.parquet": "4ccb2ab9434553049b09c9cb961219cd8c4955391aec3fd6ba714c97505cefb3",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\predictions\\green_05_original.parquet": "f613f549078675ffd595018677896f8a232a6aff43927a93a35f14bd64c11890",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\predictions\\green_05_r2.parquet": "4924768e9b789937e549370c0c07c057983d850dd018e2365d2c00bc65e44b02",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\predictions\\green_06_lag_168.parquet": "7a0f13fbd3750fb7b10c75b500260217c64cb701f55cbe9488ca29277f9716ec",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\predictions\\green_06_original.parquet": "900bc11831f438ed9dc8cbb973edfa5f9b59912ba36ff2cbc64f515c5542a004",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\predictions\\green_06_r2.parquet": "e87dae8d2d8aa83422475cbc4775b9ca35233b6b2770ab35436791ac65ede1a2",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\predictions\\yellow_02_lag_168.parquet": "618fd9defd6915fbe27665caca916a66e07b50f1bda17402c097bb06e78b7208",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\predictions\\yellow_02_original.parquet": "1242e6074702ca16c9d79f669b0dd39e487132b03fd73a334f0f630cf8f1d00b",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\predictions\\yellow_02_r2.parquet": "066c511c08704f1fd86024afc07ed4837da62515564334a20477a74ddbb468e8",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\predictions\\yellow_03_lag_168.parquet": "fa21ccc9ae753495045c209312e7ee4f42da4598cc3fdf7dfde926d200ca653c",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\predictions\\yellow_03_original.parquet": "956098762549a1205fb03551508ebdc64d22cdb4c1ef0276474cdc223c8aac9a",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\predictions\\yellow_03_r2.parquet": "c189d3dbde05183883104f0d76a80b2e1f1515771a3f915633d936c654ba4862",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\predictions\\yellow_04_lag_168.parquet": "cf61cf87ddd695460991be9b9c865d3ae4bc5582cb12d71cd587c7bed9def304",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\predictions\\yellow_04_original.parquet": "b12cecd967cedc3727c00515941e5e91914c1531a3eec6f0c4bd3f49612b4566",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\predictions\\yellow_04_r2.parquet": "753be109ba0b67d4de44b1dd3d6f686b28345693b592e144fc453d8992b255b4",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\predictions\\yellow_05_lag_168.parquet": "89fa473d8ed020d6b8f456278ca82915a4365ab7f2cf7cc43aea981f862ae59f",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\predictions\\yellow_05_original.parquet": "3e478beb7bf4bd4447cf2563fa28e9766b399a62bf87e4a1edc44c5934f3af7d",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\predictions\\yellow_05_r2.parquet": "bdbb7c47082cf374a1e1d5393d89aa7a6e76916b7845c40b68c0f7d2ee382d2d",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\predictions\\yellow_06_lag_168.parquet": "cc8b40b57c97b8ceb62d5b32968f0488d140cf6a3e495020f9b364bf459ba2e9",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\predictions\\yellow_06_original.parquet": "9434cddcfecdf2f70a8d3be8bb2771567070fcf5ad633c92a9c8fc5615ca846f",
+    "Mo_hinh\\03_Decision_Tree\\Ket_qua_chinh\\predictions\\yellow_06_r2.parquet": "6515f7f915b7ea90d08963bfcb12eeb848421a75132f132191a76dac495586fa"
+  },
+  "target_weather_policy": "X/Y are conditional diagnostic only, excluded from deployment recommendation",
+  "data_acquisition": "Existing F2 contains complete January-May weather/calendar; external download not required for these experiments",
+  "limitations": [
+    "Original weather CSV and coordinates missing; source vintage/publication time not independently verifiable",
+    "Lag1 historical weather is a proxy for data available in operation, not a verified real-time forecast",
+    "Repeated CV/May model selection can be optimistic; no new independent test is claimed"
+  ]
+}
