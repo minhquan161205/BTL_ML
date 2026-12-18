@@ -4,6 +4,16 @@ Dự báo số lượt đón trong giờ tiếp theo của từng vùng, huấn 
 
 ## Bắt đầu
 
+### Huấn luyện bằng notebook
+
+1. Từ thư mục gốc, chạy `python -m pip install -r requirements.txt` trong môi trường Python của dự án.
+2. Mở [Mo_hinh/ensemble/train.ipynb](Mo_hinh/ensemble/train.ipynb) trong VS Code hoặc Jupyter và chọn kernel của môi trường vừa cài.
+3. Chọn **Run All** để huấn luyện riêng cho Yellow và Green. Notebook so sánh Random Forest V2, Linear V2 và boosting, rồi chọn trọng số theo MAE trung bình trên ba fold thời gian của tháng 1–4. Tháng 5 dùng để đánh giá. Tập test tháng 6 được giữ riêng.
+
+Notebook đọc dữ liệu bước 5 đã có trong repo. Mỗi lượt chạy lưu mô hình, bảng so sánh, dự báo và kết quả CV trong `Mo_hinh/ensemble/Ket_qua/<dịch vụ>/<mã lượt chạy>/`. Tệp `pipeline.joblib` lưu mô hình kết hợp theo CV. Tệp `best_validation.json` chỉ đến phương án có MAE thấp nhất trong bốn phương án trên tháng 5. Khi dự báo, cần đủ dữ liệu từng giờ đã quan sát từ cuối train đến thời điểm dự báo.
+
+### Huấn luyện bằng dòng lệnh
+
 1. Clone repo, mở terminal tại thư mục repo.
 2. Chuẩn bị Python và thư viện. Môi trường đã kiểm chứng: Python 3.14.2; phiên bản thư viện ở requirements.txt. Chưa kiểm chứng cài mới trên Colab.
 
@@ -25,14 +35,33 @@ Sau khi chạy thử thành công, xem README mô hình để chỉnh grid và c
 | Bàn giao, đầu vào/đầu ra và quy tắc chung | [Hướng dẫn](Chuan_bi_chung/07_Kiem_tra_va_ban_giao/README.md) |
 | Chuỗi chuẩn bị 1–6 | [Hướng dẫn](Chuan_bi_chung/README.md) |
 
-## Repo chứa gì?
+## Cấu trúc dự án
 
-- Code kiểm tra nguồn, làm sạch, chọn vùng, tạo đặc trưng, chia tập, baseline và kiểm thử.
-- Khung bốn thuật toán cùng code CV/lưu mô hình/đánh giá dùng chung.
-- 18 file Parquet đã chia ở bước 5, schema/metadata tương ứng và baseline đã chọn. Các file này nhỏ, cần để thành viên clone về chạy ngay; không phải dữ liệu chuyến thô.
-- README hướng dẫn, requirements.txt và .gitignore.
+```text
+Chuan_bi_chung/
+  01_Kiem_tra_du_lieu/
+  02_Lam_sach_du_lieu/
+  03_Chon_khu_vuc/
+  04_Tao_dac_trung/
+  05_Chia_tap_va_tien_xu_ly/
+  06_Baseline_va_danh_gia/
+  07_Kiem_tra_va_ban_giao/
+Mo_hinh/
+  _dung_chung/
+  ensemble/
+    train.ipynb
+  01_Linear_Regression/
+    Bieu_do/
+    train_linear_v2.py
+  02_Ridge_Regression/
+  03_Decision_Tree/
+  04_Random_Forest/
+    rf_v2/
+```
 
-Không đưa slide, báo cáo, ảnh, dữ liệu gốc, pipeline đã fit, log, kết quả chạy thử hoặc ZIP vào repo. Đầu ra các bước 1–4/6/7 được tạo lại khi chạy; các README có thể mô tả những đầu ra chỉ xuất hiện sau khi chạy tương ứng.
+Các bước trong `Chuan_bi_chung/` chạy theo thứ tự số. Bước 5 có sẵn hai bộ dữ liệu, mỗi bộ gồm 18 tệp Parquet chia theo dịch vụ, tập dữ liệu và fold. Bốn mô hình gốc và Random Forest V2 dùng `Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/Ket_qua/`. Linear Regression V2 dùng `Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/Ket_qua_v2/`.
+
+Mỗi mô hình lưu kết quả chính trong `Ket_qua/` và kết quả chạy thử trong `Thu_chay/` cạnh tệp huấn luyện. Git bỏ qua cả hai thư mục này trong `Mo_hinh/`. Mã dùng chung nằm ở [Mo_hinh/_dung_chung/training.py](Mo_hinh/_dung_chung/training.py).
 
 ## Quy tắc dữ liệu và đánh giá
 
@@ -57,6 +86,7 @@ Sau khi đủ các đầu ra trên, mới chạy tổng kiểm tra 1–6. Nếu 
 
 ```powershell
 python -m unittest discover -s Chuan_bi_chung/07_Kiem_tra_va_ban_giao -p "test_buoc*.py" -v
+python -m unittest Mo_hinh.04_Random_Forest.rf_v2.test_forecast -v
 python Chuan_bi_chung/07_Kiem_tra_va_ban_giao/kiem_tra_ban_giao.py
 python Chuan_bi_chung/07_Kiem_tra_va_ban_giao/kiem_tra_grid_mo_hinh.py
 ```

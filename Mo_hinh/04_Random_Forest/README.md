@@ -1,10 +1,84 @@
-# Random Forest — công việc của thành viên phụ trách
+# Random Forest dự báo lượt đón taxi theo vùng
 
-## 1. Bạn cần hoàn thành gì?
+## Bản khuyến nghị — RF V2
 
-Huấn luyện **Random Forest riêng cho Yellow và Green**, thử tham số bằng CV, đánh giá validation, so baseline và bàn giao đủ code/kết quả/nhận xét. Không làm lại bước 1–6. Chưa chấm test tháng 6.
+Dùng [rf_v2/train_random_forest.py](rf_v2/train_random_forest.py) cho Yellow và Green. Mã lượt chạy chính thức là `20261214T104804Z_3d7f77ea` trong `rf_v2/Ket_qua/Yellow/` và `rf_v2/Ket_qua/Green/`. Giữ lại [mã V1](train_random_forest.py) và các lượt chạy ban đầu để đối chiếu.
 
-File bạn chỉnh và chạy: **`train_random_forest.py`** trong thư mục này. Khung đã chạy thử thành công; kết quả chính cần bạn chạy và phân tích.
+Mỗi dịch vụ có 27.110 mẫu train tháng 1–4/2023. Sau khi thử các cách tạo đặc trưng trên **train**, dùng cùng 6 cấu hình cho hai dịch vụ. Chọn theo MAE trung bình thấp nhất qua 3 fold thời gian, fit lại trên toàn bộ train rồi đánh giá 7.440 mẫu tháng 5. Tháng 5 đã được xem khi phân tích V1 nên đây là kết quả validation. **Chưa chấm test tháng 6.**
+
+| Dịch vụ | Phiên bản | MAE CV ± độ lệch chuẩn | MAE tháng 5 | RMSE tháng 5 | Giảm MAE so với V1 chính |
+|---|---|---:|---:|---:|---:|
+| Yellow | V1 F1 | 22,6428 ± 0,9479 | 23,2154 | 35,0522 | — |
+| Yellow | **V2 F1** | **18,4568 ± 0,3988** | **19,4451** | **30,1672** | **16,24%** |
+| Green | V1 F0 | 1,9608 ± 0,1086 | 1,9495 | 3,2383 | — |
+| Green | V1 F1 | 2,0056 ± 0,0614 | 1,9320 | 2,9799 | — |
+| Green | **V2 F1** | **1,7860 ± 0,0372** | **1,7866** | **2,8728** | **8,36%** |
+
+### Cấu hình chọn theo MAE CV
+
+| Dịch vụ | Số cây | max_features | min_samples_leaf | Lịch sử tối đa | pool | power | smooth |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Yellow | 240 | 0,30 | 15 | 112 ngày | 0,25 | 0,50 | 0,10 |
+| Green | 240 | 0,30 | 25 | 112 ngày | 0,80 | 0,40 | 0,10 |
+
+Giữ bootstrap, không đặt trần độ sâu, `random_state=42`. Khi fit, dùng 6 luồng. Khi dự báo, cộng kết quả theo thứ tự cố định. Hai cấu hình đứng đầu chỉ cách nhau 0,0089 MAE CV ở Yellow và 0,0012 ở Green. Đây là các cấu hình tốt nhất theo tiêu chí đã chọn trong lưới thử nghiệm.
+
+**Yellow.** MAE giảm ở cả 10 vùng, cả 31 ngày và cả 24 khung giờ khi tổng hợp riêng theo từng chiều. RMSE giảm 13,94% so với V1. So với baseline `lag_168`, MAE giảm 36,80%. Sai số còn cao nhất ở vùng 132 (MAE 30,63) và lúc 22 giờ (MAE 34,90). Lúc 1 giờ ngày 01/05, vùng 132 có 510 lượt trong khi mô hình dự báo 190,55 lượt. Đây là ví dụ về hạn chế khi nhu cầu tăng đột biến.
+
+**Green.** So với V1 F0, MAE giảm ở cả 10 vùng, ở 27/31 ngày và cả 24 khung giờ. RMSE giảm 11,29%. Nếu chỉ so cùng F1, MAE giảm 7,53% và RMSE giảm 3,59%. So với baseline `lag_168`, MAE giảm 26,68%. Sai số còn cao nhất ở vùng 74 (MAE 3,47) và lúc 17 giờ (MAE 2,90). Lúc 18 giờ ngày 29/05, vùng 74 có 74 lượt, mô hình dự báo 35,36.
+
+Cả hai có xu hướng dự báo thiếu, trung bình 1,01 lượt với Yellow và 0,24 lượt với Green mỗi vùng–giờ. Bảng đối chiếu trên máy nằm ở `rf_v2/Ket_qua/so_sanh_20261214T104804Z_3d7f77ea.csv`. Đã kiểm tra hai pipeline bằng cách nạp lại từ tiến trình mới, tính lại MAE/RMSE và so dự báo 1, 168, 360 giờ đầu với phần tương ứng khi chạy cả tháng.
+
+## Cách chạy bản nâng cấp
+
+Từ thư mục gốc, dùng Python có các thư viện trong `requirements.txt`. Các lượt dưới đây chạy bằng Python 3.13.5 và scikit-learn 1.8.0.
+
+```powershell
+python -m unittest Mo_hinh.04_Random_Forest.rf_v2.test_forecast -v
+python Mo_hinh/04_Random_Forest/rf_v2/train_random_forest.py --service both --feature-group F1 --smoke
+python Mo_hinh/04_Random_Forest/rf_v2/train_random_forest.py --service both --feature-group F1
+```
+
+Bản nâng cấp yêu cầu F1 và dùng dữ liệu gốc ở `Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/Ket_qua/`. Tên `v2` chỉ phiên bản mô hình. Không dùng dữ liệu thời tiết hay bộ `Ket_qua_v2`. Giữ nguyên các khóa, cách chia thời gian, tiền xử lý và hàm chấm điểm của nhóm.
+
+### Mô hình học gì?
+
+1. **Mức thường gặp.** Tại giờ t, dùng lịch sử `lag_1` để tra lượt đón cùng vùng, cùng giờ địa phương trong 84 hoặc 112 ngày trước. Ngày trùng thứ có trọng số 1. Các ngày tương tự có trọng số `pool`, giảm thêm khi liên quan tới thứ Hai, thứ Sáu hoặc cuối tuần. Trước 4 giờ sáng, dùng nhóm ngày của tối hôm trước. Giới hạn ảnh hưởng của giá trị cực đoan. Khi chưa có lịch sử phù hợp, dùng `lag_168`.
+2. **Làm mượt.** `smooth` quyết định tỷ trọng của hai giờ lân cận trên **những ngày trước**. Ví dụ, để ước tính 17 giờ hôm nay, có thể dùng cả 16 giờ và 18 giờ hôm qua. Mọi giá trị đều đã có trước lúc dự báo.
+3. **Thay đổi gần đây.** Từ chín cột F1, tính thêm độ lệch của các giờ đã qua so với mức thường gặp, xu hướng ngắn hạn của vùng và độ lệch chung trên 10 vùng. Vùng vẫn dùng one-hot. Đây là mô hình có bộ nhớ lịch sử, dùng nhiều ngữ cảnh hơn V1 dù cùng nhận F1.
+4. **Random Forest.** Gọi mức ước tính trên là b và đặt `g(x) = (x + 0,25)^power`. Rừng học phần dư `g(y) − g(b)` trên train. Khi dự báo, cộng trung bình đầu ra của các cây vào `g(b)`, đổi về đơn vị lượt đón, chặn âm và giữ số thực. Không đưa `pickup_count` hay thời gian tuyệt đối vào X.
+
+### Điều kiện khi dự báo
+
+Pipeline lưu lịch sử F1 của train. Mỗi lần gọi `predict`, truyền toàn bộ các giờ liên tiếp **từ giờ kế tiếp sau train** tới giờ muốn dự báo, mỗi giờ đủ 10 vùng theo mã tăng dần. Muốn lấy riêng giờ cuối, dùng 10 kết quả cuối. `predict` không thay đổi trạng thái. Không đưa một dòng riêng lẻ hoặc một tháng không nối tiếp vào mô hình.
+
+Chạy ví dụ sau từ thư mục gốc. Hàm `load_pipeline` hỗ trợ cả các tệp Joblib đã lưu trước khi đổi tên thư mục.
+
+```python
+from pathlib import Path
+import pandas as pd
+from importlib import import_module
+load_pipeline = import_module("Mo_hinh.04_Random_Forest.rf_v2").load_pipeline
+
+service = "yellow"  # hoặc "green"
+data = Path("Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/Ket_qua")
+runs = Path("Mo_hinh/04_Random_Forest/rf_v2/Ket_qua")
+pipe = load_pipeline(runs / service.capitalize() / "20261214T104804Z_3d7f77ea" / "pipeline.joblib")
+val = pd.read_parquet(data / service.capitalize() / "02_Validation" / f"{service}_validation.parquet")
+pred = pipe.predict(val[pipe.feature_names_in_])
+```
+
+Git bỏ qua `Ket_qua/` và `Thu_chay/`. Khi chuyển máy, giữ cả thư mục lượt chạy và mã nguồn trong `Mo_hinh/04_Random_Forest/rf_v2/`. Chạy lại sẽ tạo mã lượt chạy khác.
+
+## Tài liệu bản V1
+
+Các lệnh, thông số và kết quả dưới đây dành cho bản V1 để tái lập đối chứng.
+
+## 1. Trạng thái V1
+
+Đã huấn luyện riêng cho Yellow và Green trên dữ liệu `Ket_qua` của bước 5. Kết quả và phân tích ở [mục 7](#ket-qua). Tập test tháng 6 chưa được sử dụng.
+
+Để tái lập, chạy **`train_random_forest.py`** với các lệnh ở mục 3 và 7. Không cần chạy lại bước 1–6.
 
 ## 2. Đầu vào đã chuẩn bị
 
@@ -57,7 +131,7 @@ python Mo_hinh/04_Random_Forest/train_random_forest.py --service both
 
 Muốn chạy riêng, thay `both` bằng `yellow` hoặc `green`. Không cần tự viết vòng lặp CV hay tự fit scaler. Mỗi lần chạy tạo run_id mới, không ghi đè lần trước.
 
-## 4. Bạn sửa gì trong code?
+## 4. Cấu hình V1
 
 - `ESTIMATOR`: đối tượng thuật toán. Giữ đúng mô hình hồi quy được giao.
 - `PARAM_GRID`: tham số cho thí nghiệm chính. Tiền tố `model__` chỉ bước model trong Pipeline.
@@ -72,7 +146,7 @@ Muốn chạy riêng, thay `both` bằng `yellow` hoặc `green`. Không cần t
 
 Grid hiện tại có **8 cấu hình**. Mỗi bộ chạy **24 lượt fit CV + 1 lượt refit** trên toàn bộ train. Đây là grid khởi đầu, chưa phải tham số tối ưu đã chốt.
 
-**Việc tiếp theo của bạn:** Chạy 8 tổ hợp hiện có; chạy Yellow/Green riêng nếu cần theo dõi tài nguyên. Nếu thử thêm max_features, thêm model__max_features vào grid và ghi rõ thay đổi. Giữ n_jobs=1 trước, chỉ tăng khi đã kiểm tra RAM.
+Đã chạy đủ 8 tổ hợp với `n_jobs=1`, `random_state=42` và `max_features=1.0`. Giữ nguyên mã huấn luyện và cách đánh giá dùng chung.
 
 ## 5. Chương trình tự làm gì?
 
@@ -96,38 +170,71 @@ Kết quả chính ở `Ket_qua/Yellow/<run_id>/` và `Ket_qua/Green/<run_id>/` 
 | validation_metrics.json | MAE: trung bình số lượt sai tuyệt đối; RMSE: sai số căn bình phương trung bình, nhạy với lệch lớn; cùng đơn vị lượt/mẫu vùng–giờ |
 | validation_predictions.parquet | Khóa vùng–giờ, y_true, y_pred_raw, y_pred và lỗi; xem những mẫu lệch lớn |
 | baseline_comparison.json | MAE_difference = MAE mô hình − MAE baseline; âm nghĩa là mô hình có lỗi thấp hơn |
-| run_configuration.json và Ma_nguon_lan_chay/ | Toàn bộ grid, tham số estimator, phiên bản thư viện, hash và bản sao code thực sự đã chạy; dùng truy vết khi code hiện tại đã đổi |
+| run_configuration.json và source/ | Toàn bộ grid, tham số estimator, phiên bản thư viện, hash và bản sao code thực sự đã chạy; dùng truy vết khi code hiện tại đã đổi |
 | pipeline.joblib | Cả tiền xử lý và mô hình đã fit; dùng nạp lại/demo trong môi trường tương thích |
 
 Trong CSV, `mean_test_MAE/RMSE` và `split*_test_*` là **điểm âm trên phần validation của CV**, không phải test tháng 6. Đọc cột `mean_cv_*` đã đổi sang sai số dương; std không đổi dấu.
 
 Baseline cố định `lag_168` trên validation: Yellow MAE **30,768817**, RMSE **48,503046**; Green MAE **2,436828**, RMSE **3,999227**. So trong cùng dịch vụ. Không kết luận Green tốt hơn chỉ vì MAE nhỏ hơn Yellow; quy mô lượt đón khác nhau.
 
-## 7. Làm thêm và bàn giao
+<a id="ket-qua"></a>
 
-Nếu nhóm triển khai so sánh đặc trưng, chạy thêm cùng grid:
+## 7. Kết quả và bàn giao V1
+
+### Cách tái lập
+
+Đã chạy cả ba nhóm đặc trưng bằng Python 3.13.5 và các phiên bản trong `requirements.txt` (scikit-learn 1.8.0). Tại thư mục gốc, dùng môi trường đã cài các thư viện này và chạy:
 
 ```powershell
 python Mo_hinh/04_Random_Forest/train_random_forest.py --service both --feature-group F0
 python Mo_hinh/04_Random_Forest/train_random_forest.py --service both --feature-group F_lag
+python Mo_hinh/04_Random_Forest/train_random_forest.py --service both --feature-group F1
 ```
 
-F0 chỉ 4 biến lịch/vùng; F_lag thêm 4 lag; F1 thêm rolling. Cùng các mẫu đã đủ lịch sử, không tự chia lại dữ liệu. Đây là thí nghiệm bổ sung, không tự suy ra đã đáp ứng toàn bộ yêu cầu điểm cộng của môn.
+F0 dùng vùng và lịch. F_lag bổ sung bốn biến trễ. F1 thêm trung bình trượt 24 giờ. Cả ba dùng cùng mẫu và cùng 8 cấu hình. Mỗi dịch vụ chọn nhóm và tham số có **MAE trung bình thấp nhất trên 3 fold** trong tháng 1–4. Tháng 5 dùng để đánh giá sau khi chọn.
 
-Bàn giao **một run_id chính cho Yellow, một cho Green**, toàn bộ 8 file và thư mục Ma_nguon_lan_chay trong mỗi run, code đã dùng và nhận xét. Mỗi run tự lưu code/cấu hình; giữ nguyên cả thư mục run và các lần thử để truy vết. Không gộp pipeline của lần này với điểm lần khác.
+| Nhóm | Run ID dùng chung cho hai dịch vụ |
+|---|---|
+| F0 | `20261214T044629Z_3a9834a6` |
+| F_lag | `20261214T044629Z_ab8b5f5b` |
+| F1 | `20261214T044629Z_6a445135` |
 
-Điền nhận xét ngay cuối README này:
+### So sánh các nhóm đặc trưng
 
-| Nội dung | Yellow | Green |
-|---|---|---|
-| Run_id và nhóm đặc trưng chọn | Chưa chạy chính | Chưa chạy chính |
-| Tham số tốt nhất, MAE CV | Chưa có | Chưa có |
-| MAE/RMSE validation | Chưa có | Chưa có |
-| Tốt hơn baseline không? Chênh bao nhiêu? | Chưa có | Chưa có |
-| Đã thử thêm gì, vì sao giữ/bỏ? | Chưa có | Chưa có |
-| Lỗi lớn thường ở vùng/giờ nào, giới hạn gì? | Chưa có | Chưa có |
+Đơn vị là lượt đón trên một vùng trong một giờ. Cột CV ghi trung bình ± độ lệch chuẩn giữa ba fold. Mỗi dòng dùng cấu hình tốt nhất của nhóm đó.
 
-## 8. Cần hiểu để bảo vệ; xử lý lỗi
+| Dịch vụ | Nhóm | MAE CV | RMSE CV | MAE tháng 5 | RMSE tháng 5 |
+|---|---|---:|---:|---:|---:|
+| Yellow | Baseline lag_168 | — | — | 30,7688 | 48,5030 |
+| Yellow | F0 | 25,2952 ± 0,5685 | 38,5288 ± 1,4062 | 29,5958 | 45,7566 |
+| Yellow | F_lag | 22,8045 ± 0,9331 | 34,0175 ± 1,5941 | 23,4007 | 35,2798 |
+| Yellow | **F1** | **22,6428 ± 0,9479** | 33,6988 ± 1,5862 | **23,2154** | **35,0522** |
+| Green | Baseline lag_168 | — | — | 2,4368 | 3,9992 |
+| Green | **F0** | **1,9608 ± 0,1086** | 3,0580 ± 0,2451 | 1,9495 | 3,2383 |
+| Green | F_lag | 2,0165 ± 0,0661 | 3,0874 ± 0,0925 | 1,9534 | 3,0165 |
+| Green | F1 | 2,0056 ± 0,0614 | 3,0643 ± 0,0835 | **1,9320** | **2,9799** |
+
+### Hai mô hình chọn theo CV
+
+**Yellow — F1.** Chọn 200 cây, `max_depth=None`, `min_samples_leaf=5`. Với cùng độ sâu và số mẫu tối thiểu ở lá, tăng từ 100 lên 200 cây chỉ giảm MAE CV từ 22,6768 xuống 22,6428. Trên tháng 5, thêm các biến trễ giúp giảm MAE 6,1951 lượt so với F0. Trung bình trượt giúp giảm thêm 0,1853 lượt. So với baseline, MAE giảm **7,5534 lượt (24,55%)**, RMSE giảm **13,4508 lượt (27,73%)**.
+
+F1 dự báo thừa trung bình 2,33 lượt. Hai vùng có MAE cao nhất là 132 (34,30) và 138 (28,72). Tính trên tất cả các vùng theo giờ New York, MAE cao nhất lúc 22 giờ (40,51). Sai số đơn lẻ lớn nhất lại xảy ra lúc 0 giờ ngày 01/05 tại vùng 138, với dự báo 202,16 so với 486 lượt thực tế.
+
+**Green — F0.** Chọn 200 cây, `max_depth=None`, `min_samples_leaf=5`. MAE CV của 200 cây (1,96078) gần bằng 100 cây (1,96082). Trên tháng 5, F0 giảm **0,4873 lượt MAE (20,00%)** và **0,7610 lượt RMSE (19,03%)** so với baseline. F0 dự báo thừa trung bình 0,21 lượt. MAE cao nhất ở vùng 74 (3,77), tiếp theo là vùng 75 (3,00). Theo giờ New York, MAE cao nhất lúc 17 giờ (3,33).
+
+F0 chỉ dùng vùng và lịch nên cho cùng dự báo khi các biến này trùng nhau, kể cả khi nhu cầu vừa thay đổi mạnh. Lúc 18 giờ ngày 29/05 tại vùng 74, F0 dự báo 30,48 và F1 dự báo 37,57 trong khi thực tế có 74 lượt. **F1 có kết quả tháng 5 tốt nhất cho Green**, giảm thêm 0,0175 MAE và 0,2584 RMSE so với F0. Tuy nhiên, MAE CV của F1 cao hơn F0 nên giữ F0 theo tiêu chí đã chọn. Khi so sánh các thuật toán trên cùng 9 đặc trưng, dùng dòng F1 của Green.
+
+Cả hai mô hình chọn theo CV có MAE tháng 5 thấp hơn baseline ở từng vùng trong 10 vùng của dịch vụ tương ứng. Các kết quả này chỉ phản ánh dự báo từng giờ trong tháng 5. Chưa đánh giá trên tháng 6.
+
+### Tệp bàn giao
+
+- Yellow dùng `Ket_qua/Yellow/20261214T044629Z_6a445135/` (F1).
+- Green dùng `Ket_qua/Green/20261214T044629Z_3a9834a6/` (F0).
+- Bảng tổng hợp 6 lượt chạy nằm tại `Ket_qua/tong_hop_20261214T044629Z.csv` trên máy chạy. Các cột `delta_*` lấy sai số mô hình trừ baseline. Các cột `gain_pct_*` là phần trăm giảm sai số so với baseline.
+
+Đã kiểm tra đủ 8 tệp và thư mục `Ma_nguon_lan_chay` của mỗi lượt chạy, nạp lại pipeline và đối chiếu dự đoán với 7.440 mẫu validation cho từng dịch vụ. Git bỏ qua `Ket_qua/` theo quy định của dự án. Khi bàn giao, gửi nguyên thư mục của từng lượt chạy để giữ đúng mô hình, mã nguồn và kết quả.
+
+## 8. Giải thích V1 và xử lý lỗi
 
 **Thuật toán riêng:** Hiểu lấy mẫu bootstrap, huấn luyện nhiều cây và lấy trung bình dự đoán. Phân biệt với một Decision Tree. Cấu hình hiện tại dùng random_state=42, n_jobs=1 và max_features mặc định 1.0; không mô tả là chỉ lấy ngẫu nhiên một phần đặc trưng tại mỗi nút khi đang dùng giá trị này.
 

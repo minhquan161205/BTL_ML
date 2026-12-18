@@ -7,3 +7,7 @@ scipy==1.17.1
 joblib==1.5.3
 threadpoolctl==3.6.0
 tzdata==2025.3
+
+# Jupyter kernel and charts for Mo_hinh/ensemble/train.ipynb
+ipykernel==7.4.0
+matplotlib==3.11.2
