@@ -1,75 +1,80 @@
-"""KIẾN TRÚC LINEAR BASIS V2 (HỢP NHẤT TOÀN DIỆN TỪ V2+ & V3): TỐI ƯU HÓA MÔ HÌNH TUYẾN TÍNH.
+"""KIẾN TRÚC LINEAR BASIS V2 (100% THUẦN LINEAR REGRESSION OLS / WLS — KHÔNG DÙNG RIDGE).
 
-Chạy trên bộ dữ liệu đặc trưng V2 đã dọn sạch triệt để 5 nhóm nhiễu/đa cộng tuyến
-tại Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/Ket_qua_v2/ (21 đặc trưng cốt lõi: 9 danh mục + 12 số;
-đã loại bỏ hoàn toàn rolling_mean_1, borough/lat/lon, hour/dow sin/cos, lag_3/6/12, rolling_mean_3/6/12,
-weather_code, apparent_temperature, rain, wind_gusts_10m).
+Chạy trên bộ dữ liệu đặc trưng V2 sạch 21 thuộc tính (d_in = 65 cố định) tại
+Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/Ket_qua_v2/.
 
-Kế thừa và hợp nhất toàn bộ tinh hoa tuyến tính hóa:
-1. Tương tác không gian–thời gian có chọn lọc: zone x hour, zone x hour x is_weekend,
-   dow x hour, zone x dow, zone x is_rush_hour, holiday/cận lễ x lag & hour_sin/cos, rush x lag,
-   và trọng số lag thích nghi cho nhóm biến chuỗi thời gian cốt lõi (INT_TS_COMPACT).
-2. B-Spline bậc 2 theo phân vị tinh gọn (n_knots=4) trên 12 biến lag/rolling.
-3. Zone x Spline(lag_1): cho phép từng zone học đường cong phi tuyến riêng theo nhu cầu giờ liền trước.
-4. Tương tác đa thức bậc 3 có chọn lọc trên 4 lag cốt lõi (lag_1, lag_24, lag_168, rolling_mean_24).
-5. Biến đổi ổn định phương sai y^p (p=0.6) + Group-wise Ridge Regularization (alpha_main, alpha_int, alpha_zone_nl)
-   + Pseudo-Huber IRLS chuẩn hóa trọng số (mean(w) = 1.0).
+Tuân thủ tuyệt đối ranh giới thuật toán của đồ án:
+- Chỉ sử dụng `sklearn.linear_model.LinearRegression` (bình phương tối thiểu OLS và
+  bình phương tối thiểu có trọng số WLS / Pseudo-Huber IRLS).
+- Tuyệt đối KHÔNG sử dụng `Ridge` / phạt L2 (thuộc phạm vi `02_Ridge_Regression`),
+  cây quyết định, hay mô hình ngoài nhánh tuyến tính.
+
+Các cải tiến thuần Linear Basis đã kiểm chứng qua CV trên nền V2 sạch:
+1. Tương tác không gian–thời gian có chọn lọc theo quy mô dịch vụ:
+   - zone x hour, zone x hour x is_weekend, hour x wknd, zone x wknd.
+   - Cho phép tỉa khối thưa (drop_dow_hour, drop_zone_dow) để tránh quá khớp OLS trên
+     dữ liệu đếm thấp như Green, trong khi vẫn giữ đầy đủ cho Yellow.
+   - Thu gọn khối tương tác chuỗi thời gian (slim_ts=True) về 4 biến cốt lõi
+     [lag_1, lag_24, lag_168, rolling_mean_24] để loại bỏ 70 cột đa cộng tuyến trong OLS.
+2. Chuyển mạch ngày lễ & cao điểm nâng cao:
+   - holiday_lag_int + cặp Fourier giờ (sin/cos(2*pi*h/24)) dựng nội bộ từ cột one-hot hour.
+   - rush_zone_int & rush_lag_int.
+   - hol_temp=True: tương tác `is_holiday x temperature_2m` phân biệt lễ mùa đông lạnh vs lễ nắng ấm đầu hè.
+3. Mở rộng cơ sở phi tuyến thuần tham số:
+   - Quantile B-Spline tinh gọn (n_knots=4) trên 6 biến TS cốt lõi.
+   - Tương tác đa thức bậc 2 có chọn lọc (poly_core_deg=2) trên 4 lag cốt lõi (giúp Yellow, tắt ở Green).
+4. Biến đổi mục tiêu ổn định phương sai y^p (p=0.5 / 0.6) kết hợp Pseudo-Huber IRLS (WLS)
+   chuẩn hóa trọng số (mean(w) = 1.0).
 """
 import logging
 import time
 import numpy as np
 import pandas as pd
 from sklearn.base import BaseEstimator, RegressorMixin, TransformerMixin
-from sklearn.linear_model import LinearRegression, Ridge
+from sklearn.linear_model import LinearRegression
 from sklearn.preprocessing import PolynomialFeatures, SplineTransformer
 
 LOGGER = logging.getLogger('linear_regression_v2')
 
-INT_TS_COMPACT = [
+TS_ALL = [
     'numeric__lag_1', 'numeric__lag_2', 'numeric__lag_24', 'numeric__lag_168',
     'numeric__rolling_mean_24', 'numeric__rolling_std_24',
 ]
-BASIS_TS_ONLY = INT_TS_COMPACT
-CORE_CROSS_LAGS = [
-    'numeric__lag_1',
-    'numeric__lag_24',
-    'numeric__lag_168',
-    'numeric__rolling_mean_24',
+CORE_LAGS = [
+    'numeric__lag_1', 'numeric__lag_24', 'numeric__lag_168', 'numeric__rolling_mean_24',
 ]
 
 
 class RichLinearBasisV2(BaseEstimator, TransformerMixin):
-    """Tạo không gian đặc trưng tuyến tính hóa phân nhóm cho V2 tối ưu."""
+    """Tạo ma trận thiết kế tuyến tính hóa gọn, ít đa cộng tuyến cho V2 thuần OLS/WLS."""
 
     def __init__(
         self,
         interaction_mode='compact',
+        drop_dow_hour=False,
+        drop_zone_dow=False,
+        slim_ts=True,
         rush_zone_int=True,
         zone_hour_wknd=True,
         holiday_lag_int=True,
         rush_lag_int=True,
+        hol_temp=True,
         n_knots=4,
         knots='quantile',
-        poly_core_deg=3,
-        zone_spline_cols=('lag_1',),
-        zone_spline_knots=5,
-        alpha_main=0.5,
-        alpha_int=2.0,
-        alpha_zone_nl=5.0,
+        poly_core_deg=2,
     ):
         self.interaction_mode = interaction_mode
+        self.drop_dow_hour = drop_dow_hour
+        self.drop_zone_dow = drop_zone_dow
+        self.slim_ts = slim_ts
         self.rush_zone_int = rush_zone_int
         self.zone_hour_wknd = zone_hour_wknd
         self.holiday_lag_int = holiday_lag_int
         self.rush_lag_int = rush_lag_int
+        self.hol_temp = hol_temp
         self.n_knots = n_knots
         self.knots = knots
         self.poly_core_deg = poly_core_deg
-        self.zone_spline_cols = zone_spline_cols
-        self.zone_spline_knots = zone_spline_knots
-        self.alpha_main = alpha_main
-        self.alpha_int = alpha_int
-        self.alpha_zone_nl = alpha_zone_nl
 
     def fit(self, X, y=None):
         if not isinstance(X, pd.DataFrame):
@@ -78,7 +83,6 @@ class RichLinearBasisV2(BaseEstimator, TransformerMixin):
         cols = list(X.columns)
         self.feature_names_in_ = cols
         self.keep_cols_ = cols
-        self.n_main_ = len(self.keep_cols_)
 
         self.zone_cols_ = [c for c in cols if c.startswith('categorical__zone_id_')]
         self.hour_cols_ = [c for c in cols if c.startswith('categorical__hour_')]
@@ -89,16 +93,14 @@ class RichLinearBasisV2(BaseEstimator, TransformerMixin):
         self.bef_hol_col_ = ['categorical__is_before_holiday_1'] if 'categorical__is_before_holiday_1' in cols else []
         self.aft_hol_col_ = ['categorical__is_after_holiday_1'] if 'categorical__is_after_holiday_1' in cols else []
 
-        self.ts_cols_ = [c for c in INT_TS_COMPACT if c in cols]
-        self.basis_cols_ = [c for c in BASIS_TS_ONLY if c in cols]
-        self.hol_lag_cols_ = [c for c in CORE_CROSS_LAGS if c in cols]
-        # Nếu hour_sin/cos không còn trong schema thô (tránh cộng tuyến trong Z_main),
-        # dựng nội bộ vector trọng số Fourier từ các cột one-hot categorical__hour_<h> cho tương tác ngày lễ.
         self.hour_angles_ = np.array(
             [2.0 * np.pi * int(c.rsplit('_', 1)[-1]) / 24.0 for c in self.hour_cols_],
             dtype=np.float64,
         )
-        self.hol_cyc_cols_ = [c for c in ['numeric__hour_sin', 'numeric__hour_cos'] if c in cols]
+
+        self.ts_cols_ = [c for c in (CORE_LAGS if self.slim_ts else TS_ALL) if c in cols]
+        self.basis_cols_ = [c for c in TS_ALL if c in cols]
+        self.hol_lag_cols_ = [c for c in CORE_LAGS if c in cols]
         self.rush_lag_cols_ = [c for c in ['numeric__lag_1', 'numeric__lag_2', 'numeric__lag_24', 'numeric__lag_168'] if c in cols]
 
         self._num_tf = None
@@ -111,158 +113,117 @@ class RichLinearBasisV2(BaseEstimator, TransformerMixin):
             )
             self._num_tf.fit(X[self.basis_cols_].to_numpy(dtype=np.float64))
 
-        self._poly_cols = [c for c in CORE_CROSS_LAGS if c in cols]
+        self._poly_cols = [c for c in CORE_LAGS if c in cols]
         self._poly_tf = None
         if self.interaction_mode != 'none' and int(self.poly_core_deg) >= 2 and self._poly_cols:
             self._poly_tf = PolynomialFeatures(degree=int(self.poly_core_deg), include_bias=False)
             self._poly_tf.fit(X[self._poly_cols].to_numpy(dtype=np.float64))
-
-        self._zsp_cols = [f'numeric__{c}' for c in (self.zone_spline_cols or ()) if f'numeric__{c}' in cols]
-        self._zsp = None
-        if self.interaction_mode != 'none' and self._zsp_cols and self.zone_cols_:
-            self._zsp = SplineTransformer(
-                n_knots=int(self.zone_spline_knots),
-                degree=2,
-                knots='quantile',
-                include_bias=False,
-            )
-            self._zsp.fit(X[self._zsp_cols].to_numpy(dtype=np.float64))
 
         return self
 
     def transform(self, X):
         Z_main = X[self.keep_cols_].to_numpy(dtype=np.float64)
         if self.interaction_mode == 'none':
-            if self.alpha_main == 0.0:
-                return Z_main
-            return Z_main * (1.0 / np.sqrt(max(float(self.alpha_main), 1e-8)))
+            return Z_main
 
         zones = X[self.zone_cols_].to_numpy(dtype=np.float64)
         hours = X[self.hour_cols_].to_numpy(dtype=np.float64)
         dows = X[self.dow_cols_].to_numpy(dtype=np.float64)
         wknd = X[self.wknd_col_].to_numpy(dtype=np.float64) if self.wknd_col_ else None
 
-        int_blocks = []
+        blocks = [Z_main]
         if zones.shape[1] and hours.shape[1]:
             zh = (zones[:, :, None] * hours[:, None, :]).reshape(len(X), -1)
-            int_blocks.append(zh)
+            blocks.append(zh)
             if self.zone_hour_wknd and wknd is not None:
-                int_blocks.append(zh * wknd)
+                blocks.append(zh * wknd)
         if wknd is not None:
             if hours.shape[1]:
-                int_blocks.append(hours * wknd)
+                blocks.append(hours * wknd)
             if zones.shape[1]:
-                int_blocks.append(zones * wknd)
-        if dows.shape[1] and hours.shape[1]:
-            int_blocks.append((dows[:, :, None] * hours[:, None, :]).reshape(len(X), -1))
-        if zones.shape[1] and dows.shape[1]:
-            int_blocks.append((zones[:, :, None] * dows[:, None, :]).reshape(len(X), -1))
+                blocks.append(zones * wknd)
+        if (not self.drop_dow_hour) and dows.shape[1] and hours.shape[1]:
+            blocks.append((dows[:, :, None] * hours[:, None, :]).reshape(len(X), -1))
+        if (not self.drop_zone_dow) and zones.shape[1] and dows.shape[1]:
+            blocks.append((zones[:, :, None] * dows[:, None, :]).reshape(len(X), -1))
 
         if self.rush_zone_int and self.rush_col_ and zones.shape[1]:
-            int_blocks.append(zones * X[self.rush_col_].to_numpy(dtype=np.float64))
+            blocks.append(zones * X[self.rush_col_].to_numpy(dtype=np.float64))
 
         if self.holiday_lag_int and self.hol_col_:
             hol = X[self.hol_col_].to_numpy(dtype=np.float64)
             if self.hol_lag_cols_:
                 hl = X[self.hol_lag_cols_].to_numpy(dtype=np.float64)
-                int_blocks.append(hol * hl)
+                blocks.append(hol * hl)
                 if self.bef_hol_col_:
-                    int_blocks.append(X[self.bef_hol_col_].to_numpy(dtype=np.float64) * hl[:, :min(2, hl.shape[1])])
+                    blocks.append(X[self.bef_hol_col_].to_numpy(dtype=np.float64) * hl[:, :min(2, hl.shape[1])])
                 if self.aft_hol_col_:
-                    int_blocks.append(X[self.aft_hol_col_].to_numpy(dtype=np.float64) * hl[:, :min(2, hl.shape[1])])
-            if self.hol_cyc_cols_:
-                int_blocks.append(hol * X[self.hol_cyc_cols_].to_numpy(dtype=np.float64))
-            elif hours.shape[1] and len(self.hour_angles_) == hours.shape[1]:
+                    blocks.append(X[self.aft_hol_col_].to_numpy(dtype=np.float64) * hl[:, :min(2, hl.shape[1])])
+            if hours.shape[1] and len(self.hour_angles_) == hours.shape[1]:
                 h_sin = hours @ np.sin(self.hour_angles_)[:, None]
                 h_cos = hours @ np.cos(self.hour_angles_)[:, None]
-                int_blocks.append(hol * np.hstack([h_sin, h_cos]))
+                blocks.append(hol * np.hstack([h_sin, h_cos]))
+            if self.hol_temp and 'numeric__temperature_2m' in X.columns:
+                blocks.append(hol * X[['numeric__temperature_2m']].to_numpy(dtype=np.float64))
 
         if self.rush_lag_int and self.rush_col_ and self.rush_lag_cols_:
-            int_blocks.append(X[self.rush_col_].to_numpy(dtype=np.float64) * X[self.rush_lag_cols_].to_numpy(dtype=np.float64))
+            blocks.append(X[self.rush_col_].to_numpy(dtype=np.float64) * X[self.rush_lag_cols_].to_numpy(dtype=np.float64))
 
         if self.ts_cols_:
             ts = X[self.ts_cols_].to_numpy(dtype=np.float64)
             if zones.shape[1]:
-                int_blocks.append((zones[:, :, None] * ts[:, None, :]).reshape(len(X), -1))
+                blocks.append((zones[:, :, None] * ts[:, None, :]).reshape(len(X), -1))
             if hours.shape[1]:
-                int_blocks.append((hours[:, :, None] * ts[:, None, :]).reshape(len(X), -1))
+                blocks.append((hours[:, :, None] * ts[:, None, :]).reshape(len(X), -1))
             if wknd is not None:
-                int_blocks.append(wknd * ts)
+                blocks.append(wknd * ts)
 
         if self._num_tf is not None and self.basis_cols_:
-            int_blocks.append(self._num_tf.transform(X[self.basis_cols_].to_numpy(dtype=np.float64)))
+            blocks.append(self._num_tf.transform(X[self.basis_cols_].to_numpy(dtype=np.float64)))
 
-        Z_int = np.hstack(int_blocks) if int_blocks else np.empty((len(X), 0), dtype=np.float64)
-
-        znl_blocks = []
         if self._poly_tf is not None and self._poly_cols:
-            p_mat = self._poly_tf.transform(X[self._poly_cols].to_numpy(dtype=np.float64))
-            znl_blocks.append(p_mat[:, len(self._poly_cols):])
+            pm = self._poly_tf.transform(X[self._poly_cols].to_numpy(dtype=np.float64))
+            blocks.append(pm[:, len(self._poly_cols):])
 
-        if self._zsp is not None and self._zsp_cols:
-            z_mat = zones
-            sp = self._zsp.transform(X[self._zsp_cols].to_numpy(dtype=np.float64))
-            znl_blocks.append((z_mat[:, :, None] * sp[:, None, :]).reshape(len(X), -1))
-
-        Z_znl = np.hstack(znl_blocks) if znl_blocks else np.empty((len(X), 0), dtype=np.float64)
-
-        if self.alpha_main == 0.0 and self.alpha_int == 0.0 and self.alpha_zone_nl == 0.0:
-            parts = [Z_main]
-            if Z_int.shape[1] > 0:
-                parts.append(Z_int)
-            if Z_znl.shape[1] > 0:
-                parts.append(Z_znl)
-            return np.hstack(parts)
-
-        s_main = 1.0 / np.sqrt(max(float(self.alpha_main), 1e-8))
-        parts = [Z_main * s_main]
-        if Z_int.shape[1] > 0:
-            s_int = 1.0 / np.sqrt(max(float(self.alpha_int), 1e-8))
-            parts.append(Z_int * s_int)
-        if Z_znl.shape[1] > 0:
-            s_znl = 1.0 / np.sqrt(max(float(self.alpha_zone_nl), 1e-8))
-            parts.append(Z_znl * s_znl)
-        return np.hstack(parts)
+        return np.hstack(blocks)
 
 
 class AdaptiveLinearRegressorV2(BaseEstimator, RegressorMixin):
-    """Mô hình Linear Basis V2 tối ưu: Group-wise Ridge + Pseudo-Huber IRLS chuẩn hóa trọng số."""
+    """Mô hình Linear Basis V2: 100% thuần LinearRegression (OLS / Pseudo-Huber WLS)."""
 
     def __init__(
         self,
         fit_intercept=True,
         interaction_mode='compact',
+        drop_dow_hour=False,
+        drop_zone_dow=False,
+        slim_ts=True,
         rush_zone_int=True,
         zone_hour_wknd=True,
         holiday_lag_int=True,
         rush_lag_int=True,
+        hol_temp=True,
         n_knots=4,
         knots='quantile',
-        poly_core_deg=3,
-        zone_spline_cols=('lag_1',),
-        zone_spline_knots=5,
-        alpha_main=0.5,
-        alpha_int=2.0,
-        alpha_zone_nl=5.0,
+        poly_core_deg=2,
         target_power=0.6,
         irls_mode='pseudo_huber',
         irls_steps=3,
-        huber_delta=1.0,
+        huber_delta=0.75,
     ):
         self.fit_intercept = fit_intercept
         self.interaction_mode = interaction_mode
+        self.drop_dow_hour = drop_dow_hour
+        self.drop_zone_dow = drop_zone_dow
+        self.slim_ts = slim_ts
         self.rush_zone_int = rush_zone_int
         self.zone_hour_wknd = zone_hour_wknd
         self.holiday_lag_int = holiday_lag_int
         self.rush_lag_int = rush_lag_int
+        self.hol_temp = hol_temp
         self.n_knots = n_knots
         self.knots = knots
         self.poly_core_deg = poly_core_deg
-        self.zone_spline_cols = zone_spline_cols
-        self.zone_spline_knots = zone_spline_knots
-        self.alpha_main = alpha_main
-        self.alpha_int = alpha_int
-        self.alpha_zone_nl = alpha_zone_nl
         self.target_power = target_power
         self.irls_mode = irls_mode
         self.irls_steps = irls_steps
@@ -273,18 +234,17 @@ class AdaptiveLinearRegressorV2(BaseEstimator, RegressorMixin):
         y_arr = np.asarray(y, dtype=np.float64)
         self.basis_ = RichLinearBasisV2(
             interaction_mode=self.interaction_mode,
+            drop_dow_hour=self.drop_dow_hour,
+            drop_zone_dow=self.drop_zone_dow,
+            slim_ts=self.slim_ts,
             rush_zone_int=self.rush_zone_int,
             zone_hour_wknd=self.zone_hour_wknd,
             holiday_lag_int=self.holiday_lag_int,
             rush_lag_int=self.rush_lag_int,
+            hol_temp=self.hol_temp,
             n_knots=self.n_knots,
             knots=self.knots,
             poly_core_deg=self.poly_core_deg,
-            zone_spline_cols=self.zone_spline_cols,
-            zone_spline_knots=self.zone_spline_knots,
-            alpha_main=self.alpha_main,
-            alpha_int=self.alpha_int,
-            alpha_zone_nl=self.alpha_zone_nl,
         )
         Z = self.basis_.fit_transform(X, y_arr)
         self.d_expanded_ = int(Z.shape[1])
@@ -295,11 +255,7 @@ class AdaptiveLinearRegressorV2(BaseEstimator, RegressorMixin):
             else y_arr
         )
 
-        use_ols = (self.alpha_main == 0.0 and self.alpha_int == 0.0 and self.alpha_zone_nl == 0.0)
-        if use_ols:
-            self.reg_ = LinearRegression(fit_intercept=self.fit_intercept)
-        else:
-            self.reg_ = Ridge(alpha=1.0, fit_intercept=self.fit_intercept)
+        self.reg_ = LinearRegression(fit_intercept=self.fit_intercept)
         self.reg_.fit(Z, y_t)
 
         if self.irls_mode != 'none' and int(self.irls_steps) > 0:
@@ -309,25 +265,25 @@ class AdaptiveLinearRegressorV2(BaseEstimator, RegressorMixin):
                 res = np.abs(y_t - self.reg_.predict(Z))
                 if self.irls_mode == 'pseudo_huber':
                     w = 1.0 / np.sqrt(1.0 + (res / delta) ** 2)
+                    w = w / np.mean(w)
                 elif self.irls_mode == 'l1':
                     w = 1.0 / np.maximum(res, eps)
                 else:
                     raise ValueError(f'Unknown irls_mode: {self.irls_mode}')
-                w = w / np.mean(w)
                 self.reg_.fit(Z, y_t, sample_weight=w)
 
         elapsed = time.perf_counter() - t0
         LOGGER.info(
-            'Fit AdaptiveLinearRegressorV2(n=%d, d_in=%d, d_exp=%d, knots=%d, poly=%d, zsp=%s, alpha=(%.2f,%.2f,%.2f), p=%.2f, irls=%s:%d@%.2f) in %.2fs',
+            'Fit AdaptiveLinearRegressorV2(n=%d, d_in=%d, d_exp=%d, drop_dh=%s, drop_zd=%s, slim=%s, knots=%d, poly=%d, holT=%s, p=%.2f, irls=%s:%d@%.2f) in %.2fs',
             len(y_arr),
             X.shape[1],
             Z.shape[1],
+            self.drop_dow_hour,
+            self.drop_zone_dow,
+            self.slim_ts,
             self.n_knots,
             self.poly_core_deg,
-            self.zone_spline_cols,
-            self.alpha_main,
-            self.alpha_int,
-            self.alpha_zone_nl,
+            self.hol_temp,
             self.target_power,
             self.irls_mode,
             self.irls_steps,
