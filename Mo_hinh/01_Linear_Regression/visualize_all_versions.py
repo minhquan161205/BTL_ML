@@ -35,8 +35,8 @@ plt.rcParams['grid.alpha'] = 0.25
 plt.rcParams['axes.spines.top'] = False
 plt.rcParams['axes.spines.right'] = False
 
-V1_RUN_ID = '20261203T030733Z_4067f2c1'
-V2_RUN_ID = '20261205T081224Z_050c7cba'
+V1_RUN_ID = '20261216T144423Z_012e74eb'
+V2_RUN_ID = '20261216T144636Z_e563b408'
 
 PALETTE = {
     'Baseline (lag_168)': '#94A3B8',
@@ -186,7 +186,7 @@ def plot_01_all_metrics(summary_df, out_dir):
 def plot_02_progression_to_v2(summary_df, cv_by_svc, out_dir):
     fig, axes = plt.subplots(2, 2, figsize=(16, 10), gridspec_kw={'height_ratios': [2.2, 1.1]})
     models = list(PALETTE.keys())
-    short_labels = ['Baseline\n(lag_168)', 'V1 OLS\ngốc', 'V1 Adaptive\nLinear', 'V2 Tối ưu\n(F2 sạch)']
+    short_labels = ['Baseline\n(lag_168)', 'V1 OLS\ngốc', 'V1 Adaptive\nLinear', 'V2 Tối ưu\n(Thuần OLS/WLS)']
 
     for col_idx, (svc, title) in enumerate([('yellow', 'Yellow Taxi (Top 10 vùng đông)'), ('green', 'Green Taxi (Top 10 vùng ngoài)')]):
         ax_top = axes[0, col_idx]

@@ -1,5 +1,5 @@
-"""Huấn luyện chính thức Linear Basis V2 (đã hợp nhất toàn bộ tinh hoa tối ưu từ V2+ & V3)
-trên bộ dữ liệu đặc trưng sạch nhiễu tại Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/Ket_qua_v2/.
+"""Huấn luyện chính thức Linear Basis V2 (100% thuần LinearRegression OLS/WLS — không dùng Ridge)
+trên bộ dữ liệu đặc trưng sạch 21 thuộc tính tại Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/Ket_qua_v2/.
 
 Kết quả lưu vào Mo_hinh/01_Linear_Regression/Ket_qua_v2/ (không ghi đè V1 tại Ket_qua/).
 Tuyệt đối không mở tập Test tháng 6 trong quá trình phát triển và lựa chọn mô hình.
@@ -70,48 +70,43 @@ def setup_logger(is_smoke):
         fh = logging.FileHandler(log_path, encoding='utf-8')
         fh.setFormatter(fmt)
         logger.addHandler(fh)
-        logger.info('Bat dau phien train V2. Log luu tai: %s', log_path)
+        logger.info('Bat dau phien train V2 (pure OLS/WLS). Log luu tai: %s', log_path)
         return log_path
     return None
 
 
 PARAM_GRID_V2 = [
-    # 0. Điểm neo tham chiếu không điều chuẩn trong cùng lưới CV (OLS + tương tác cơ sở, knots=6)
+    # 0. Điểm neo V2 OLS cộng tính thuần trên 21 đặc trưng (d_exp=65)
     {
-        'model__n_knots': [6],
-        'model__poly_core_deg': [0],
-        'model__zone_spline_cols': [()],
-        'model__alpha_main': [0.0],
-        'model__alpha_int': [0.0],
-        'model__alpha_zone_nl': [0.0],
-        'model__target_power': [0.6],
+        'model__interaction_mode': ['none'],
+        'model__target_power': [1.0],
         'model__irls_mode': ['none'],
         'model__irls_steps': [0],
     },
-    # 1. V2 Tối ưu: Group Ridge nhẹ–vừa + zone x Spline + Pseudo-Huber IRLS (poly3 = 0 vs 3)
+    # 1. Nhánh đầy đủ đường cong thứ (tối ưu cho dịch vụ mật độ cao như Yellow)
     {
+        'model__interaction_mode': ['compact'],
+        'model__drop_dow_hour': [False],
+        'model__drop_zone_dow': [False],
+        'model__slim_ts': [True],
+        'model__hol_temp': [True],
         'model__n_knots': [4],
-        'model__poly_core_deg': [0, 3],
-        'model__zone_spline_cols': [('lag_1',), ('lag_1', 'lag_24')],
-        'model__zone_spline_knots': [5],
-        'model__alpha_main': [0.5],
-        'model__alpha_int': [2.0],
-        'model__alpha_zone_nl': [5.0],
-        'model__target_power': [0.6],
+        'model__poly_core_deg': [0, 2],
+        'model__target_power': [0.5, 0.6],
         'model__irls_mode': ['pseudo_huber'],
         'model__irls_steps': [3],
         'model__huber_delta': [0.75, 1.0],
     },
-    # 2. V2 Tối ưu: Group Ridge mạnh hơn (tối ưu cho dữ liệu đếm thấp/nhiều 0 như Green)
+    # 2. Nhánh tỉa khối thưa dow x hour & zone x dow (tối ưu chống quá khớp cho dữ liệu đếm thấp như Green)
     {
+        'model__interaction_mode': ['compact'],
+        'model__drop_dow_hour': [True],
+        'model__drop_zone_dow': [True],
+        'model__slim_ts': [True],
+        'model__hol_temp': [True],
         'model__n_knots': [4],
-        'model__poly_core_deg': [0, 3],
-        'model__zone_spline_cols': [('lag_1',), ('lag_1', 'lag_24')],
-        'model__zone_spline_knots': [5],
-        'model__alpha_main': [1.0],
-        'model__alpha_int': [5.0],
-        'model__alpha_zone_nl': [15.0],
-        'model__target_power': [0.6],
+        'model__poly_core_deg': [0, 2],
+        'model__target_power': [0.5, 0.6],
         'model__irls_mode': ['pseudo_huber'],
         'model__irls_steps': [3],
         'model__huber_delta': [0.5, 0.75],
@@ -119,12 +114,13 @@ PARAM_GRID_V2 = [
 ]
 
 SMOKE_GRID_V2 = {
+    'model__interaction_mode': ['compact'],
+    'model__drop_dow_hour': [True],
+    'model__drop_zone_dow': [True],
+    'model__slim_ts': [True],
+    'model__hol_temp': [True],
     'model__n_knots': [4],
     'model__poly_core_deg': [0],
-    'model__zone_spline_cols': [('lag_1',)],
-    'model__alpha_main': [0.5],
-    'model__alpha_int': [2.0],
-    'model__alpha_zone_nl': [5.0],
     'model__target_power': [0.6],
     'model__irls_mode': ['none'],
     'model__irls_steps': [0],
