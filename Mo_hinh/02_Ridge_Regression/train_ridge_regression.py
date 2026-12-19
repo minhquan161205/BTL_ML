@@ -18,7 +18,7 @@ HERE = Path(__file__).resolve().parent
 
 
 def runtime_hashes():
-    return dict(cv.runtime_hashes(), **{'Mo_hinh/02_Ridge_Regression/train_ridge_regression.py': cv.digest(__file__)})
+    return dict(cv.runtime_hashes(), **{'Mo_hinh/02_Ridge_Regression/train_ridge_regression.py': cv.source_digest(__file__)})
 
 
 def check_period(keys, service, months):

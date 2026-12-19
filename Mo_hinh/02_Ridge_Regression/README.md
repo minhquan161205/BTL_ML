@@ -1,8 +1,10 @@
 # Ridge Regression
 
+**Ridge độc lập với phần Linear:** không import, nạp lớp hoặc kiểm tra hash từ thư mục `01_Linear_Regression`. Tiền xử lý/chia tập/scorer vẫn dùng phần chuẩn bị chung của nhóm.
+
 Phương pháp, lý thuyết và toàn bộ kết quả nằm trong **[KET_QUA_THUC_NGHIEM.md](KET_QUA_THUC_NGHIEM.md)**.
 
-- `train_ridge_experiments.py`: CV tháng 1–4, tìm alpha coarse/fine cho F1/F2 và base/interaction.
+- `train_ridge_experiments.py`: chứa lớp `RidgeInteractions` tạo tương tác, chạy CV tháng 1–4 và tìm alpha coarse/fine cho F1/F2 và base/interaction.
 - `train_ridge_regression.py`: lấy ứng viên CV tốt nhất trong từng bộ, refit trên tháng 1–4, chọn bộ bằng MAE tháng 5; có kết quả rồi thì kiểm chứng và dùng lại, không fit.
 - `ridge_experiments.json`: các bộ, cách biểu diễn và dải tìm alpha.
 - `evaluate_ridge.py`: nạp hai pipeline đã chọn, chấm tháng 6, tổng hợp lỗi; `--plots` gọi bộ vẽ chung; không fit. Chạy lại chỉ kiểm chứng và dùng kết quả cũ.
@@ -50,10 +52,12 @@ python Mo_hinh/02_Ridge_Regression/train_ridge_experiments.py --matrix --service
 python Mo_hinh/02_Ridge_Regression/train_ridge_regression.py --service both --results <thu_muc_moi>
 ```
 
-CV mới tự tính coarse/fine, từ chối ghi đè output đã có. Có thể thay `--matrix` bằng `--feature-group F2 --representation interaction`. Bộ validation/test bị sửa hoặc chưa hoàn tất sẽ bị từ chối, không âm thầm fit lại. Runner dùng loader/preprocessing/scorer chung và RichLinearBasisV2 có sẵn. Khi chưa có hình, chạy `plot_ridge.py` để tạo; khi mã vẽ thay đổi, cần `--refresh`. Tùy chọn này không bỏ qua kiểm chứng mô hình, dữ liệu, điểm và hash PNG cũ. Hash mã vẽ và quy tắc chọn ví dụ nằm trong `test.figures`.
+CV mới tự tính coarse/fine, từ chối ghi đè output đã có. Có thể thay `--matrix` bằng `--feature-group F2 --representation interaction`. Bộ validation/test bị sửa hoặc chưa hoàn tất sẽ bị từ chối, không âm thầm fit lại. Runner dùng loader/preprocessing/scorer chung; `RidgeInteractions` nằm ngay trong mã Ridge. Các mô hình đã lưu dùng lớp này nên không cần code phần 1 để nạp/dự đoán. Khi chưa có hình, chạy `plot_ridge.py` để tạo; khi mã vẽ thay đổi, cần `--refresh`. Tùy chọn này không bỏ qua kiểm chứng mô hình, dữ liệu, điểm và hash PNG cũ. Hash mã vẽ và quy tắc chọn ví dụ nằm trong `test.figures`.
 
-Môi trường artifact đã kiểm chứng: numpy2.3.4, pandas2.3.3, scikit-learn1.7.2, scipy1.16.2, pyarrow23.0.1, joblib1.5.2, threadpoolctl3.6.0; biểu đồ dùng matplotlib3.9.2. `requirements.txt` chung đang ghim một số phiên bản khác và chưa có matplotlib: khi nạp artifact cũ cần đối chiếu phiên bản trong `cau_hinh.json`, không tự nâng môi trường theo file chung.
+Môi trường artifact đã kiểm chứng: numpy2.3.4, pandas2.3.3, scikit-learn1.7.2, scipy1.16.2, pyarrow23.0.1, joblib1.5.2, threadpoolctl3.6.0; biểu đồ dùng matplotlib3.9.2. `requirements.txt` chung hiện ghim một số phiên bản khác: khi nạp artifact cũ cần đối chiếu phiên bản trong `cau_hinh.json`, không tự nâng môi trường theo file chung.
 
 Đã chấm đủ 7.200 mẫu test tháng 6 mỗi dịch vụ, dùng mô hình học tháng 1–4 và chọn bằng tháng 5; không refit tháng 5 hay chỉnh alpha sau test. MAE/RMSE: Yellow **21.306289/31.494187**, Green **1.823972/2.778131**. So baseline lag_168 cùng test, MAE giảm **37.39%/26.72%**. Chỉ đối chiếu Linear trên tháng 5 vì thiếu artifact test gốc của phần trước.
 
-Phương pháp chấm, phân tích lỗi, cách đọc năm hình và giới hạn kết quả ở mục 8 của file kết quả chung. Output vẫn bị Git ignore: bàn giao pipeline đã fit cần kèm `Ket_qua/`. Không giữ bản sao mã nguồn/run lịch sử; metadata chỉ lưu hash và thông tin xuất xứ.
+Phương pháp chấm, phân tích lỗi, cách đọc năm hình và giới hạn kết quả ở mục 8 của file kết quả chung. `Ket_qua/` hiện chưa được Git theo dõi; khi bàn giao pipeline đã fit cần kèm cả thư mục này. Không giữ bản sao mã nguồn/run lịch sử; metadata chỉ lưu hash và thông tin xuất xứ.
+
+Bốn pipeline cũ đã được chuyển sang lớp tương tác của Ridge, giữ nguyên preprocessing và hệ số đã học; không huấn luyện lại. CV, alpha, toàn bộ dự đoán, điểm và 5 PNG giữ nguyên. `independence_revision` trong metadata ghi hash trước/sau và kiểm chứng chuyển đổi. Hash mã Python chuẩn hóa CRLF về LF để không lỗi chỉ vì xuống dòng khi pull; hash artifact vẫn kiểm tra từng byte. Bảng Linear chỉ là tham chiếu tĩnh trong báo cáo, không phải đầu vào chạy Ridge.

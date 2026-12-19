@@ -9,7 +9,7 @@ import pandas as pd
 
 import evaluate_ridge as ev
 
-RENDERER_SHA256 = ev.cv.digest(__file__)
+RENDERER_SHA256 = ev.cv.source_digest(__file__)
 SERVICES = ['yellow', 'green']
 COLORS = {'yellow': '#b57900', 'green': '#087f70'}
 DARK, GRAY = '#26343d', '#8a939d'
@@ -33,7 +33,7 @@ def trace_window(table, train_frame):
 
 def check_previous(folder, meta, refresh):
     """Verify old bytes before authorizing replacement; never sign an altered PNG."""
-    if ev.cv.digest(__file__) != RENDERER_SHA256:
+    if ev.cv.source_digest(__file__) != RENDERER_SHA256:
         raise ValueError('Renderer source changed after loading; restart before drawing')
     saved = meta['test'].get('figures')
     target = folder / 'Bieu_do'
@@ -169,7 +169,7 @@ def render(folder, refresh=False):
         hashes = {'Bieu_do/'+n: ev.cv.digest(stage/n) for n in ev.FIGURES}
         ev.guard(folder, meta)
         ev.cv.check_artifacts(folder, meta['test']['artifact_sha256'], meta['test']['artifact_sha256'].keys())
-        if ev.cv.read_json(folder/'cau_hinh.json') != meta or ev.cv.digest(__file__) != renderer_hash:
+        if ev.cv.read_json(folder/'cau_hinh.json') != meta or ev.cv.source_digest(__file__) != renderer_hash:
             raise ValueError('Metadata or renderer changed while drawing')
         check_previous(folder, meta, refresh)
         target = folder/'Bieu_do'

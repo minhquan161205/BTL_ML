@@ -1,6 +1,6 @@
 # Ridge Regression — phương pháp và kết quả thí nghiệm
 
-**Cập nhật 16/12/2026:** giữ hai bộ F1/F2, hai biểu diễn base/interaction và hai loại taxi Yellow/Green. Có 8 cấu hình CV → 4 ứng viên validation → 2 mô hình cuối. Đã chấm test và có năm biểu đồ.
+**Trạng thái hiện tại:** giữ hai bộ F1/F2, hai biểu diễn base/interaction và hai loại taxi Yellow/Green. Có 8 cấu hình CV → 4 ứng viên validation → 2 mô hình cuối. Đã chấm test và có năm biểu đồ. Phần Ridge tự quản lý mã tạo tương tác và mô hình; không cần thư mục Linear để chạy.
 
 ## 1. Các kiến thức cần hiểu để đọc kết quả và bảo vệ
 
@@ -113,7 +113,7 @@ Ridge vẫn tuyến tính theo các hệ số w, dù ma trận đầu vào chứ
 
 ### IRLS và biến đổi nhãn có dùng không?
 
-IRLS là lặp việc giải hồi quy có trọng số rồi cập nhật trọng số theo sai số, để thay đổi cách mô hình chú trọng từng mẫu. Biến đổi nhãn như căn bậc hai thay đổi thang đo y trước khi học rồi đổi ngược khi dự đoán. Cả hai đều không dùng trong đợt Ridge này: giữ nhãn gốc, không IRLS. Chỉ tái sử dụng bộ tạo đặc trưng của Linear, không lấy nguyên estimator của họ rồi đổi tên.
+IRLS là lặp việc giải hồi quy có trọng số rồi cập nhật trọng số theo sai số, để thay đổi cách mô hình chú trọng từng mẫu. Biến đổi nhãn như căn bậc hai thay đổi thang đo y trước khi học rồi đổi ngược khi dự đoán. Cả hai đều không dùng trong đợt Ridge này: giữ nhãn gốc, không IRLS. Bộ tạo tương tác là lớp `RidgeInteractions` nằm trong mã Ridge; không import lớp hay estimator từ phần Linear.
 
 ## 2. Hai bộ đặc trưng và hai cách biểu diễn
 
@@ -131,9 +131,9 @@ F2 dùng thời tiết cùng giờ theo schema đã có. Khi dự báo thực t�
 
 Mỗi bộ đặc trưng có hai cách biểu diễn: base và interaction. Chạy riêng cho Yellow và Green: 2 bộ × 2 biểu diễn × 2 dịch vụ = **8 trường hợp**. Hai cách biểu diễn trong cùng bộ dùng cùng đặc trưng gốc; số cột sau biến đổi khác nhau.
 
-Dùng trực tiếp `RichLinearBasisV2` từ phần Linear v2 với `interaction_mode='compact'`, `n_knots=0`, `poly_core_deg=0` và tắt phần mở rộng phi tuyến riêng từng vùng. Chỉ bật các tương tác có sẵn khi cột tương ứng hiện diện; không sửa mã của thành viên Linear.
+Dùng lớp `RidgeInteractions` ngay trong `train_ridge_experiments.py`. Lớp chỉ thêm tương tác khi các cột cần thiết hiện diện: vùng × giờ, vùng × giờ × cuối tuần, giờ/vùng × cuối tuần, thứ × giờ, vùng × thứ; cao điểm × vùng/lag; ngày lễ/cận lễ × lag và chu kỳ giờ; vùng/giờ/cuối tuần × các biến lag/rolling. Tích của ba biến như vùng × giờ × cuối tuần cũng có trong bộ này, không chỉ các cặp. Không có spline, đa thức bậc cao trên biến số hay IRLS. Cách tạo và thứ tự cột giữ đúng thí nghiệm Ridge đã có, độc lập với các sửa đổi Linear sau này.
 
-Các tham số `alpha_main=alpha_int=alpha_zone_nl=1` bên trong bộ biến đổi làm hệ số nhân theo nhóm bằng 1. Chúng không phải alpha được tìm kiếm của mô hình. Cơ chế điều chuẩn được điều khiển bằng `model__alpha` của Ridge. Không áp thêm scaler sau basis: các tích dùng biến số đã chuẩn hóa và cột one-hot.
+Lớp tương tác không có alpha hay tham số tìm kiếm riêng; `basis_params = {}` là cấu hình cố định. Một alpha chung (`model__alpha`) điều khiển phạt L2 của mỗi mô hình Ridge, còn mỗi cột vẫn có trọng số riêng. Không áp thêm scaler sau tương tác: các tích dùng biến số đã chuẩn hóa và cột one-hot.
 
 ## 3. Cách tìm alpha và kế thừa kết quả
 
@@ -250,12 +250,12 @@ Giữ bốn file Python, không thêm module hoặc thư mục kết quả:
 
 | File | Công việc | Phần nên đọc trước |
 |---|---|---|
-| `train_ridge_experiments.py` | Tạo pipeline, tìm alpha bằng CV trên train tháng 1–4 | `GROUPS`, `make_experiment_pipeline`, `search_alphas`, `run_case`, `run_matrix` |
+| `train_ridge_experiments.py` | Tự tạo tương tác/pipeline, tìm alpha bằng CV trên train tháng 1–4 | `RidgeInteractions`, `GROUPS`, `make_experiment_pipeline`, `search_alphas`, `run_case`, `run_matrix` |
 | `train_ridge_regression.py` | Chọn ứng viên của từng bộ, fit trên toàn bộ train, chấm tháng 5 và chọn mô hình cuối | `select_candidates`, `fit_candidate`, `select_validation_winners`, `run_validation_comparison` |
 | `evaluate_ridge.py` | Nạp hai mô hình cuối, chấm tháng 6, tổng hợp lỗi; không fit | `predict_case`, `summarize_errors`, `evaluate` |
 | `plot_ridge.py` | Đọc kết quả đã lưu, vẽ năm hình báo cáo | `draw`, `render` |
 
-Các hàm `validate_saved_results`, `verify_saved`, `guard` và hàm hash dùng để kiểm chứng kết quả đã lưu; đọc sau khi hiểu luồng học và dự đoán. F1 dùng loader/preprocessing chung bản đầu; F2 dùng bản v2. Cả hai dùng chung cách chia fold và scorer của nhóm. Tương tác tái sử dụng `RichLinearBasisV2` của phần Linear, không sửa code của người thứ nhất.
+Các hàm `validate_saved_results`, `verify_saved`, `guard` và hàm hash dùng để kiểm chứng kết quả đã lưu; đọc sau khi hiểu luồng học và dự đoán. F1 dùng loader/preprocessing chung bản đầu; F2 dùng bản v2. Cả hai dùng chung cách chia fold và scorer của nhóm. Tương tác nằm trong `RidgeInteractions` của Ridge; không thêm file/module mới. Luồng CV, validation, test, vẽ hình và cả việc nạp joblib không đọc hay import thư mục `01_Linear_Regression`. Chỉ dùng chung phần chuẩn bị dữ liệu, tiền xử lý và đánh giá trong `Chuan_bi_chung`. Đối số `model_type='linear'` trong factory chung chỉ chọn cách tiền xử lý cho họ mô hình tuyến tính (one-hot/StandardScaler); không phải gọi mô hình hay thư mục của người 1.
 
 `ridge_experiments.json` là cấu hình đầu vào, còn `Ket_qua/cau_hinh.json` ghi cấu hình và nguồn của kết quả thực tế đã chạy. `GROUPS = ['F1', 'F2']` là danh sách bộ được hỗ trợ; CLI và hàm tạo pipeline từ chối bộ ngoài danh sách.
 
@@ -287,7 +287,7 @@ Có thể thay `--matrix` bằng `--feature-group F2 --representation interactio
 | `du_doan/` | Bốn bảng validation và hai bảng test |
 | `Bieu_do/` | Năm PNG |
 
-Tổng **21 file kết quả**; không giữ ZIP, bản sao mã hoặc thư mục run lịch sử. Output bị Git ignore theo quy ước của nhóm; bàn giao mô hình đã học cần kèm `Ket_qua/`.
+Tổng **21 file kết quả**; không giữ ZIP, bản sao mã hoặc thư mục run lịch sử. `Ket_qua/` hiện chưa được Git theo dõi; bàn giao mô hình đã học cần kèm cả thư mục này.
 
 ## 7. Validation tháng 5 và lựa chọn cuối
 
@@ -304,20 +304,20 @@ Chọn **F2 + interaction** cho cả hai: Yellow alpha **3**, Green alpha **1**.
 
 ### Đối chiếu với bảng Linear đã lưu
 
-Chỉ có CSV tổng hợp của Linear, thiếu run/dự đoán gốc để đối chiếu đầy đủ; dùng lại kết quả người thứ nhất, không huấn luyện lại OLS. Số liệu dưới đây là đối chiếu với bảng tham chiếu, chưa phải so sánh từng dự đoán được kiểm chứng đầy đủ.
+Bảng dưới cập nhật từ CSV tổng hợp mới của phần Linear sau khi nhóm pull code. Đây là tham chiếu tĩnh được lưu trong báo cáo/metadata; Ridge không cần CSV hay mã Linear để chạy. Không huấn luyện lại OLS và chưa đối chiếu từng dự đoán gốc, nên đây chưa phải kiểm chứng đầy đủ về cùng điều kiện thí nghiệm.
 
 | Dịch vụ | Mô hình | MAE tháng 5 | RMSE tháng 5 |
 |---|---|---:|---:|
 | Yellow | V1 OLS gốc (bảng nguồn) | 24.787665 | 36.399512 |
-| Yellow | V1 AdaptiveLinear (bảng nguồn) | 20.603264 | 31.923622 |
-| Yellow | V2 Tối ưu (bảng nguồn) | 19.840999 | 30.816961 |
+| Yellow | V1 AdaptiveLinear (bảng nguồn) | 20.560111 | 31.891292 |
+| Yellow | V2 Tối ưu (bảng nguồn) | 20.134757 | 31.209894 |
 | Yellow | Ridge F2 được chọn | 20.625578 | 30.951435 |
 | Green | V1 OLS gốc (bảng nguồn) | 2.058773 | 3.193721 |
-| Green | V1 AdaptiveLinear (bảng nguồn) | 1.827789 | 2.936941 |
-| Green | V2 Tối ưu (bảng nguồn) | 1.768066 | 2.788430 |
+| Green | V1 AdaptiveLinear (bảng nguồn) | 1.820691 | 2.920678 |
+| Green | V2 Tối ưu (bảng nguồn) | 1.780125 | 2.787842 |
 | Green | Ridge F2 được chọn | 1.809097 | 2.810570 |
 
-Theo bảng nguồn, MAE hai ứng viên cuối thấp hơn OLS gốc **16.7910% / 12.1275%** (Yellow / Green), nhưng vẫn cao hơn Linear v2 **3.9543% / 2.3206%**. Green đã có MAE thấp hơn AdaptiveLinear **1.0227%**; Yellow còn cao hơn AdaptiveLinear **0.1083%**. Cả hai có RMSE thấp hơn AdaptiveLinear nhưng chưa thấp hơn v2. Không quy toàn bộ cải thiện so OLS cho L2 vì đầu vào/biểu diễn cũng thay đổi. Việc chọn theo tháng 5 không bảo đảm cấu hình này sẽ tiếp tục thắng trên test tháng 6.
+Theo bảng nguồn mới, MAE Ridge thấp hơn OLS gốc **16.7910% / 12.1275%** (Yellow / Green), nhưng cao hơn Linear v2 **2.4377% / 1.6275%**. So AdaptiveLinear, Yellow cao hơn **0.3184%**, Green thấp hơn **0.6368%**. Cả hai có RMSE thấp hơn AdaptiveLinear nhưng chưa thấp hơn v2. Không quy toàn bộ cải thiện so OLS cho L2 vì đầu vào/biểu diễn cũng thay đổi. Việc chọn theo tháng 5 không bảo đảm cấu hình này sẽ tiếp tục thắng trên test tháng 6.
 
 ## 8. Chấm test tháng 6, phân tích lỗi và biểu đồ báo cáo
 
@@ -453,7 +453,9 @@ Yellow có MAE Ridge cao nhất lúc **22h: 36,018**; Green lúc **18h: 2,993**.
 
 ## 9. Kiểm chứng và giới hạn
 
-Thu gọn phạm vi theo yêu cầu, không huấn luyện lại: lọc nguyên dòng của hai CSV CV và CSV validation, bỏ hai pipeline cùng hai bảng dự đoán của bộ trung gian. Bốn pipeline và sáu bảng dự đoán còn lại giữ nguyên từng byte; điểm test và bảng lỗi không đổi. Bộ hình hiện tại được vẽ lại thành năm hình đơn giản từ kết quả đã lưu: ba hình chính và hai hình bổ sung. Toàn bộ 15 artifact số (5 CSV, 4 pipeline, 6 bảng dự đoán) giữ nguyên từng byte; chỉ thay PNG và metadata về cách vẽ. Mã chấm điểm dùng chung một bộ vẽ qua `plot_ridge.py`; các hàm tính dự đoán và điểm không đổi. Biên nhận ghi hash metadata trước khi sửa và run_id nguồn, không giả định đã chạy lại CV.
+Ridge hiện độc lập với mã Linear. Bốn pipeline đã được lưu lại với lớp `RidgeInteractions` của Ridge, giữ nguyên preprocessing, hệ số hồi quy, intercept, alpha và run_id. Không fit lại Ridge, không chọn lại cấu hình. Các ma trận đặc trưng được đối chiếu chính xác với cách tạo tương tác của thí nghiệm gốc trên toàn bộ train và cả phần train/holdout của ba fold CV; dự đoán thô trên train, bốn ứng viên May và hai mô hình June giữ nguyên. Vì thay đường dẫn lớp trong joblib, byte/hash của bốn file mô hình đổi; **5 CSV, 6 parquet và 5 PNG giữ nguyên từng byte**. Tổng vẫn 21 artifact, bốn script Python và một file cấu hình đầu vào.
+
+Biên nhận `independence_revision` ghi hash metadata trước chuyển đổi, hash bốn mô hình trước/sau, cấu hình cũ và bằng chứng tương đương; nguồn huấn luyện ban đầu vẫn được lưu như thông tin xuất xứ. Tham chiếu Linear chỉ phục vụ bảng so sánh tĩnh. Hash mã Python chuẩn hóa xuống dòng CRLF thành LF để kết quả không bị từ chối chỉ vì checkout trên Windows; hash dữ liệu, joblib, CSV, parquet và PNG vẫn kiểm tra nguyên byte, thay nội dung thực sự vẫn bị từ chối.
 
 Kiểm chứng cấu hình chỉ hỗ trợ F1/F2; kiểm tra số ứng viên, trung bình/độ lệch chuẩn giữa fold, alpha, nguồn dữ liệu và pipeline. Nạp lại mô hình để đối chiếu dự đoán và điểm đã lưu; chặn `Pipeline.fit`/`Ridge.fit` trong luồng kiểm chứng. Kiểm tra từ chối CSV, alpha hoặc PNG bị sửa; chạy lại giữ nguyên file. Các kiểm tra tạm thực hiện qua stdin hoặc thư mục tạm tự dọn.
 
