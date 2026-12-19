@@ -25,7 +25,7 @@ Sau khi chạy thử thành công, xem README mô hình để chỉnh grid và c
 | Linear Regression | [Hướng dẫn](Mo_hinh/01_Linear_Regression/README.md) |
 | Ridge Regression | [Hướng dẫn](Mo_hinh/02_Ridge_Regression/README.md) |
 | Decision Tree | [Hướng dẫn](Mo_hinh/03_Decision_Tree/README.md) |
-| Random Forest | [Hướng dẫn](Mo_hinh/04_Random_Forest/README.md) |
+| Random Forest | [Hướng dẫn](Mo_hinh/04_Random_Forest/README.md) · [Test tháng 6](Mo_hinh/04_Random_Forest/rf_v2/Ket_qua/Test_thang_6/README.md) |
 | Bàn giao, đầu vào/đầu ra và quy tắc chung | [Hướng dẫn](Chuan_bi_chung/07_Kiem_tra_va_ban_giao/README.md) |
 | Chuỗi chuẩn bị 1–6 | [Hướng dẫn](Chuan_bi_chung/README.md) |
 
@@ -55,11 +55,15 @@ Mo_hinh/
 
 Các bước trong `Chuan_bi_chung/` chạy theo thứ tự số. Bước 5 có sẵn hai bộ dữ liệu, mỗi bộ gồm 18 tệp Parquet chia theo dịch vụ, tập dữ liệu và fold. Bốn mô hình gốc và Random Forest V2 dùng `Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/Ket_qua/`. Linear Regression V2 dùng `Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/Ket_qua_v2/`.
 
-Decision Tree lưu bản cuối trong `Mo_hinh/03_Decision_Tree/Ket_qua_chinh/`. Các mô hình khác lưu kết quả chính trong `Ket_qua/` và kết quả chạy thử trong `Thu_chay/` cạnh tệp huấn luyện. Git bỏ qua cả hai thư mục này trong `Mo_hinh/`. Mã dùng chung nằm ở [Mo_hinh/_dung_chung/training.py](Mo_hinh/_dung_chung/training.py).
+Decision Tree lưu bản cuối trong `Mo_hinh/03_Decision_Tree/Ket_qua_chinh/`. Các mô hình khác lưu kết quả chính trong `Ket_qua/` và kết quả chạy thử trong `Thu_chay/` cạnh tệp huấn luyện. Git cho phép lưu kết quả chính của bốn thuật toán và bỏ qua `Thu_chay/`. Mã dùng chung nằm ở [Mo_hinh/_dung_chung/training.py](Mo_hinh/_dung_chung/training.py).
 
 ## Quy tắc dữ liệu và đánh giá
 
-Mỗi dịch vụ: train tháng 1–4 có 27.110 mẫu; validation tháng 5 có 7.440 mẫu; test tháng 6 có 7.200 mẫu. CV ba fold mở rộng chỉ trong train. Fit tiền xử lý trong từng fold; không shuffle hoặc tự fit scaler trên validation/test. Dự đoán âm chặn 0, không làm tròn khi tính MAE/RMSE. Dự báo từng bước được dùng lịch sử đã quan sát. Giữ nguyên cách chia này trong mọi báo cáo. Decision Tree đã có điểm tháng 6; ghi rõ test đã từng được xem khi diễn giải kết quả.
+Mỗi dịch vụ: train tháng 1–4 có 27.110 mẫu; validation tháng 5 có 7.440 mẫu; test tháng 6 có 7.200 mẫu. CV ba fold mở rộng chỉ trong train. Fit tiền xử lý trong từng fold; không shuffle hoặc tự fit scaler trên validation/test. Dự đoán âm chặn 0, không làm tròn khi tính MAE/RMSE. Dự báo từng bước được dùng lịch sử đã quan sát. Giữ nguyên cách chia này trong mọi báo cáo. Ridge, Decision Tree và Random Forest V2 đã có điểm tháng 6. Test của Decision Tree đã từng được xem trong quá trình thử nghiệm.
+
+## Kiểm chứng Random Forest V2
+
+Hai mô hình đã học trên tháng 1–4. Chạy `python -B -X utf8 Mo_hinh/04_Random_Forest/rf_v2/evaluate_june.py` để đối chiếu dự báo với kết quả đã lưu, không cần huấn luyện lại. MAE tháng 6 đạt 19,7533 với Yellow và 1,7385 với Green, giảm lần lượt 41,96% và 30,15% so với cùng giờ tuần trước.
 
 ## Mở rộng tùy chọn: ensemble
 

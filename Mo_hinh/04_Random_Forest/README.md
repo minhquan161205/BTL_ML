@@ -4,7 +4,22 @@
 
 Dùng [rf_v2/train_random_forest.py](rf_v2/train_random_forest.py) cho Yellow và Green. Mã lượt chạy chính thức là `20261214T104804Z_3d7f77ea` trong `rf_v2/Ket_qua/Yellow/` và `rf_v2/Ket_qua/Green/`. Giữ lại [mã V1](train_random_forest.py) và các lượt chạy ban đầu để đối chiếu.
 
-Mỗi dịch vụ có 27.110 mẫu train tháng 1–4/2023. Sau khi thử các cách tạo đặc trưng trên **train**, dùng cùng 6 cấu hình cho hai dịch vụ. Chọn theo MAE trung bình thấp nhất qua 3 fold thời gian, fit lại trên toàn bộ train rồi đánh giá 7.440 mẫu tháng 5. Tháng 5 đã được xem khi phân tích V1 nên đây là kết quả validation. **Chưa chấm test tháng 6.**
+Mỗi dịch vụ có 27.110 mẫu train tháng 1–4/2023. Sau khi thử các cách tạo đặc trưng trên **train**, dùng cùng 6 cấu hình cho hai dịch vụ. Chọn theo MAE trung bình thấp nhất qua 3 fold thời gian, fit lại trên toàn bộ train rồi đánh giá 7.440 mẫu tháng 5. Tháng 5 đã được xem khi phân tích V1 nên đây là kết quả validation. **Đã chấm tháng 6 trên hai pipeline gốc, không fit lại.**
+
+### Kết quả test tháng 6/2023
+
+| Dịch vụ | Số mẫu | MAE | RMSE | R² | WAPE | MAE cùng giờ tuần trước | Giảm MAE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Yellow | 7.200 | 19,7533 | 29,8903 | 0,9471 | 11,07% | 34,0319 | 41,96% |
+| Green | 7.200 | 1,7385 | 2,7009 | 0,8897 | 30,06% | 2,4890 | 30,15% |
+
+Xem [báo cáo và biểu đồ](rf_v2/Ket_qua/Test_thang_6/README.md), [bảng điểm](rf_v2/Ket_qua/Test_thang_6/metrics.csv) và [biên nhận chấm test](rf_v2/Ket_qua/Test_thang_6/manifest.json). Dùng lệnh sau từ thư mục gốc để xác minh kết quả bằng hai pipeline đã lưu:
+
+```powershell
+python -B -X utf8 Mo_hinh/04_Random_Forest/rf_v2/evaluate_june.py
+```
+
+Mô hình dự báo từng giờ nối tiếp từ cuối tháng 4. Chương trình truyền F1 của tháng 5 và tháng 6 cùng nhau rồi chấm riêng 7.200 dòng tháng 6. Các lệnh huấn luyện bên dưới chỉ dùng train và validation. Biên nhận của lượt huấn luyện gốc giữ nguyên trạng thái tại thời điểm tạo.
 
 | Dịch vụ | Phiên bản | MAE CV ± độ lệch chuẩn | MAE tháng 5 | RMSE tháng 5 | Giảm MAE so với V1 chính |
 |---|---|---:|---:|---:|---:|
@@ -68,7 +83,7 @@ val = pd.read_parquet(data / service.capitalize() / "02_Validation" / f"{service
 pred = pipe.predict(val[pipe.feature_names_in_])
 ```
 
-Git bỏ qua `Ket_qua/` và `Thu_chay/`. Khi chuyển máy, giữ cả thư mục lượt chạy và mã nguồn trong `Mo_hinh/04_Random_Forest/rf_v2/`. Chạy lại sẽ tạo mã lượt chạy khác.
+Git cho phép lưu kết quả chính trong `Ket_qua/` và bỏ qua `Thu_chay/`. Khi chuyển máy, giữ cả thư mục lượt chạy và mã nguồn trong `Mo_hinh/04_Random_Forest/rf_v2/`. Chạy lại sẽ tạo mã lượt chạy khác.
 
 ## Tài liệu bản V1
 
@@ -76,7 +91,7 @@ Các lệnh, thông số và kết quả dưới đây dành cho bản V1 để 
 
 ## 1. Trạng thái V1
 
-Đã huấn luyện riêng cho Yellow và Green trên dữ liệu `Ket_qua` của bước 5. Kết quả và phân tích ở [mục 7](#ket-qua). Tập test tháng 6 chưa được sử dụng.
+Đã huấn luyện riêng cho Yellow và Green trên dữ liệu `Ket_qua` của bước 5. Kết quả và phân tích ở [mục 7](#ket-qua). V1 dừng ở validation. Bản được chọn để chấm test là RF V2.
 
 Để tái lập, chạy **`train_random_forest.py`** với các lệnh ở mục 3 và 7. Không cần chạy lại bước 1–6.
 
@@ -97,7 +112,7 @@ Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/Ket_qua/
 | Một mẫu | Một vùng tại đầu giờ dự báo; y đếm lượt đón trong giờ đó |
 | Train | Tháng 1–4/2023, 27.110 mẫu mỗi bộ |
 | Validation | Tháng 5/2023, 7.440 mẫu mỗi bộ |
-| Test — để sau | Tháng 6/2023, 7.200 mẫu mỗi bộ; script này không đọc |
+| Test — chỉ chấm V2 | Tháng 6/2023, 7.200 mẫu mỗi bộ; script này không đọc |
 | Phạm vi | 10 vùng riêng mỗi dịch vụ; hai bộ cùng schema nhưng khác số lượt và có thể khác vùng |
 
 X mặc định **F1 gồm 9 cột**:
@@ -170,7 +185,7 @@ Kết quả chính ở `Ket_qua/Yellow/<run_id>/` và `Ket_qua/Green/<run_id>/` 
 | validation_metrics.json | MAE: trung bình số lượt sai tuyệt đối; RMSE: sai số căn bình phương trung bình, nhạy với lệch lớn; cùng đơn vị lượt/mẫu vùng–giờ |
 | validation_predictions.parquet | Khóa vùng–giờ, y_true, y_pred_raw, y_pred và lỗi; xem những mẫu lệch lớn |
 | baseline_comparison.json | MAE_difference = MAE mô hình − MAE baseline; âm nghĩa là mô hình có lỗi thấp hơn |
-| run_configuration.json và source/ | Toàn bộ grid, tham số estimator, phiên bản thư viện, hash và bản sao code thực sự đã chạy; dùng truy vết khi code hiện tại đã đổi |
+| run_configuration.json và Ma_nguon_lan_chay/ | Toàn bộ grid, tham số estimator, phiên bản thư viện, hash và bản sao code thực sự đã chạy; dùng truy vết khi code hiện tại đã đổi |
 | pipeline.joblib | Cả tiền xử lý và mô hình đã fit; dùng nạp lại/demo trong môi trường tương thích |
 
 Trong CSV, `mean_test_MAE/RMSE` và `split*_test_*` là **điểm âm trên phần validation của CV**, không phải test tháng 6. Đọc cột `mean_cv_*` đã đổi sang sai số dương; std không đổi dấu.
@@ -232,7 +247,7 @@ Cả hai mô hình chọn theo CV có MAE tháng 5 thấp hơn baseline ở từ
 - Green dùng `Ket_qua/Green/20261214T044629Z_3a9834a6/` (F0).
 - Bảng tổng hợp 6 lượt chạy nằm tại `Ket_qua/tong_hop_20261214T044629Z.csv` trên máy chạy. Các cột `delta_*` lấy sai số mô hình trừ baseline. Các cột `gain_pct_*` là phần trăm giảm sai số so với baseline.
 
-Đã kiểm tra đủ 8 tệp và thư mục `Ma_nguon_lan_chay` của mỗi lượt chạy, nạp lại pipeline và đối chiếu dự đoán với 7.440 mẫu validation cho từng dịch vụ. Git bỏ qua `Ket_qua/` theo quy định của dự án. Khi bàn giao, gửi nguyên thư mục của từng lượt chạy để giữ đúng mô hình, mã nguồn và kết quả.
+Đã kiểm tra đủ 8 tệp và thư mục `Ma_nguon_lan_chay` của mỗi lượt chạy, nạp lại pipeline và đối chiếu dự đoán với 7.440 mẫu validation cho từng dịch vụ. Khi bàn giao, gửi nguyên thư mục của từng lượt chạy để giữ đúng mô hình, mã nguồn và kết quả.
 
 ## 8. Giải thích V1 và xử lý lỗi
 
@@ -248,4 +263,4 @@ Cả hai mô hình chọn theo CV có MAE tháng 5 thấp hơn baseline ở từ
 | Chạy chậm/hết RAM | Chạy riêng từng dịch vụ; giữ n_jobs=1; thu nhỏ grid có ghi nhận, không tự cắt/shuffle dữ liệu |
 | status=failed hoặc traceback | Không dùng kết quả dở; đọc lỗi, sửa rồi chạy lại tạo run_id mới |
 
-**Chưa mở/chấm test. Không scale trước CV, thêm y vào X hoặc chỉnh dữ liệu riêng để tăng điểm.** Việc tổng hợp mô hình và chấm test cuối thực hiện sau khi nhóm chốt phương án.
+**Giữ nguyên các cấu hình đã chọn trước khi chấm tháng 6.** Để đối chiếu V1 trên F1 với các thuật toán khác, xem [bảng so sánh validation](../So_sanh_co_ban/README.md).

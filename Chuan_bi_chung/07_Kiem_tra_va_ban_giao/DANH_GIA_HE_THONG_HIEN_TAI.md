@@ -1,5 +1,7 @@
 # Đánh giá toàn diện hệ thống dự báo taxi — 18/12/2026
 
+> **Cập nhật RF V2 sau rà soát.** Đã có hai pipeline gốc, kết quả CV và [báo cáo test tháng 6](../../Mo_hinh/04_Random_Forest/rf_v2/Ket_qua/Test_thang_6/README.md). Yellow đạt MAE 19,7533 và RMSE 29,8903. Green đạt MAE 1,7385 và RMSE 2,7009. Kiểm tra bàn giao đã hỗ trợ RF V2 và ma trận CV Ridge. Các nhận định bên dưới mô tả thời điểm rà soát trước khi bổ sung kết quả.
+
 > **Cập nhật sau cuộc rà soát:** người dùng đã chốt Decision Tree dùng F1 gốc (9 đặc trưng, 18 cột sau one-hot), thay bản 34 cột. Điểm DT hiện tại: Yellow validation MAE 22.616167, test MAE 22.985156; Green validation MAE 1.939493, test MAE 1.894822. Xem [báo cáo hiện hành](../../Mo_hinh/03_Decision_Tree/Ket_qua_chinh/BAO_CAO_TONG_HOP.md). Các số liệu và kiểm chứng bên dưới ghi nhận bản trước thay đổi, không dùng làm bảng điểm DT hiện tại.
 
 ## Kết luận chính

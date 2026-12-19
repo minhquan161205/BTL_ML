@@ -1,0 +1,15 @@
+{
+  "params": {
+    "model__days": 112,
+    "model__max_features": 0.3,
+    "model__min_samples_leaf": 25,
+    "model__n_estimators": 240,
+    "model__pool": 0.8,
+    "model__power": 0.4,
+    "model__smooth": 0.1
+  },
+  "criterion": "lowest mean CV MAE; ties follow grid order",
+  "best_cv_MAE": 1.786041810520136,
+  "n_candidates": 6,
+  "n_folds": 3
+}

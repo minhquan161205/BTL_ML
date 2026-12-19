@@ -1,0 +1,49 @@
+{
+  "status": "completed",
+  "run_id": "20261214T104804Z_3d7f77ea",
+  "model_name": "random_forest",
+  "service": "yellow",
+  "smoke_only": false,
+  "feature_group": "F1",
+  "test_evaluated": false,
+  "source_sha256": {
+    "Chuan_bi_chung\\05_Chia_tap_va_tien_xu_ly\\Ket_qua\\Yellow\\01_Train\\yellow_train.parquet": "a92dcd003a6aee28c0223b5130d695968e5b8102515c70e1b1564ae29cc754fc",
+    "Chuan_bi_chung\\05_Chia_tap_va_tien_xu_ly\\Ket_qua\\Yellow\\02_Validation\\yellow_validation.parquet": "ac39eb6c8eb42bd4f2a4320795c518f2a9b416ed7da7338792757356706ac927",
+    "Chuan_bi_chung\\05_Chia_tap_va_tien_xu_ly\\Ket_qua\\feature_schema.json": "e9eeee0bb231916c8cb1e0553b37b302f271da687f35b0bac9805991f1f42e26"
+  },
+  "baseline_sha256": "5ce5eb9ffb76b3b9ce268a62403a7a08609ff96832234eeb163e68c3900d3fa3",
+  "train_rows": 27110,
+  "validation_rows": 7440,
+  "cv_sizes": [
+    {
+      "train": 5760,
+      "validation": 6720
+    },
+    {
+      "train": 12480,
+      "validation": 7430
+    },
+    {
+      "train": 19910,
+      "validation": 7200
+    }
+  ],
+  "best_params": {
+    "model__days": 112,
+    "model__max_features": 0.3,
+    "model__min_samples_leaf": 15,
+    "model__n_estimators": 240,
+    "model__pool": 0.25,
+    "model__power": 0.5,
+    "model__smooth": 0.1
+  },
+  "validation_metrics": {
+    "n_samples": 7440,
+    "MAE": 19.445120824854044,
+    "RMSE": 30.16724021678841,
+    "mean_error": -1.0060606638225909,
+    "zero_target_fraction": 0.008333333333333333
+  },
+  "pipeline_reload_matches": true,
+  "finished_utc": "2026-12-14T10:49:45.447778+00:00"
+}

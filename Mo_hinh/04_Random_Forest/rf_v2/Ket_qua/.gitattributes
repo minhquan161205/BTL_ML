@@ -1,0 +1,2 @@
+# Giữ nguyên byte của tệp gốc để đối chiếu SHA-256 khi clone trên hệ điều hành khác.
+* -text

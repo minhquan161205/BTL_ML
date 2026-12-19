@@ -18,7 +18,7 @@ Giữ `Mo_hinh/` cạnh `Chuan_bi_chung/` tại thư mục dự án. Giữ nguy�
 ## Thứ tự làm của mỗi người
 
 1. Đọc README trong thư mục thuật toán và `_dung_chung/training.py`.
-2. Kiểm tra thư viện theo requirements_verified.txt trong báo cáo rà soát 1–6; bản này là phiên bản đã chạy ở máy hiện tại, chưa phải chứng nhận cài mới trên Colab.
+2. Cài các thư viện theo [requirements.txt](../../requirements.txt) từ thư mục gốc.
 3. Chạy lệnh --smoke trong README. Nếu lỗi, đọc run_manifest/log; không lấy kết quả chạy dở.
 4. Đọc/hiểu ESTIMATOR, PARAM_GRID, SMOKE_GRID; grid mặc định chỉ là điểm xuất phát. Ghi lại lý do thay đổi.
 5. Chạy chính từng dịch vụ hoặc both. Xem cv_results, best_params và validation_metrics; không lấy kết quả Thu_chay làm báo cáo.
@@ -57,10 +57,10 @@ Chỉ nhận run `status=completed`, `smoke_only=false`. Các lần --smoke củ
 
 Train tháng 1–4, validation tháng 5, test tháng 6. CV ba fold nằm trong train. Mỗi mô hình train riêng cho từng dịch vụ; không gộp hai bộ. Không tự shuffle, scale trước CV hoặc thêm pickup_count vào X. Feature mặc định F1; nếu thử F0/F_lag phải ghi đúng nhóm và giữ cùng mẫu. Dự đoán từng giờ dựa trên lịch sử đã quan sát; không phải dự báo một lần toàn tháng.
 
-Chọn tham số bằng CV; dùng validation phân tích và lựa chọn phương án phát triển. Sau khi toàn nhóm chốt phương án mới bổ sung/chạy đánh giá test cuối. Các script bàn giao không có tùy chọn đọc test. Không kết luận chắc chắn có điểm cao hoặc mô hình học máy phải thắng baseline.
+Chọn tham số bằng CV; dùng validation phân tích và lựa chọn phương án phát triển. Tách riêng bước kiểm tra huấn luyện và bước chấm test trên cấu hình đã khóa. [Bộ kết quả RF V2](../../Mo_hinh/04_Random_Forest/rf_v2/Ket_qua/Test_thang_6/README.md) có lệnh kiểm chứng riêng cho tháng 6. Không kết luận chắc chắn có điểm cao hoặc mô hình học máy phải thắng baseline.
 
 ## Kiểm chứng bàn giao
 
-Chạy `python Chuan_bi_chung/07_Kiem_tra_va_ban_giao/kiem_tra_ban_giao.py`. Chương trình chạy 24 pipeline smoke: bốn thuật toán × hai dịch vụ × ba nhóm đặc trưng, giữ đủ 3 fold và train/validation thật; chặn truy cập Parquet test. Kết luận/log tại Ket_qua/Ban_giao_buoc_7. Kiểm tra này có huấn luyện cấu hình thử nhỏ, không chạy grid chính và không lựa chọn mô hình cuối.
+Chạy `python Chuan_bi_chung/07_Kiem_tra_va_ban_giao/kiem_tra_ban_giao.py`. Chương trình kiểm tra 20 pipeline đã lưu và nạp lại trên cả hai dịch vụ. Linear, Decision Tree và RF V1 dùng F0, F_lag, F1. RF V2 dùng F1. Ridge chạy riêng ma trận CV tạm trên train với F1/F2 và hai cách biểu diễn. Mỗi tiến trình đều chặn đọc Parquet từ 03_Test qua pandas. Kết luận/log tại Ket_qua/Ban_giao_buoc_7. Kiểm tra này có huấn luyện cấu hình thử nhỏ, không chạy grid chính và không lựa chọn mô hình cuối.
 
 Nếu chia sẻ gói không có raw, vẫn huấn luyện được; các lệnh tái tạo bước 1–6 cần bổ sung raw. Giữ cấu trúc tên thư mục khi giải nén.

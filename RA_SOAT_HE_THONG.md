@@ -1,5 +1,7 @@
 # Rà soát và dọn hệ thống — 18/12/2026
 
+**Cập nhật sau rà soát.** Đã khôi phục hai pipeline RF V2 cùng hồ sơ CV gốc và [chấm tháng 6](Mo_hinh/04_Random_Forest/rf_v2/Ket_qua/Test_thang_6/README.md). MAE tháng 6 của Yellow là 19,7533 và Green là 1,7385. Đã cập nhật kiểm tra bàn giao để chạy RF V2 và giao diện Ridge hiện tại. Phần dưới ghi nhận trạng thái ở thời điểm rà soát trước đó.
+
 Phạm vi thống nhất: **chỉ tháng 1–6/2023**, riêng Yellow và Green. Train tháng 1–4, CV mở rộng bên trong train, validation tháng 5, test tháng 6.
 
 ## Đã sửa và dọn

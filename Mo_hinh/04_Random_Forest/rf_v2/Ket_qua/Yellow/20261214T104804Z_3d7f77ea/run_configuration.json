@@ -1,0 +1,129 @@
+{
+  "model_name": "random_forest",
+  "family": "tree",
+  "feature_group": "F1",
+  "estimator_class": "SeasonalForest",
+  "estimator_params": {
+    "days": 112,
+    "max_features": 0.3,
+    "min_samples_leaf": 15,
+    "n_estimators": 240,
+    "n_jobs": 6,
+    "pool": 0.25,
+    "power": 0.5,
+    "random_state": 42,
+    "smooth": 0.1
+  },
+  "searched_grid": [
+    {
+      "model__n_estimators": [
+        100,
+        240
+      ],
+      "model__max_features": [
+        0.3
+      ],
+      "model__min_samples_leaf": [
+        15
+      ],
+      "model__pool": [
+        0.25
+      ],
+      "model__days": [
+        112
+      ],
+      "model__power": [
+        0.5
+      ],
+      "model__smooth": [
+        0.1
+      ]
+    },
+    {
+      "model__n_estimators": [
+        240
+      ],
+      "model__max_features": [
+        0.4
+      ],
+      "model__min_samples_leaf": [
+        10
+      ],
+      "model__pool": [
+        0.25
+      ],
+      "model__days": [
+        84
+      ],
+      "model__power": [
+        0.5
+      ],
+      "model__smooth": [
+        0.0
+      ]
+    },
+    {
+      "model__n_estimators": [
+        240
+      ],
+      "model__max_features": [
+        0.25
+      ],
+      "model__min_samples_leaf": [
+        40
+      ],
+      "model__pool": [
+        1.0
+      ],
+      "model__days": [
+        84
+      ],
+      "model__power": [
+        0.4,
+        0.5
+      ],
+      "model__smooth": [
+        0.2
+      ]
+    },
+    {
+      "model__n_estimators": [
+        240
+      ],
+      "model__max_features": [
+        0.3
+      ],
+      "model__min_samples_leaf": [
+        25
+      ],
+      "model__pool": [
+        0.8
+      ],
+      "model__days": [
+        112
+      ],
+      "model__power": [
+        0.4
+      ],
+      "model__smooth": [
+        0.1
+      ]
+    }
+  ],
+  "python": "3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, 16:15:46) [MSC v.1943 64 bit (AMD64)]",
+  "packages": {
+    "numpy": "2.4.2",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.8.0",
+    "pyarrow": "23.0.1",
+    "joblib": "1.5.3",
+    "scipy": "1.17.1"
+  },
+  "code_sha256": {
+    "Mo_hinh\\_dung_chung\\training.py": "775ba22d4338d5f885ce9285ff3192bfd2158f3549cbc9ea8d6a04e36fe67343",
+    "Mo_hinh\\04_Random_Forest\\rf_v2\\train_random_forest.py": "c30028edea3a2d225553b36d34ce00ea1b6b67a254463784433ccb586f40d605",
+    "Chuan_bi_chung\\05_Chia_tap_va_tien_xu_ly\\split_data.py": "e059034c2d94ea090e1c22a5c4d81f93f24c618453cf49043a796b4be4da626a",
+    "Chuan_bi_chung\\05_Chia_tap_va_tien_xu_ly\\preprocessing.py": "3936b63bfae36268d315748152177c9a2ebe0c0a1a42c131338c23b6871221be",
+    "Chuan_bi_chung\\06_Baseline_va_danh_gia\\evaluation.py": "a25e5629cdbab3bfffce9806ecd500bb82366433a706ea946f1fbb9f6cade68d"
+  }
+}

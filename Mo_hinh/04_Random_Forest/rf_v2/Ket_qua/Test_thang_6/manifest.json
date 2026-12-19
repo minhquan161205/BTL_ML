@@ -1,0 +1,33 @@
+{
+  "status": "completed",
+  "run_id": "20261214T104804Z_3d7f77ea",
+  "feature_group": "F1",
+  "test_evaluated": true,
+  "fit_period": "2023-01..2023-04",
+  "refit": false,
+  "history_months": [
+    5,
+    6
+  ],
+  "scored_month": 6,
+  "baseline": "lag_168",
+  "validation_matches": true,
+  "prefix_hours_checked": [
+    1,
+    168
+  ],
+  "input_sha256": {
+    "Mo_hinh/04_Random_Forest/rf_v2/Ket_qua/Yellow/20261214T104804Z_3d7f77ea/pipeline.joblib": "bb95d8716ae9e07416cd376ba2123f439adde458de7625c67fda779ba8a5fcf3",
+    "Mo_hinh/04_Random_Forest/rf_v2/Ket_qua/Yellow/20261214T104804Z_3d7f77ea/validation_predictions.parquet": "007c72307c325c8e25b86f567c79459437a5a7f6c994dd9f2631be7b97955166",
+    "Mo_hinh/04_Random_Forest/rf_v2/Ket_qua/Yellow/20261214T104804Z_3d7f77ea/best_params.json": "e763371946f2aeeb5ad5b094fcce93f3ef73eab19781102e1536129b82123262",
+    "Mo_hinh/04_Random_Forest/rf_v2/Ket_qua/Yellow/20261214T104804Z_3d7f77ea/cv_results.csv": "0058d773d79dad09271590c8ada0186c5316c2c61105ec86582d37037b708dd8",
+    "Mo_hinh/04_Random_Forest/rf_v2/Ket_qua/Yellow/20261214T104804Z_3d7f77ea/run_manifest.json": "46523c18b74fa2aafc25b22b8f44a5c2f1431291865691d80ef3e7813648c558",
+    "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/Ket_qua/Yellow/03_Test/yellow_test.parquet": "ca620af182575b050b5b0fb03b835f03af84b1923e0a7b7f2522c50bfb48e5d3",
+    "Mo_hinh/04_Random_Forest/rf_v2/Ket_qua/Green/20261214T104804Z_3d7f77ea/pipeline.joblib": "b77213e3ec95620a252875931b473f5e6a58e9a4cbc64ab0ac4ffa7aba9f34b8",
+    "Mo_hinh/04_Random_Forest/rf_v2/Ket_qua/Green/20261214T104804Z_3d7f77ea/validation_predictions.parquet": "2a8f5c128458f38bf548d91f940ba5d430405173c99cc26304096f8af9f65c18",
+    "Mo_hinh/04_Random_Forest/rf_v2/Ket_qua/Green/20261214T104804Z_3d7f77ea/best_params.json": "bd10e10e9d5ffffd2ef91f2892ddd1fbdafce27c43d4decd8af6e04b8523bfc9",
+    "Mo_hinh/04_Random_Forest/rf_v2/Ket_qua/Green/20261214T104804Z_3d7f77ea/cv_results.csv": "0894f7bdea91fa26ee143d7890709199801422bc26eb0eed5eb0ea115941a345",
+    "Mo_hinh/04_Random_Forest/rf_v2/Ket_qua/Green/20261214T104804Z_3d7f77ea/run_manifest.json": "4b4d36243541b4b8e3d10a363833189ed1756a37d86df84fdc9fd2260f8b4f6e",
+    "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/Ket_qua/Green/03_Test/green_test.parquet": "e5d15f43e4f5fcef778154b2d2b6c9f17b6d587e4bbe546bef0480382ee2318e"
+  }
+}

@@ -1,4 +1,4 @@
-"""Thử bốn entry point bàn giao, hai dịch vụ, CV/pipeline/lưu/nạp thật.
+"""Thử bốn thuật toán và RF V2. Ridge dùng giao diện CV tạm của nhóm.
 
 Chặn mọi pd.read_parquet tới 03_Test; dùng --smoke để tách kết quả thử.
 Không chạy grid chính và không chọn mô hình để báo cáo từ lần thử này.
@@ -35,22 +35,42 @@ def guard(path,*args,**kwargs):
     return original(path,*args,**kwargs)
 pd.read_parquet=guard
 entry=sys.argv[1]
-sys.argv=[entry,'--smoke','--service','both','--feature-group',sys.argv[2]]
+sys.argv=[entry,'--smoke','--service','both',*sys.argv[2:]]
 runpy.run_path(entry,run_name='__main__')
 '''
+    def run(entry, log, *args):
+        result = subprocess.run([sys.executable, '-X', 'utf8', '-c', guarded, str(entry), *args],
+                                cwd=ROOT, capture_output=True, text=True, encoding='utf-8')
+        (output / log).write_text(result.stdout + '\n' + result.stderr, encoding='utf-8')
+        if result.returncode:
+            raise RuntimeError(f'{entry.name}: see {output / log}')
+
     try:
-        for folder in sorted((ROOT / 'Mo_hinh').glob('0*')):
-            entry = next(folder.glob('train_*.py'))
+        models = ROOT / 'Mo_hinh'
+        ridge = models / '02_Ridge_Regression'
+        run(ridge / 'train_ridge_experiments.py', '02_Ridge_Regression_matrix.log', '--matrix')
+        settings = json.loads((ridge / 'ridge_experiments.json').read_text(encoding='utf-8'))
+        receipt['models'].append(dict(folder=ridge.name, status='passed', mode='temporary CV',
+                                      services=['yellow', 'green'], groups=settings['feature_groups'],
+                                      representations=settings['representations']))
+        groups = ['F0', 'F_lag', 'F1']
+        tasks = [
+            ('01_Linear_Regression', 'train_linear_regression.py', groups),
+            ('03_Decision_Tree', 'train_decision_tree.py', groups),
+            ('04_Random_Forest', 'train_random_forest.py', groups),
+            ('04_Random_Forest/rf_v2', 'train_random_forest.py', ['F1']),
+        ]
+        count = 0
+        for name, script, feature_groups in tasks:
+            folder = models / name
+            entry = folder / script
             before = set((folder / 'Thu_chay').glob('*/*/run_manifest.json'))
             print('Checking:', folder.name, flush=True)
-            for group in ['F0', 'F_lag', 'F1']:
-                result = subprocess.run([sys.executable, '-X', 'utf8', '-c', guarded, str(entry), group],
-                                        cwd=ROOT, capture_output=True, text=True, encoding='utf-8')
-                (output / f'{folder.name}_{group}.log').write_text(result.stdout + '\n' + result.stderr, encoding='utf-8')
-                if result.returncode:
-                    raise RuntimeError(f'{folder.name} {group}: see log')
+            for group in feature_groups:
+                run(entry, f'{folder.name}_{group}.log', '--feature-group', group)
             created = set((folder / 'Thu_chay').glob('*/*/run_manifest.json')) - before
-            assert len(created) == 6
+            assert len(created) == 2 * len(feature_groups)
+            count += len(created)
             services = []
             for manifest in sorted(created):
                 info = json.loads(manifest.read_text(encoding='utf-8'))
@@ -80,12 +100,11 @@ runpy.run_path(entry,run_name='__main__')
                                      manifest=str(manifest.relative_to(ROOT))))
             assert {x['service'] for x in services} == {'yellow', 'green'}
             assert {(x['service'],x['feature_group']) for x in services} == {
-                (s,g) for s in ['yellow','green'] for g in ['F0','F_lag','F1']}
-            receipt['models'].append(dict(folder=folder.name, status='passed', services=services))
-        assert len(receipt['models']) == 4
+                (s,g) for s in ['yellow','green'] for g in feature_groups}
+            receipt['models'].append(dict(folder=name, status='passed', services=services))
         receipt.update(status='passed', finished_utc=datetime.now(timezone.utc).isoformat(),
-                       pipelines_checked=24, test_opened=False, mode='smoke only; not final model results')
-        print('PASS: 24 smoke pipelines across all feature groups, three CV folds each, test access blocked.', flush=True)
+                       pipelines_checked=count, test_opened=False, mode='smoke only; not final model results')
+        print(f'PASS: {count} smoke pipelines plus Ridge CV matrix, test access blocked.', flush=True)
     except Exception as exc:
         receipt.update(status='failed', error=str(exc))
         raise
