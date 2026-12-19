@@ -28,7 +28,7 @@ def stamp():
 
 
 def runtime_hashes():
-    return dict(val.runtime_hashes(), **{'Mo_hinh/02_Ridge_Regression/evaluate_ridge.py': cv.digest(__file__)})
+    return dict(val.runtime_hashes(), **{'Mo_hinh/02_Ridge_Regression/evaluate_ridge.py': cv.source_digest(__file__)})
 
 
 def development(meta):

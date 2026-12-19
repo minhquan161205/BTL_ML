@@ -11,6 +11,7 @@ import tempfile
 
 import numpy as np
 import pandas as pd
+from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.linear_model import Ridge
 from sklearn.model_selection import GridSearchCV
 from threadpoolctl import threadpool_limits
@@ -26,12 +27,78 @@ from preprocessing import make_model_pipeline
 from split_data_v2 import load_split_v2
 from preprocessing_v2 import make_model_pipeline_v2
 from evaluation import make_scorers
-sys.path.insert(0, str(ROOT / 'Mo_hinh/01_Linear_Regression'))
-from linear_basis_v2 import RichLinearBasisV2
 
 GROUPS = ['F1', 'F2']
 REPRESENTATIONS = ['base', 'interaction']
 PACKAGES = ['numpy', 'pandas', 'scikit-learn', 'pyarrow', 'scipy', 'joblib', 'threadpoolctl']
+
+
+class RidgeInteractions(TransformerMixin, BaseEstimator):
+    """Các tương tác cố định của Ridge; không spline, đa thức hoặc phạt riêng nhóm."""
+
+    def fit(self, X, y=None):
+        if not isinstance(X, pd.DataFrame):
+            raise ValueError('RidgeInteractions requires pandas output from preprocessing')
+        self.keep_cols_ = list(X.columns)
+        for name, prefix in [('zone', 'zone_id'), ('hour', 'hour'), ('dow', 'day_of_week')]:
+            setattr(self, name+'_cols_', [c for c in X if c.startswith('categorical__'+prefix+'_')])
+        for name, column in [('wknd', 'is_weekend'), ('rush', 'is_rush_hour'),
+                             ('hol', 'is_holiday'), ('bef_hol', 'is_before_holiday'),
+                             ('aft_hol', 'is_after_holiday')]:
+            col = 'categorical__'+column+'_1'
+            setattr(self, name+'_col_', [col] if col in X else [])
+        self.ts_cols_ = ['numeric__'+c for c in ['lag_1', 'lag_2', 'lag_24', 'lag_168',
+                                               'rolling_mean_24', 'rolling_std_24'] if 'numeric__'+c in X]
+        self.hol_lag_cols_ = ['numeric__'+c for c in ['lag_1', 'lag_24', 'lag_168',
+                                                    'rolling_mean_24'] if 'numeric__'+c in X]
+        self.rush_lag_cols_ = ['numeric__'+c for c in ['lag_1', 'lag_2', 'lag_24', 'lag_168']
+                              if 'numeric__'+c in X]
+        self.hol_cyc_cols_ = [c for c in ['numeric__hour_sin', 'numeric__hour_cos'] if c in X]
+        self.hour_angles_ = np.array([2*np.pi*int(c.rsplit('_', 1)[-1])/24 for c in self.hour_cols_])
+        return self
+
+    def transform(self, X):
+        main = X[self.keep_cols_].to_numpy(dtype=np.float64)
+        zones = X[self.zone_cols_].to_numpy(dtype=np.float64)
+        hours = X[self.hour_cols_].to_numpy(dtype=np.float64)
+        dows = X[self.dow_cols_].to_numpy(dtype=np.float64)
+        wknd = X[self.wknd_col_].to_numpy(dtype=np.float64) if self.wknd_col_ else None
+        blocks = [main]
+        if zones.shape[1] and hours.shape[1]:
+            zh = (zones[:, :, None]*hours[:, None, :]).reshape(len(X), -1)
+            blocks.append(zh)
+            if wknd is not None:
+                blocks.append(zh*wknd)
+        if wknd is not None:
+            if hours.shape[1]: blocks.append(hours*wknd)
+            if zones.shape[1]: blocks.append(zones*wknd)
+        if dows.shape[1] and hours.shape[1]:
+            blocks.append((dows[:, :, None]*hours[:, None, :]).reshape(len(X), -1))
+        if zones.shape[1] and dows.shape[1]:
+            blocks.append((zones[:, :, None]*dows[:, None, :]).reshape(len(X), -1))
+        if self.rush_col_ and zones.shape[1]:
+            blocks.append(zones*X[self.rush_col_].to_numpy(dtype=np.float64))
+        if self.hol_col_:
+            hol = X[self.hol_col_].to_numpy(dtype=np.float64)
+            if self.hol_lag_cols_:
+                lags = X[self.hol_lag_cols_].to_numpy(dtype=np.float64)
+                blocks.append(hol*lags)
+                for cols in [self.bef_hol_col_, self.aft_hol_col_]:
+                    if cols: blocks.append(X[cols].to_numpy(dtype=np.float64)*lags[:, :min(2, lags.shape[1])])
+            if self.hol_cyc_cols_:
+                blocks.append(hol*X[self.hol_cyc_cols_].to_numpy(dtype=np.float64))
+            elif hours.shape[1]:
+                cyclic = np.hstack([hours@np.sin(self.hour_angles_)[:, None],
+                                    hours@np.cos(self.hour_angles_)[:, None]])
+                blocks.append(hol*cyclic)
+        if self.rush_col_ and self.rush_lag_cols_:
+            blocks.append(X[self.rush_col_].to_numpy(dtype=np.float64)*X[self.rush_lag_cols_].to_numpy(dtype=np.float64))
+        if self.ts_cols_:
+            ts = X[self.ts_cols_].to_numpy(dtype=np.float64)
+            if zones.shape[1]: blocks.append((zones[:, :, None]*ts[:, None, :]).reshape(len(X), -1))
+            if hours.shape[1]: blocks.append((hours[:, :, None]*ts[:, None, :]).reshape(len(X), -1))
+            if wknd is not None: blocks.append(wknd*ts)
+        return np.hstack(blocks)
 
 
 def read_json(path):
@@ -51,6 +118,11 @@ def write_json(path, value):
 def digest(path):
     with Path(path).open('rb') as stream:
         return hashlib.file_digest(stream, 'sha256').hexdigest()
+
+
+def source_digest(path):
+    """Hash mã Python theo LF; hash dữ liệu/artifact vẫn dùng digest byte nguyên gốc."""
+    return hashlib.sha256(Path(path).read_bytes().replace(b'\r\n', b'\n')).hexdigest()
 
 
 def artifact_path(folder, name):
@@ -84,9 +156,8 @@ def runtime_hashes():
              'Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/preprocessing.py',
              'Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/split_data_v2.py',
              'Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/preprocessing_v2.py',
-             'Chuan_bi_chung/06_Baseline_va_danh_gia/evaluation.py',
-             'Mo_hinh/01_Linear_Regression/linear_basis_v2.py']
-    return {name: digest(ROOT / name) for name in names}
+             'Chuan_bi_chung/06_Baseline_va_danh_gia/evaluation.py']
+    return {name: source_digest(ROOT / name) for name in names}
 
 
 def factory_digest():
@@ -100,7 +171,7 @@ def case_id(service, group, representation):
 
 
 def make_experiment_pipeline(estimator, feature_group, schema, representation='base'):
-    """Giữ preprocessing chung, chỉ ghép transformer đã có của Linear."""
+    """Giữ preprocessing chung; ghép bộ tương tác độc lập của Ridge."""
     if feature_group not in GROUPS:
         raise ValueError('Unknown feature group')
     if representation not in REPRESENTATIONS:
@@ -109,10 +180,7 @@ def make_experiment_pipeline(estimator, feature_group, schema, representation='b
     pipeline = factory(estimator, feature_group, 'linear', schema)
     if representation != 'base':
         pipeline.named_steps['preprocess'].set_output(transform='pandas')
-        basis = RichLinearBasisV2(
-            interaction_mode='compact', n_knots=0,
-            knots='quantile', poly_core_deg=0, zone_spline_cols=(),
-            alpha_main=1., alpha_int=1., alpha_zone_nl=1.)
+        basis = RidgeInteractions()
         pipeline.steps.insert(-1, ('basis', basis))
     return pipeline
 
