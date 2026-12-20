@@ -1,19 +1,18 @@
-"""Vẽ năm hình báo cáo từ kết quả đã khóa; không huấn luyện hoặc sửa điểm."""
+"""Toàn bộ tám biểu đồ: năm hình chính và ba hình phân tích bổ sung."""
 import argparse
-from importlib.metadata import version
 from pathlib import Path
-import tempfile
 
 import numpy as np
 import pandas as pd
 
 import evaluate_ridge as ev
+import train_ridge_experiments as cv
 
-RENDERER_SHA256 = ev.cv.source_digest(__file__)
 SERVICES = ['yellow', 'green']
+DIAGNOSTIC_FIGURES = ['06_regularization.png', '07_residuals.png', '08_residual_time.png']
+LAGS = [1, 2, 3, 6, 12, 24, 48, 168]
 COLORS = {'yellow': '#b57900', 'green': '#087f70'}
 DARK, GRAY = '#26343d', '#8a939d'
-TRACE_RULE = 'June 1–2 local time; highest total train demand zone; ties: smallest zone ID'
 
 
 def relative_gain(ridge, baseline):
@@ -31,25 +30,6 @@ def trace_window(table, train_frame):
     return int(zone), window
 
 
-def check_previous(folder, meta, refresh):
-    """Verify old bytes before authorizing replacement; never sign an altered PNG."""
-    if ev.cv.source_digest(__file__) != RENDERER_SHA256:
-        raise ValueError('Renderer source changed after loading; restart before drawing')
-    saved = meta['test'].get('figures')
-    target = folder / 'Bieu_do'
-    if saved:
-        if saved['status'] != 'completed' or saved['runtime_sha256'] != ev.runtime_hashes():
-            raise ValueError('Incomplete/incompatible figures; refusing overwrite')
-        ev.cv.check_artifacts(folder, saved['artifact_sha256'], ['Bieu_do/'+n for n in ev.FIGURES])
-        if saved.get('renderer_sha256') == RENDERER_SHA256:
-            return True
-        if not refresh:
-            raise ValueError('Use --refresh to replace verified figures with the current renderer')
-    elif target.exists() and any(target.iterdir()):
-        raise FileExistsError('Untracked figure files; refusing overwrite')
-    return False
-
-
 def draw(folder, meta, stage):
     import matplotlib
     matplotlib.use('Agg')
@@ -61,8 +41,7 @@ def draw(folder, meta, stage):
     tables = {s: pd.read_parquet(folder/f'du_doan/{s}_test.parquet') for s in SERVICES}
     validation = pd.read_csv(folder/'validation.csv')
     test = pd.read_csv(folder/'test.csv')
-    cv = pd.read_csv(folder/'cv.csv')
-    traces = {}
+    cv_scores = pd.read_csv(folder/'cv.csv')
 
     def panels():
         return plt.subplots(1, 2, figsize=(12, 4.8))
@@ -104,12 +83,8 @@ def draw(folder, meta, stage):
 
     fig, axes = panels()
     for ax, service in zip(axes, SERVICES):
-        data = ev.cv.data_directory('F2')
-        _, y, keys = ev.cv.load_split_v2(data/service.capitalize()/'01_Train'/f'{service}_train.parquet',
-                                        'F2', schema_path=data/'feature_schema_v2.json')
+        _, y, keys = cv.load_data(service, 'F2', 'train')
         zone, window = trace_window(tables[service], keys.assign(y_true=np.asarray(y)))
-        traces[service] = dict(zone_id=zone, start=str(window.target_hour.min()),
-                               end=str(window.target_hour.max()), n_samples=len(window))
         ax.plot(window.target_hour, window.y_true, color=DARK, lw=2, label='Thực tế')
         ax.plot(window.target_hour, window.y_pred, color=COLORS[service], lw=1.8,
                 ls='--', label='Ridge')
@@ -125,7 +100,7 @@ def draw(folder, meta, stage):
     fig, axes = panels()
     for ax, service in zip(axes, SERVICES):
         choice = meta['test']['selected_models'][service]
-        part = cv[cv.case_id.eq(choice['case_id'])].sort_values('alpha')
+        part = cv_scores[cv_scores.case_id.eq(choice['case_id'])].sort_values('alpha')
         alpha = choice['best_alpha']
         score = part.loc[part.alpha.eq(alpha), 'mean_cv_MAE'].item()
         ax.plot(part.alpha, part.mean_cv_MAE, 'o-', color=COLORS[service], ms=4)
@@ -153,54 +128,117 @@ def draw(folder, meta, stage):
         ax.legend(frameon=False); ax.grid(alpha=.15)
     finish(fig, ev.FIGURES[4], 'Bổ sung · Test tháng 6: sai số tập trung vào giờ nào?',
            'Mỗi điểm là MAE của 300 mẫu cùng giờ, gộp 30 ngày × 10 vùng. Đường thấp hơn có lỗi nhỏ hơn.')
-    return traces
 
 
-def render(folder, refresh=False):
+def render(folder, refresh=False, meta=None):
     folder = Path(folder)
-    meta = ev.verify_saved(folder)
-    if check_previous(folder, meta, refresh):
-        print('PASS five report figures: verified source/PNG hashes; existing bytes reused.')
+    target = folder / 'Bieu_do'
+    if not refresh and all((target / name).exists() for name in ev.FIGURES):
+        print('Using five saved report figures.')
         return
-    renderer_hash = RENDERER_SHA256
-    with tempfile.TemporaryDirectory(prefix='ridge_report_') as temporary:
-        stage = Path(temporary)
-        traces = draw(folder, meta, stage)
-        hashes = {'Bieu_do/'+n: ev.cv.digest(stage/n) for n in ev.FIGURES}
-        ev.guard(folder, meta)
-        ev.cv.check_artifacts(folder, meta['test']['artifact_sha256'], meta['test']['artifact_sha256'].keys())
-        if ev.cv.read_json(folder/'cau_hinh.json') != meta or ev.cv.source_digest(__file__) != renderer_hash:
-            raise ValueError('Metadata or renderer changed while drawing')
-        check_previous(folder, meta, refresh)
-        target = folder/'Bieu_do'
-        target.mkdir(exist_ok=True)
-        old = {name: (target/name).read_bytes() if (target/name).exists() else None for name in ev.FIGURES}
-        before = (folder/'cau_hinh.json').read_bytes()
-        try:
-            for name in ev.FIGURES:
-                (target/name).write_bytes((stage/name).read_bytes())
-            ev.cv.check_artifacts(folder, hashes, ['Bieu_do/'+n for n in ev.FIGURES])
-            previous = meta['test'].get('figures', {})
-            meta['test']['figures'] = dict(
-                status='completed', matplotlib=version('matplotlib'), runtime_sha256=ev.runtime_hashes(),
-                renderer_file='Mo_hinh/02_Ridge_Regression/plot_ridge.py', renderer_sha256=renderer_hash,
-                rendered_utc=ev.stamp(), trace_rule=TRACE_RULE, traces=traces,
-                previous_artifact_sha256=previous.get('artifact_sha256', {}),
-                artifact_sha256=hashes)
-            ev.cv.write_json(folder/'cau_hinh.json', meta)
-        except BaseException:
-            for name, content in old.items():
-                if content is None: (target/name).unlink(missing_ok=True)
-                else: (target/name).write_bytes(content)
-            (folder/'cau_hinh.json').write_bytes(before)
-            raise
-    print('PASS five refreshed report figures; frozen evaluation and numerical artifacts unchanged.')
+    meta = meta if meta is not None else cv.load_results(folder, 'test')
+    target.mkdir(exist_ok=True)
+    draw(folder, meta, target)
+    print('Saved five report figures.')
+
+
+def draw_diagnostics(folder, data, destination):
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 10,
+                         'axes.spines.top': False, 'axes.spines.right': False})
+    colors = {'base': '#b57900', 'interaction': '#087f70'}
+    labels = {'base': 'Gốc', 'interaction': 'Tương tác chung'}
+    services = ['yellow', 'green']
+
+    def finish(fig, name, title, note):
+        fig.suptitle(title, fontsize=15, fontweight='bold')
+        fig.text(.5, .015, note, ha='center', fontsize=9)
+        fig.tight_layout(rect=[0, .045, 1, .94])
+        fig.savefig(destination/name, dpi=150)
+        plt.close(fig)
+
+    fig, axes = plt.subplots(2, 3, figsize=(15, 9))
+    for row, service in enumerate(services):
+        ratios = []
+        for case in [c for c in data['cases'] if c['service'] == service]:
+            rep = case['representation']
+            curve = sorted([r for r in case['curve'] if r['alpha'] > 0], key=lambda r: r['alpha'])
+            ols = case['curve'][0]
+            for column, metric in enumerate(['cv_MAE', 'coef_l2']):
+                ax = axes[row, column]
+                ax.plot([r['alpha'] for r in curve], [r[metric] for r in curve], '.-',
+                        color=colors[rep], label=labels[rep])
+                ax.axhline(ols[metric], color=colors[rep], linestyle=':', alpha=.65)
+                ax.set_xscale('log')
+                ax.set_xlabel('Alpha (thang log)')
+                ax.grid(alpha=.2)
+            best = next(r for r in curve if r['alpha'] == case['alpha'])
+            axes[row, 0].scatter([case['alpha']], [best['cv_MAE']], color=colors[rep], s=70, zorder=5)
+            sensitivity = case['stability']
+            denominator = sensitivity['OLS']['rms_coefficient_sd']
+            ratios.append(100*sensitivity['Ridge']['rms_coefficient_sd']/denominator if denominator else np.nan)
+        axes[row, 0].set_title(f'{service.title()} — Lỗi dự báo CV')
+        axes[row, 0].set_ylabel('MAE trung bình 3 fold')
+        axes[row, 0].legend()
+        axes[row, 1].set_title(f'{service.title()} — Độ lớn hệ số')
+        axes[row, 1].set_ylabel('Chuẩn L2 trung bình 3 fold')
+        axes[row, 1].legend()
+        ax = axes[row, 2]
+        ax.bar(['Gốc', 'Tương tác chung'], ratios, color=list(colors.values()), width=.55)
+        ax.axhline(100, color='#555555', linestyle='--', label='OLS = 100%')
+        for i, value in enumerate(ratios):
+            if np.isfinite(value):
+                ax.annotate(f'{value:.3g}%', (i, value), xytext=(0, 6), textcoords='offset points', ha='center')
+        ax.set_ylim(0, max(115, 1.25*max([v for v in ratios if np.isfinite(v)], default=100)))
+        ax.set_title(f'{service.title()} — Dao động hệ số')
+        ax.set_ylabel('RMS độ lệch chuẩn Ridge / OLS (%)')
+        ax.legend()
+    finish(fig, DIAGNOSTIC_FIGURES[0], 'Train tháng 1–4: chính quy hóa và độ nhạy hệ số',
+           'Chấm đậm: alpha chọn bằng CV. Đường chấm: OLS cùng biểu diễn. Độ nhạy: bỏ từng tuần, giữ cố định tiền xử lý; không phải điểm test.')
+
+    fig, axes = plt.subplots(2, 2, figsize=(12, 9))
+    for row, service in enumerate(services):
+        table = pd.read_parquet(folder/f'du_doan/{service}_test.parquet')
+        for column, (name, label) in enumerate([('y_pred_raw', 'Dự đoán thô'), ('y_pred', 'Đã chặn âm về 0')]):
+            ax = axes[row, column]
+            x, error = table[name], table[name]-table.y_true
+            image = ax.hexbin(x, error, gridsize=40, mincnt=1, bins='log', cmap='Blues')
+            fig.colorbar(image, ax=ax, label='Số mẫu (thang log)')
+            work = pd.DataFrame(dict(pred=x, error=error))
+            work['bin'] = pd.qcut(x, 10, duplicates='drop')
+            means = work.groupby('bin', observed=True)[['pred', 'error']].mean()
+            ax.plot(means.pred, means.error, 'o-', color='#b84b28', markersize=4, label='Sai số TB theo nhóm dự báo')
+            ax.axhline(0, color='#444444', linestyle='--')
+            ax.set_title(f'{service.title()} — {label}')
+            ax.set_xlabel('Giá trị dự báo (lượt đón)')
+            ax.set_ylabel('Sai số = dự đoán − thực tế')
+            ax.legend(fontsize=8)
+    finish(fig, DIAGNOSTIC_FIGURES[1], 'Test đã chốt: sai số có thay đổi theo mức dự báo?',
+           'Màu đậm: nhiều mẫu. Đường cam: trung bình theo nhóm phân vị dự báo. Hai cột dùng cùng mô hình cũ; không chọn lại mô hình.')
+
+    fig, axes = plt.subplots(2, 2, figsize=(12, 8), layout='constrained')
+    for row, service in enumerate(services):
+        frame = pd.DataFrame(data['residuals'][service]['lag_correlations'])
+        for column, (kind, label) in enumerate([('raw', 'Dự đoán thô'), ('clipped', 'Đã chặn âm về 0')]):
+            grid = frame.pivot(index='zone_id', columns='lag', values=kind).reindex(columns=LAGS)
+            ax = axes[row, column]
+            image = ax.imshow(grid.to_numpy(dtype=float), cmap='RdBu_r', vmin=-1, vmax=1, aspect='auto')
+            ax.set_xticks(range(len(LAGS)), LAGS)
+            ax.set_yticks(range(len(grid)), grid.index)
+            ax.set_xlabel('Độ trễ (giờ; các cột là những độ trễ được chọn)')
+            ax.set_ylabel('Mã vùng')
+            ax.set_title(f'{service.title()} — {label}')
+    fig.colorbar(image, ax=axes.ravel().tolist(), label='Tương quan Pearson của sai số theo độ trễ', shrink=.8)
+    fig.suptitle('Test đã chốt: sai số có liên hệ với các giờ trước trong cùng vùng?', fontsize=14, fontweight='bold')
+    fig.savefig(destination/DIAGNOSTIC_FIGURES[2], dpi=150)
+    plt.close(fig)
 
 
 if __name__ == '__main__':
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description='Draw Ridge report figures; no training.')
     parser.add_argument('--results', type=Path, default=ev.HERE/'Ket_qua')
-    parser.add_argument('--refresh', action='store_true', help='Replace verified old figures after renderer changes')
+    parser.add_argument('--refresh', action='store_true', help='Redraw the five main figures')
     args = parser.parse_args()
     render(args.results, args.refresh)
-

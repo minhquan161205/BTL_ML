@@ -1,9 +1,9 @@
 {
   "format_version": 1,
+  "scikit_learn_version": "1.8.0",
   "cv": {
     "status": "completed",
-    "run_id": "20261206T170541Z_3a8dd945",
-    "smoke_only": false,
+    "run_id": "2026-12-20T06:19:49.698190+00:00",
     "configuration": {
       "feature_groups": [
         "F1",
@@ -41,6 +41,7 @@
       "yellow",
       "green"
     ],
+    "smoke_only": false,
     "cases": [
       {
         "case_id": "yellow_F1_base",
@@ -48,60 +49,14 @@
         "feature_group": "F1",
         "representation": "base",
         "best": {
+          "best_alpha": 30.0,
           "params": {
             "model__alpha": 30.0
           },
-          "criterion": "lowest unweighted mean CV MAE; ties follow grid order",
-          "candidate_index": 14,
-          "service": "yellow",
-          "feature_group": "F1",
-          "representation": "base",
-          "best_alpha": 30.0,
-          "coarse_best_alpha": 10.0,
-          "coarse_mean_cv_MAE": 23.413847422952884,
-          "alpha_refinement_MAE_gain": 0.02250810811359827,
           "mean_cv_MAE": 23.391339314839286,
-          "std_cv_MAE": 0.6940298683959402,
-          "mean_cv_RMSE": 34.020669219451655,
-          "std_cv_RMSE": 0.9624976626724513,
-          "n_candidates": 15,
-          "n_folds": 3,
-          "n_cv_fits": 18,
-          "n_reused_cv_fits": 27,
-          "alpha_at_grid_boundary": false
+          "mean_cv_RMSE": 34.020669219451655
         },
         "configuration": {
-          "stage": "f1_cv",
-          "feature_group": "F1",
-          "representation": "base",
-          "basis_params": null,
-          "refinement_factors": [
-            0.3,
-            0.5,
-            0.75,
-            1.0,
-            1.5,
-            2.0,
-            3.0
-          ],
-          "data_version": "v1",
-          "raw_features": [
-            "zone_id",
-            "hour",
-            "day_of_week",
-            "is_weekend",
-            "lag_1",
-            "lag_2",
-            "lag_24",
-            "lag_168",
-            "rolling_mean_24"
-          ],
-          "target": "pickup_count",
-          "weather_features_used": false,
-          "weather_assumption": null,
-          "target_transform": "identity",
-          "irls_iterations": 0,
-          "estimator_class": "Ridge",
           "estimator_params": {
             "alpha": 1.0,
             "copy_X": true,
@@ -112,76 +67,17 @@
             "solver": "auto",
             "tol": 0.0001
           },
-          "searched_grid": {
-            "model__alpha": [
-              0.0001,
-              0.001,
-              0.01,
-              0.1,
-              1.0,
-              10.0,
-              100.0,
-              1000.0,
-              10000.0,
-              3.0,
-              5.0,
-              7.5,
-              15.0,
-              20.0,
-              30.0
-            ]
-          },
-          "scoring": "shared MAE/RMSE; clip predictions at zero; no rounding",
-          "selection": "lowest unweighted mean CV MAE; ties follow grid order",
-          "refit": false,
-          "n_jobs": 1,
-          "thread_limit": 1,
-          "python": "3.12.6 (tags/v3.12.6:a4a2d2b, Sep  6 2024, 20:11:23) [MSC v.1940 64 bit (AMD64)]",
-          "packages": {
-            "numpy": "2.3.4",
-            "pandas": "2.3.3",
-            "scikit-learn": "1.7.2",
-            "pyarrow": "23.0.1",
-            "scipy": "1.16.2",
-            "joblib": "1.5.2",
-            "threadpoolctl": "3.6.0"
-          },
-          "code_sha256": {
-            "Mo_hinh/02_Ridge_Regression/train_ridge_experiments.py": "abd9eed329c3cd8bf3cbc368b937f88fd16de7e01e78d1a9a2db9ddcea19a23d",
-            "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/split_data.py": "e059034c2d94ea090e1c22a5c4d81f93f24c618453cf49043a796b4be4da626a",
-            "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/preprocessing.py": "3936b63bfae36268d315748152177c9a2ebe0c0a1a42c131338c23b6871221be",
-            "Chuan_bi_chung/06_Baseline_va_danh_gia/evaluation.py": "a25e5629cdbab3bfffce9806ecd500bb82366433a706ea946f1fbb9f6cade68d"
-          },
-          "coarse_alphas": [
-            0.0001,
-            0.001,
-            0.01,
-            0.1,
-            1.0,
-            10.0,
-            100.0,
-            1000.0,
-            10000.0
-          ],
-          "fine_alphas": [
-            3.0,
-            5.0,
-            7.5,
-            15.0,
-            20.0,
-            30.0
-          ],
-          "reused_artifact_sha256": {
-            "cv_results.csv": "dbdd1696b58a19ec89acf7d8843db37fdf65dc5d8db91ef3b55a2a731315e652",
-            "cv_fold_results.csv": "352940187c76dfa7b0cd12135454ccbadfa0e01ba4fac3b015c62e030288aaab",
-            "run_configuration.json": "c055b7ed82393a5a851b8829b90d01162da1ff36664c3adf75314ed4bc0551f7",
-            "run_manifest.json": "5718d30f6fde1338c650ba5dca0541cc844fb24766381a00fdecc62edaa53f8a"
-          },
-          "reused_coarse_run_id": "20261205T174211Z_d82708e7"
-        },
-        "source_sha256": {
-          "Yellow/01_Train/yellow_train.parquet": "a92dcd003a6aee28c0223b5130d695968e5b8102515c70e1b1564ae29cc754fc",
-          "feature_schema.json": "e9eeee0bb231916c8cb1e0553b37b302f271da687f35b0bac9805991f1f42e26"
+          "raw_features": [
+            "zone_id",
+            "hour",
+            "day_of_week",
+            "is_weekend",
+            "lag_1",
+            "lag_2",
+            "lag_24",
+            "lag_168",
+            "rolling_mean_24"
+          ]
         },
         "cv_folds": [
           {
@@ -221,60 +117,14 @@
         "feature_group": "F1",
         "representation": "base",
         "best": {
+          "best_alpha": 150.0,
           "params": {
             "model__alpha": 150.0
           },
-          "criterion": "lowest unweighted mean CV MAE; ties follow grid order",
-          "candidate_index": 12,
-          "service": "green",
-          "feature_group": "F1",
-          "representation": "base",
-          "best_alpha": 150.0,
-          "coarse_best_alpha": 100.0,
-          "coarse_mean_cv_MAE": 2.08003101577698,
-          "alpha_refinement_MAE_gain": 0.0006988141215691357,
           "mean_cv_MAE": 2.079332201655411,
-          "std_cv_MAE": 0.06017360912947375,
-          "mean_cv_RMSE": 3.2100752466578815,
-          "std_cv_RMSE": 0.10568227128706767,
-          "n_candidates": 15,
-          "n_folds": 3,
-          "n_cv_fits": 18,
-          "n_reused_cv_fits": 27,
-          "alpha_at_grid_boundary": false
+          "mean_cv_RMSE": 3.2100752466578815
         },
         "configuration": {
-          "stage": "f1_cv",
-          "feature_group": "F1",
-          "representation": "base",
-          "basis_params": null,
-          "refinement_factors": [
-            0.3,
-            0.5,
-            0.75,
-            1.0,
-            1.5,
-            2.0,
-            3.0
-          ],
-          "data_version": "v1",
-          "raw_features": [
-            "zone_id",
-            "hour",
-            "day_of_week",
-            "is_weekend",
-            "lag_1",
-            "lag_2",
-            "lag_24",
-            "lag_168",
-            "rolling_mean_24"
-          ],
-          "target": "pickup_count",
-          "weather_features_used": false,
-          "weather_assumption": null,
-          "target_transform": "identity",
-          "irls_iterations": 0,
-          "estimator_class": "Ridge",
           "estimator_params": {
             "alpha": 1.0,
             "copy_X": true,
@@ -285,76 +135,17 @@
             "solver": "auto",
             "tol": 0.0001
           },
-          "searched_grid": {
-            "model__alpha": [
-              0.0001,
-              0.001,
-              0.01,
-              0.1,
-              1.0,
-              10.0,
-              100.0,
-              1000.0,
-              10000.0,
-              30.0,
-              50.0,
-              75.0,
-              150.0,
-              200.0,
-              300.0
-            ]
-          },
-          "scoring": "shared MAE/RMSE; clip predictions at zero; no rounding",
-          "selection": "lowest unweighted mean CV MAE; ties follow grid order",
-          "refit": false,
-          "n_jobs": 1,
-          "thread_limit": 1,
-          "python": "3.12.6 (tags/v3.12.6:a4a2d2b, Sep  6 2024, 20:11:23) [MSC v.1940 64 bit (AMD64)]",
-          "packages": {
-            "numpy": "2.3.4",
-            "pandas": "2.3.3",
-            "scikit-learn": "1.7.2",
-            "pyarrow": "23.0.1",
-            "scipy": "1.16.2",
-            "joblib": "1.5.2",
-            "threadpoolctl": "3.6.0"
-          },
-          "code_sha256": {
-            "Mo_hinh/02_Ridge_Regression/train_ridge_experiments.py": "abd9eed329c3cd8bf3cbc368b937f88fd16de7e01e78d1a9a2db9ddcea19a23d",
-            "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/split_data.py": "e059034c2d94ea090e1c22a5c4d81f93f24c618453cf49043a796b4be4da626a",
-            "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/preprocessing.py": "3936b63bfae36268d315748152177c9a2ebe0c0a1a42c131338c23b6871221be",
-            "Chuan_bi_chung/06_Baseline_va_danh_gia/evaluation.py": "a25e5629cdbab3bfffce9806ecd500bb82366433a706ea946f1fbb9f6cade68d"
-          },
-          "coarse_alphas": [
-            0.0001,
-            0.001,
-            0.01,
-            0.1,
-            1.0,
-            10.0,
-            100.0,
-            1000.0,
-            10000.0
-          ],
-          "fine_alphas": [
-            30.0,
-            50.0,
-            75.0,
-            150.0,
-            200.0,
-            300.0
-          ],
-          "reused_artifact_sha256": {
-            "cv_results.csv": "6c5fd7f129e71cf428b789aeb63dec4ed8af88143d33677c500021da3c9abbd4",
-            "cv_fold_results.csv": "7cfee063eb1f8292954f80b008fecc26ffeaf51307c9e6f24cd6af0adaa46afc",
-            "run_configuration.json": "c055b7ed82393a5a851b8829b90d01162da1ff36664c3adf75314ed4bc0551f7",
-            "run_manifest.json": "e473bf664ab8b2017402fd238f675c95f035f7a7dc315ddfb22b2614ac0bd34f"
-          },
-          "reused_coarse_run_id": "20261205T174211Z_d82708e7"
-        },
-        "source_sha256": {
-          "Green/01_Train/green_train.parquet": "99d0949d5a576e1baba5118b7bc2c23dc02ea4b24bb14830c04cd84daf3ba5eb",
-          "feature_schema.json": "e9eeee0bb231916c8cb1e0553b37b302f271da687f35b0bac9805991f1f42e26"
+          "raw_features": [
+            "zone_id",
+            "hour",
+            "day_of_week",
+            "is_weekend",
+            "lag_1",
+            "lag_2",
+            "lag_24",
+            "lag_168",
+            "rolling_mean_24"
+          ]
         },
         "cv_folds": [
           {
@@ -394,60 +185,14 @@
         "feature_group": "F1",
         "representation": "interaction",
         "best": {
+          "best_alpha": 3.0,
           "params": {
             "model__alpha": 3.0
           },
-          "criterion": "lowest unweighted mean CV MAE; ties follow grid order",
-          "candidate_index": 14,
-          "service": "yellow",
-          "feature_group": "F1",
-          "representation": "interaction",
-          "best_alpha": 3.0,
-          "coarse_best_alpha": 1.0,
-          "coarse_mean_cv_MAE": 20.111950927726127,
-          "alpha_refinement_MAE_gain": 0.04778806346255848,
           "mean_cv_MAE": 20.06416286426357,
-          "std_cv_MAE": 0.2607116609809664,
-          "mean_cv_RMSE": 29.330853455280977,
-          "std_cv_RMSE": 0.4026673963069152,
-          "n_candidates": 15,
-          "n_folds": 3,
-          "n_cv_fits": 45,
-          "n_reused_cv_fits": 0,
-          "alpha_at_grid_boundary": false
+          "mean_cv_RMSE": 29.330853455280977
         },
         "configuration": {
-          "stage": "f1_cv",
-          "feature_group": "F1",
-          "representation": "interaction",
-          "basis_params": {},
-          "refinement_factors": [
-            0.3,
-            0.5,
-            0.75,
-            1.0,
-            1.5,
-            2.0,
-            3.0
-          ],
-          "data_version": "v1",
-          "raw_features": [
-            "zone_id",
-            "hour",
-            "day_of_week",
-            "is_weekend",
-            "lag_1",
-            "lag_2",
-            "lag_24",
-            "lag_168",
-            "rolling_mean_24"
-          ],
-          "target": "pickup_count",
-          "weather_features_used": false,
-          "weather_assumption": null,
-          "target_transform": "identity",
-          "irls_iterations": 0,
-          "estimator_class": "Ridge",
           "estimator_params": {
             "alpha": 1.0,
             "copy_X": true,
@@ -458,71 +203,17 @@
             "solver": "auto",
             "tol": 0.0001
           },
-          "searched_grid": {
-            "model__alpha": [
-              0.0001,
-              0.001,
-              0.01,
-              0.1,
-              1.0,
-              10.0,
-              100.0,
-              1000.0,
-              10000.0,
-              0.3,
-              0.5,
-              0.75,
-              1.5,
-              2.0,
-              3.0
-            ]
-          },
-          "scoring": "shared MAE/RMSE; clip predictions at zero; no rounding",
-          "selection": "lowest unweighted mean CV MAE; ties follow grid order",
-          "refit": false,
-          "n_jobs": 1,
-          "thread_limit": 1,
-          "python": "3.12.6 (tags/v3.12.6:a4a2d2b, Sep  6 2024, 20:11:23) [MSC v.1940 64 bit (AMD64)]",
-          "packages": {
-            "numpy": "2.3.4",
-            "pandas": "2.3.3",
-            "scikit-learn": "1.7.2",
-            "pyarrow": "23.0.1",
-            "scipy": "1.16.2",
-            "joblib": "1.5.2",
-            "threadpoolctl": "3.6.0"
-          },
-          "code_sha256": {
-            "Mo_hinh/02_Ridge_Regression/train_ridge_experiments.py": "abd9eed329c3cd8bf3cbc368b937f88fd16de7e01e78d1a9a2db9ddcea19a23d",
-            "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/split_data.py": "e059034c2d94ea090e1c22a5c4d81f93f24c618453cf49043a796b4be4da626a",
-            "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/preprocessing.py": "3936b63bfae36268d315748152177c9a2ebe0c0a1a42c131338c23b6871221be",
-            "Chuan_bi_chung/06_Baseline_va_danh_gia/evaluation.py": "a25e5629cdbab3bfffce9806ecd500bb82366433a706ea946f1fbb9f6cade68d",
-            "Mo_hinh/01_Linear_Regression/linear_basis_v2.py": "c6a01492d7a78175f97a76565f45c32f073dc31111fa1ca942c527bb72573248"
-          },
-          "coarse_alphas": [
-            0.0001,
-            0.001,
-            0.01,
-            0.1,
-            1.0,
-            10.0,
-            100.0,
-            1000.0,
-            10000.0
-          ],
-          "fine_alphas": [
-            0.3,
-            0.5,
-            0.75,
-            1.5,
-            2.0,
-            3.0
-          ],
-          "reused_artifact_sha256": {}
-        },
-        "source_sha256": {
-          "Yellow/01_Train/yellow_train.parquet": "a92dcd003a6aee28c0223b5130d695968e5b8102515c70e1b1564ae29cc754fc",
-          "feature_schema.json": "e9eeee0bb231916c8cb1e0553b37b302f271da687f35b0bac9805991f1f42e26"
+          "raw_features": [
+            "zone_id",
+            "hour",
+            "day_of_week",
+            "is_weekend",
+            "lag_1",
+            "lag_2",
+            "lag_24",
+            "lag_168",
+            "rolling_mean_24"
+          ]
         },
         "cv_folds": [
           {
@@ -562,60 +253,14 @@
         "feature_group": "F1",
         "representation": "interaction",
         "best": {
+          "best_alpha": 2.0,
           "params": {
             "model__alpha": 2.0
           },
-          "criterion": "lowest unweighted mean CV MAE; ties follow grid order",
-          "candidate_index": 13,
-          "service": "green",
-          "feature_group": "F1",
-          "representation": "interaction",
-          "best_alpha": 2.0,
-          "coarse_best_alpha": 1.0,
-          "coarse_mean_cv_MAE": 1.8893346743037334,
-          "alpha_refinement_MAE_gain": 0.0007859220564396807,
           "mean_cv_MAE": 1.8885487522472937,
-          "std_cv_MAE": 0.06757817119506623,
-          "mean_cv_RMSE": 2.8636270374617223,
-          "std_cv_RMSE": 0.09931901596262763,
-          "n_candidates": 15,
-          "n_folds": 3,
-          "n_cv_fits": 45,
-          "n_reused_cv_fits": 0,
-          "alpha_at_grid_boundary": false
+          "mean_cv_RMSE": 2.8636270374617223
         },
         "configuration": {
-          "stage": "f1_cv",
-          "feature_group": "F1",
-          "representation": "interaction",
-          "basis_params": {},
-          "refinement_factors": [
-            0.3,
-            0.5,
-            0.75,
-            1.0,
-            1.5,
-            2.0,
-            3.0
-          ],
-          "data_version": "v1",
-          "raw_features": [
-            "zone_id",
-            "hour",
-            "day_of_week",
-            "is_weekend",
-            "lag_1",
-            "lag_2",
-            "lag_24",
-            "lag_168",
-            "rolling_mean_24"
-          ],
-          "target": "pickup_count",
-          "weather_features_used": false,
-          "weather_assumption": null,
-          "target_transform": "identity",
-          "irls_iterations": 0,
-          "estimator_class": "Ridge",
           "estimator_params": {
             "alpha": 1.0,
             "copy_X": true,
@@ -626,71 +271,17 @@
             "solver": "auto",
             "tol": 0.0001
           },
-          "searched_grid": {
-            "model__alpha": [
-              0.0001,
-              0.001,
-              0.01,
-              0.1,
-              1.0,
-              10.0,
-              100.0,
-              1000.0,
-              10000.0,
-              0.3,
-              0.5,
-              0.75,
-              1.5,
-              2.0,
-              3.0
-            ]
-          },
-          "scoring": "shared MAE/RMSE; clip predictions at zero; no rounding",
-          "selection": "lowest unweighted mean CV MAE; ties follow grid order",
-          "refit": false,
-          "n_jobs": 1,
-          "thread_limit": 1,
-          "python": "3.12.6 (tags/v3.12.6:a4a2d2b, Sep  6 2024, 20:11:23) [MSC v.1940 64 bit (AMD64)]",
-          "packages": {
-            "numpy": "2.3.4",
-            "pandas": "2.3.3",
-            "scikit-learn": "1.7.2",
-            "pyarrow": "23.0.1",
-            "scipy": "1.16.2",
-            "joblib": "1.5.2",
-            "threadpoolctl": "3.6.0"
-          },
-          "code_sha256": {
-            "Mo_hinh/02_Ridge_Regression/train_ridge_experiments.py": "abd9eed329c3cd8bf3cbc368b937f88fd16de7e01e78d1a9a2db9ddcea19a23d",
-            "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/split_data.py": "e059034c2d94ea090e1c22a5c4d81f93f24c618453cf49043a796b4be4da626a",
-            "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/preprocessing.py": "3936b63bfae36268d315748152177c9a2ebe0c0a1a42c131338c23b6871221be",
-            "Chuan_bi_chung/06_Baseline_va_danh_gia/evaluation.py": "a25e5629cdbab3bfffce9806ecd500bb82366433a706ea946f1fbb9f6cade68d",
-            "Mo_hinh/01_Linear_Regression/linear_basis_v2.py": "c6a01492d7a78175f97a76565f45c32f073dc31111fa1ca942c527bb72573248"
-          },
-          "coarse_alphas": [
-            0.0001,
-            0.001,
-            0.01,
-            0.1,
-            1.0,
-            10.0,
-            100.0,
-            1000.0,
-            10000.0
-          ],
-          "fine_alphas": [
-            0.3,
-            0.5,
-            0.75,
-            1.5,
-            2.0,
-            3.0
-          ],
-          "reused_artifact_sha256": {}
-        },
-        "source_sha256": {
-          "Green/01_Train/green_train.parquet": "99d0949d5a576e1baba5118b7bc2c23dc02ea4b24bb14830c04cd84daf3ba5eb",
-          "feature_schema.json": "e9eeee0bb231916c8cb1e0553b37b302f271da687f35b0bac9805991f1f42e26"
+          "raw_features": [
+            "zone_id",
+            "hour",
+            "day_of_week",
+            "is_weekend",
+            "lag_1",
+            "lag_2",
+            "lag_24",
+            "lag_168",
+            "rolling_mean_24"
+          ]
         },
         "cv_folds": [
           {
@@ -730,43 +321,24 @@
         "feature_group": "F2",
         "representation": "base",
         "best": {
+          "best_alpha": 50.0,
           "params": {
             "model__alpha": 50.0
           },
-          "criterion": "lowest unweighted mean CV MAE; ties follow grid order",
-          "candidate_index": 10,
-          "service": "yellow",
-          "feature_group": "F2",
-          "representation": "base",
-          "best_alpha": 50.0,
-          "coarse_best_alpha": 100.0,
-          "coarse_mean_cv_MAE": 23.416976454280896,
-          "alpha_refinement_MAE_gain": 0.028485096642267393,
           "mean_cv_MAE": 23.388491357638628,
-          "std_cv_MAE": 0.5986997374139545,
-          "mean_cv_RMSE": 34.046894703879836,
-          "std_cv_RMSE": 0.8560451599906664,
-          "n_candidates": 15,
-          "n_folds": 3,
-          "n_cv_fits": 18,
-          "n_reused_cv_fits": 27,
-          "alpha_at_grid_boundary": false
+          "mean_cv_RMSE": 34.046894703879836
         },
         "configuration": {
-          "stage": "f2_cv",
-          "feature_group": "F2",
-          "representation": "base",
-          "basis_params": null,
-          "refinement_factors": [
-            0.3,
-            0.5,
-            0.75,
-            1.0,
-            1.5,
-            2.0,
-            3.0
-          ],
-          "data_version": "v2",
+          "estimator_params": {
+            "alpha": 1.0,
+            "copy_X": true,
+            "fit_intercept": true,
+            "max_iter": null,
+            "positive": false,
+            "random_state": null,
+            "solver": "auto",
+            "tol": 0.0001
+          },
           "raw_features": [
             "zone_id",
             "hour",
@@ -789,94 +361,7 @@
             "snowfall",
             "wind_speed_10m",
             "cloud_cover"
-          ],
-          "target": "pickup_count",
-          "weather_features_used": true,
-          "weather_assumption": "Hourly meteorological features aligned by UTC timestamp from nyc_zone_weather_2023.csv; assumes short-term weather nowcast/forecast at start of hour t",
-          "target_transform": "identity",
-          "irls_iterations": 0,
-          "estimator_class": "Ridge",
-          "estimator_params": {
-            "alpha": 1.0,
-            "copy_X": true,
-            "fit_intercept": true,
-            "max_iter": null,
-            "positive": false,
-            "random_state": null,
-            "solver": "auto",
-            "tol": 0.0001
-          },
-          "searched_grid": {
-            "model__alpha": [
-              0.0001,
-              0.001,
-              0.01,
-              0.1,
-              1.0,
-              10.0,
-              100.0,
-              1000.0,
-              10000.0,
-              30.0,
-              50.0,
-              75.0,
-              150.0,
-              200.0,
-              300.0
-            ]
-          },
-          "scoring": "shared MAE/RMSE; clip predictions at zero; no rounding",
-          "selection": "lowest unweighted mean CV MAE; ties follow grid order",
-          "refit": false,
-          "n_jobs": 1,
-          "thread_limit": 1,
-          "python": "3.12.6 (tags/v3.12.6:a4a2d2b, Sep  6 2024, 20:11:23) [MSC v.1940 64 bit (AMD64)]",
-          "packages": {
-            "numpy": "2.3.4",
-            "pandas": "2.3.3",
-            "scikit-learn": "1.7.2",
-            "pyarrow": "23.0.1",
-            "scipy": "1.16.2",
-            "joblib": "1.5.2",
-            "threadpoolctl": "3.6.0"
-          },
-          "code_sha256": {
-            "Mo_hinh/02_Ridge_Regression/train_ridge_experiments.py": "abd9eed329c3cd8bf3cbc368b937f88fd16de7e01e78d1a9a2db9ddcea19a23d",
-            "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/split_data.py": "e059034c2d94ea090e1c22a5c4d81f93f24c618453cf49043a796b4be4da626a",
-            "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/split_data_v2.py": "9d3f1a1221f8cb9defd6cee2d43e6711c82aaa898cfe0fd956d01c315afb8fb7",
-            "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/preprocessing_v2.py": "64b399cbb78c7ad8f7fb3636a7f96f7221e0598cb408d1df9e107b2b335ceb6a",
-            "Chuan_bi_chung/06_Baseline_va_danh_gia/evaluation.py": "a25e5629cdbab3bfffce9806ecd500bb82366433a706ea946f1fbb9f6cade68d"
-          },
-          "coarse_alphas": [
-            0.0001,
-            0.001,
-            0.01,
-            0.1,
-            1.0,
-            10.0,
-            100.0,
-            1000.0,
-            10000.0
-          ],
-          "fine_alphas": [
-            30.0,
-            50.0,
-            75.0,
-            150.0,
-            200.0,
-            300.0
-          ],
-          "reused_artifact_sha256": {
-            "cv_results.csv": "96504e28049be9ecdd0a714525c2e09c871278ff414b1a97454630492cd1bb37",
-            "cv_fold_results.csv": "293580aca8948ec61fe7fc9d2966fca91c0a1d2ce23f7c317f26ae016608ea17",
-            "run_configuration.json": "eda228f2d7bd902b7808abb39fdffd0a4edabac1ccf26542666e67ed8f4c7713",
-            "run_manifest.json": "3df3f789dc6dca376ed7891d3f7f77a6345fdd33c41a81d41d58174ced8ecf47"
-          },
-          "reused_coarse_run_id": "20261206T070145Z_51d39795"
-        },
-        "source_sha256": {
-          "Yellow/01_Train/yellow_train.parquet": "3de441b4e55c0cf5498b516f86eb958267ac4468b3b4aa0a10d7e1e34f5faada",
-          "feature_schema_v2.json": "bc4ddcb9009ce3a2cb90447adddba866e985796bd4299465809e700a939bf092"
+          ]
         },
         "cv_folds": [
           {
@@ -916,43 +401,24 @@
         "feature_group": "F2",
         "representation": "base",
         "best": {
+          "best_alpha": 100.0,
           "params": {
             "model__alpha": 100.0
           },
-          "criterion": "lowest unweighted mean CV MAE; ties follow grid order",
-          "candidate_index": 6,
-          "service": "green",
-          "feature_group": "F2",
-          "representation": "base",
-          "best_alpha": 100.0,
-          "coarse_best_alpha": 100.0,
-          "coarse_mean_cv_MAE": 2.086792799902081,
-          "alpha_refinement_MAE_gain": 0.0,
-          "mean_cv_MAE": 2.086792799902081,
-          "std_cv_MAE": 0.0796666799831812,
-          "mean_cv_RMSE": 3.2148197421713576,
-          "std_cv_RMSE": 0.1163586654982279,
-          "n_candidates": 15,
-          "n_folds": 3,
-          "n_cv_fits": 18,
-          "n_reused_cv_fits": 27,
-          "alpha_at_grid_boundary": false
+          "mean_cv_MAE": 2.0867927999020806,
+          "mean_cv_RMSE": 3.2148197421713576
         },
         "configuration": {
-          "stage": "f2_cv",
-          "feature_group": "F2",
-          "representation": "base",
-          "basis_params": null,
-          "refinement_factors": [
-            0.3,
-            0.5,
-            0.75,
-            1.0,
-            1.5,
-            2.0,
-            3.0
-          ],
-          "data_version": "v2",
+          "estimator_params": {
+            "alpha": 1.0,
+            "copy_X": true,
+            "fit_intercept": true,
+            "max_iter": null,
+            "positive": false,
+            "random_state": null,
+            "solver": "auto",
+            "tol": 0.0001
+          },
           "raw_features": [
             "zone_id",
             "hour",
@@ -975,94 +441,7 @@
             "snowfall",
             "wind_speed_10m",
             "cloud_cover"
-          ],
-          "target": "pickup_count",
-          "weather_features_used": true,
-          "weather_assumption": "Hourly meteorological features aligned by UTC timestamp from nyc_zone_weather_2023.csv; assumes short-term weather nowcast/forecast at start of hour t",
-          "target_transform": "identity",
-          "irls_iterations": 0,
-          "estimator_class": "Ridge",
-          "estimator_params": {
-            "alpha": 1.0,
-            "copy_X": true,
-            "fit_intercept": true,
-            "max_iter": null,
-            "positive": false,
-            "random_state": null,
-            "solver": "auto",
-            "tol": 0.0001
-          },
-          "searched_grid": {
-            "model__alpha": [
-              0.0001,
-              0.001,
-              0.01,
-              0.1,
-              1.0,
-              10.0,
-              100.0,
-              1000.0,
-              10000.0,
-              30.0,
-              50.0,
-              75.0,
-              150.0,
-              200.0,
-              300.0
-            ]
-          },
-          "scoring": "shared MAE/RMSE; clip predictions at zero; no rounding",
-          "selection": "lowest unweighted mean CV MAE; ties follow grid order",
-          "refit": false,
-          "n_jobs": 1,
-          "thread_limit": 1,
-          "python": "3.12.6 (tags/v3.12.6:a4a2d2b, Sep  6 2024, 20:11:23) [MSC v.1940 64 bit (AMD64)]",
-          "packages": {
-            "numpy": "2.3.4",
-            "pandas": "2.3.3",
-            "scikit-learn": "1.7.2",
-            "pyarrow": "23.0.1",
-            "scipy": "1.16.2",
-            "joblib": "1.5.2",
-            "threadpoolctl": "3.6.0"
-          },
-          "code_sha256": {
-            "Mo_hinh/02_Ridge_Regression/train_ridge_experiments.py": "abd9eed329c3cd8bf3cbc368b937f88fd16de7e01e78d1a9a2db9ddcea19a23d",
-            "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/split_data.py": "e059034c2d94ea090e1c22a5c4d81f93f24c618453cf49043a796b4be4da626a",
-            "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/split_data_v2.py": "9d3f1a1221f8cb9defd6cee2d43e6711c82aaa898cfe0fd956d01c315afb8fb7",
-            "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/preprocessing_v2.py": "64b399cbb78c7ad8f7fb3636a7f96f7221e0598cb408d1df9e107b2b335ceb6a",
-            "Chuan_bi_chung/06_Baseline_va_danh_gia/evaluation.py": "a25e5629cdbab3bfffce9806ecd500bb82366433a706ea946f1fbb9f6cade68d"
-          },
-          "coarse_alphas": [
-            0.0001,
-            0.001,
-            0.01,
-            0.1,
-            1.0,
-            10.0,
-            100.0,
-            1000.0,
-            10000.0
-          ],
-          "fine_alphas": [
-            30.0,
-            50.0,
-            75.0,
-            150.0,
-            200.0,
-            300.0
-          ],
-          "reused_artifact_sha256": {
-            "cv_results.csv": "1ed76b783e6791fe088e993e868867bf36a87e73a2302803fe7f13cd1abe52fd",
-            "cv_fold_results.csv": "b5f8b45a028354e158aa709f4de0b1bc55a32d122f709921bbc23a3cfb2fbf9f",
-            "run_configuration.json": "eda228f2d7bd902b7808abb39fdffd0a4edabac1ccf26542666e67ed8f4c7713",
-            "run_manifest.json": "206e4d4b95915768d81641b367e0fe27856e1fe7db1b155e81bbd5a300f5e3dc"
-          },
-          "reused_coarse_run_id": "20261206T070145Z_51d39795"
-        },
-        "source_sha256": {
-          "Green/01_Train/green_train.parquet": "1d10846d9c17b4066535d8cd12a0d4b35ed17bc410f0c1749b9a3078a3472e0e",
-          "feature_schema_v2.json": "bc4ddcb9009ce3a2cb90447adddba866e985796bd4299465809e700a939bf092"
+          ]
         },
         "cv_folds": [
           {
@@ -1102,43 +481,24 @@
         "feature_group": "F2",
         "representation": "interaction",
         "best": {
+          "best_alpha": 3.0,
           "params": {
             "model__alpha": 3.0
           },
-          "criterion": "lowest unweighted mean CV MAE; ties follow grid order",
-          "candidate_index": 14,
-          "service": "yellow",
-          "feature_group": "F2",
-          "representation": "interaction",
-          "best_alpha": 3.0,
-          "coarse_best_alpha": 1.0,
-          "coarse_mean_cv_MAE": 20.352360205575014,
-          "alpha_refinement_MAE_gain": 0.06380092162199702,
           "mean_cv_MAE": 20.288559283953017,
-          "std_cv_MAE": 0.1503870999391277,
-          "mean_cv_RMSE": 29.530981398807228,
-          "std_cv_RMSE": 0.25159146293665846,
-          "n_candidates": 15,
-          "n_folds": 3,
-          "n_cv_fits": 45,
-          "n_reused_cv_fits": 0,
-          "alpha_at_grid_boundary": false
+          "mean_cv_RMSE": 29.530981398807228
         },
         "configuration": {
-          "stage": "f2_cv",
-          "feature_group": "F2",
-          "representation": "interaction",
-          "basis_params": {},
-          "refinement_factors": [
-            0.3,
-            0.5,
-            0.75,
-            1.0,
-            1.5,
-            2.0,
-            3.0
-          ],
-          "data_version": "v2",
+          "estimator_params": {
+            "alpha": 1.0,
+            "copy_X": true,
+            "fit_intercept": true,
+            "max_iter": null,
+            "positive": false,
+            "random_state": null,
+            "solver": "auto",
+            "tol": 0.0001
+          },
           "raw_features": [
             "zone_id",
             "hour",
@@ -1161,89 +521,7 @@
             "snowfall",
             "wind_speed_10m",
             "cloud_cover"
-          ],
-          "target": "pickup_count",
-          "weather_features_used": true,
-          "weather_assumption": "Hourly meteorological features aligned by UTC timestamp from nyc_zone_weather_2023.csv; assumes short-term weather nowcast/forecast at start of hour t",
-          "target_transform": "identity",
-          "irls_iterations": 0,
-          "estimator_class": "Ridge",
-          "estimator_params": {
-            "alpha": 1.0,
-            "copy_X": true,
-            "fit_intercept": true,
-            "max_iter": null,
-            "positive": false,
-            "random_state": null,
-            "solver": "auto",
-            "tol": 0.0001
-          },
-          "searched_grid": {
-            "model__alpha": [
-              0.0001,
-              0.001,
-              0.01,
-              0.1,
-              1.0,
-              10.0,
-              100.0,
-              1000.0,
-              10000.0,
-              0.3,
-              0.5,
-              0.75,
-              1.5,
-              2.0,
-              3.0
-            ]
-          },
-          "scoring": "shared MAE/RMSE; clip predictions at zero; no rounding",
-          "selection": "lowest unweighted mean CV MAE; ties follow grid order",
-          "refit": false,
-          "n_jobs": 1,
-          "thread_limit": 1,
-          "python": "3.12.6 (tags/v3.12.6:a4a2d2b, Sep  6 2024, 20:11:23) [MSC v.1940 64 bit (AMD64)]",
-          "packages": {
-            "numpy": "2.3.4",
-            "pandas": "2.3.3",
-            "scikit-learn": "1.7.2",
-            "pyarrow": "23.0.1",
-            "scipy": "1.16.2",
-            "joblib": "1.5.2",
-            "threadpoolctl": "3.6.0"
-          },
-          "code_sha256": {
-            "Mo_hinh/02_Ridge_Regression/train_ridge_experiments.py": "abd9eed329c3cd8bf3cbc368b937f88fd16de7e01e78d1a9a2db9ddcea19a23d",
-            "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/split_data.py": "e059034c2d94ea090e1c22a5c4d81f93f24c618453cf49043a796b4be4da626a",
-            "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/split_data_v2.py": "9d3f1a1221f8cb9defd6cee2d43e6711c82aaa898cfe0fd956d01c315afb8fb7",
-            "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/preprocessing_v2.py": "64b399cbb78c7ad8f7fb3636a7f96f7221e0598cb408d1df9e107b2b335ceb6a",
-            "Chuan_bi_chung/06_Baseline_va_danh_gia/evaluation.py": "a25e5629cdbab3bfffce9806ecd500bb82366433a706ea946f1fbb9f6cade68d",
-            "Mo_hinh/01_Linear_Regression/linear_basis_v2.py": "c6a01492d7a78175f97a76565f45c32f073dc31111fa1ca942c527bb72573248"
-          },
-          "coarse_alphas": [
-            0.0001,
-            0.001,
-            0.01,
-            0.1,
-            1.0,
-            10.0,
-            100.0,
-            1000.0,
-            10000.0
-          ],
-          "fine_alphas": [
-            0.3,
-            0.5,
-            0.75,
-            1.5,
-            2.0,
-            3.0
-          ],
-          "reused_artifact_sha256": {}
-        },
-        "source_sha256": {
-          "Yellow/01_Train/yellow_train.parquet": "3de441b4e55c0cf5498b516f86eb958267ac4468b3b4aa0a10d7e1e34f5faada",
-          "feature_schema_v2.json": "bc4ddcb9009ce3a2cb90447adddba866e985796bd4299465809e700a939bf092"
+          ]
         },
         "cv_folds": [
           {
@@ -1283,43 +561,24 @@
         "feature_group": "F2",
         "representation": "interaction",
         "best": {
+          "best_alpha": 1.0,
           "params": {
             "model__alpha": 1.0
           },
-          "criterion": "lowest unweighted mean CV MAE; ties follow grid order",
-          "candidate_index": 4,
-          "service": "green",
-          "feature_group": "F2",
-          "representation": "interaction",
-          "best_alpha": 1.0,
-          "coarse_best_alpha": 1.0,
-          "coarse_mean_cv_MAE": 1.890198121834058,
-          "alpha_refinement_MAE_gain": 0.0,
           "mean_cv_MAE": 1.890198121834058,
-          "std_cv_MAE": 0.08963520032992789,
-          "mean_cv_RMSE": 2.8580961717066473,
-          "std_cv_RMSE": 0.12432444199569752,
-          "n_candidates": 15,
-          "n_folds": 3,
-          "n_cv_fits": 45,
-          "n_reused_cv_fits": 0,
-          "alpha_at_grid_boundary": false
+          "mean_cv_RMSE": 2.8580961717066473
         },
         "configuration": {
-          "stage": "f2_cv",
-          "feature_group": "F2",
-          "representation": "interaction",
-          "basis_params": {},
-          "refinement_factors": [
-            0.3,
-            0.5,
-            0.75,
-            1.0,
-            1.5,
-            2.0,
-            3.0
-          ],
-          "data_version": "v2",
+          "estimator_params": {
+            "alpha": 1.0,
+            "copy_X": true,
+            "fit_intercept": true,
+            "max_iter": null,
+            "positive": false,
+            "random_state": null,
+            "solver": "auto",
+            "tol": 0.0001
+          },
           "raw_features": [
             "zone_id",
             "hour",
@@ -1342,89 +601,7 @@
             "snowfall",
             "wind_speed_10m",
             "cloud_cover"
-          ],
-          "target": "pickup_count",
-          "weather_features_used": true,
-          "weather_assumption": "Hourly meteorological features aligned by UTC timestamp from nyc_zone_weather_2023.csv; assumes short-term weather nowcast/forecast at start of hour t",
-          "target_transform": "identity",
-          "irls_iterations": 0,
-          "estimator_class": "Ridge",
-          "estimator_params": {
-            "alpha": 1.0,
-            "copy_X": true,
-            "fit_intercept": true,
-            "max_iter": null,
-            "positive": false,
-            "random_state": null,
-            "solver": "auto",
-            "tol": 0.0001
-          },
-          "searched_grid": {
-            "model__alpha": [
-              0.0001,
-              0.001,
-              0.01,
-              0.1,
-              1.0,
-              10.0,
-              100.0,
-              1000.0,
-              10000.0,
-              0.3,
-              0.5,
-              0.75,
-              1.5,
-              2.0,
-              3.0
-            ]
-          },
-          "scoring": "shared MAE/RMSE; clip predictions at zero; no rounding",
-          "selection": "lowest unweighted mean CV MAE; ties follow grid order",
-          "refit": false,
-          "n_jobs": 1,
-          "thread_limit": 1,
-          "python": "3.12.6 (tags/v3.12.6:a4a2d2b, Sep  6 2024, 20:11:23) [MSC v.1940 64 bit (AMD64)]",
-          "packages": {
-            "numpy": "2.3.4",
-            "pandas": "2.3.3",
-            "scikit-learn": "1.7.2",
-            "pyarrow": "23.0.1",
-            "scipy": "1.16.2",
-            "joblib": "1.5.2",
-            "threadpoolctl": "3.6.0"
-          },
-          "code_sha256": {
-            "Mo_hinh/02_Ridge_Regression/train_ridge_experiments.py": "abd9eed329c3cd8bf3cbc368b937f88fd16de7e01e78d1a9a2db9ddcea19a23d",
-            "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/split_data.py": "e059034c2d94ea090e1c22a5c4d81f93f24c618453cf49043a796b4be4da626a",
-            "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/split_data_v2.py": "9d3f1a1221f8cb9defd6cee2d43e6711c82aaa898cfe0fd956d01c315afb8fb7",
-            "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/preprocessing_v2.py": "64b399cbb78c7ad8f7fb3636a7f96f7221e0598cb408d1df9e107b2b335ceb6a",
-            "Chuan_bi_chung/06_Baseline_va_danh_gia/evaluation.py": "a25e5629cdbab3bfffce9806ecd500bb82366433a706ea946f1fbb9f6cade68d",
-            "Mo_hinh/01_Linear_Regression/linear_basis_v2.py": "c6a01492d7a78175f97a76565f45c32f073dc31111fa1ca942c527bb72573248"
-          },
-          "coarse_alphas": [
-            0.0001,
-            0.001,
-            0.01,
-            0.1,
-            1.0,
-            10.0,
-            100.0,
-            1000.0,
-            10000.0
-          ],
-          "fine_alphas": [
-            0.3,
-            0.5,
-            0.75,
-            1.5,
-            2.0,
-            3.0
-          ],
-          "reused_artifact_sha256": {}
-        },
-        "source_sha256": {
-          "Green/01_Train/green_train.parquet": "1d10846d9c17b4066535d8cd12a0d4b35ed17bc410f0c1749b9a3078a3472e0e",
-          "feature_schema_v2.json": "bc4ddcb9009ce3a2cb90447adddba866e985796bd4299465809e700a939bf092"
+          ]
         },
         "cv_folds": [
           {
@@ -1459,124 +636,95 @@
         "raw_feature_count": 21
       }
     ],
-    "factory_sha256": "486bad8352ecee3aa9c50f3793af6947a06b08fa943d4e9437981648baf659fc",
-    "runtime_sha256": {
-      "Mo_hinh/02_Ridge_Regression/train_ridge_experiments.py": "ae99c3ced78533df74099d856d0cbddd11b5cbd518420beca6638c7eeec7f072",
-      "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/split_data.py": "5c8221f854616f16662cd320e7cf017f106a95e406310ec618cc3d65ddae3ced",
-      "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/preprocessing.py": "e0dd86c2eefbdd7c43c693a7aeb6ef72d1e92cfdbdffe65cb27ad5f559f1a8de",
-      "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/split_data_v2.py": "a10591a76f6f0053c54de34d4894538404e1dda45b7dc3761cc672d2db8df8ca",
-      "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/preprocessing_v2.py": "cf0f3ba70a10fffd675abc4746c9b2b88674e7b8878a80ed47cfcb270d341849",
-      "Chuan_bi_chung/06_Baseline_va_danh_gia/evaluation.py": "6f8cb569e5b8fa23830204279390093e5a031716d2ff61feeedfcc5fd44d3101"
-    },
-    "artifact_sha256": {
-      "cv.csv": "80eb107a4854a4a860f1176c9c395f15150f64f1a8f3f5aef88a06c8e3641472",
-      "cv_folds.csv": "55823e46644dbf6a97dcd4968361e8f673e36f4b7f6eaec836c5eacaa89e1ff7"
-    }
+    "finished_utc": "2026-12-20T06:23:40.479326+00:00"
   },
   "validation": {
     "status": "completed",
-    "run_id": "20261207T111043Z_bf55a551",
+    "run_id": "148fccfe4f6e",
     "services": [
       "yellow",
       "green"
     ],
-    "feature_groups": [
-      "F1",
-      "F2"
-    ],
-    "selection_rule": "lowest May MAE; ties May RMSE, then feature-group order",
-    "validation_used_for_model_selection": true,
-    "test_evaluated": false,
-    "new_fits": 0,
-    "reused_runs": 4,
     "results": [
       {
         "service": "yellow",
         "feature_group": "F1",
         "representation": "interaction",
+        "case_id": "yellow_F1_interaction",
         "best_alpha": 3.0,
         "mean_cv_MAE": 20.06416286426357,
         "mean_cv_RMSE": 29.330853455280977,
         "train_rows": 27110,
         "validation_rows": 7440,
+        "run_id": "148fccfe4f6e",
+        "model_file": "mo_hinh/yellow_F1.joblib",
+        "prediction_file": "du_doan/yellow_F1.parquet",
         "train_MAE": 18.664269857384035,
         "train_RMSE": 27.47199182271077,
         "train_mean_error": 0.0850470720555559,
         "validation_MAE": 20.911147946538282,
         "validation_RMSE": 31.459896508097547,
-        "validation_mean_error": 0.4522239499536157,
-        "run_id": "20261207T050253Z_c3843eb0",
-        "reused": true,
-        "new_fit": false,
-        "case_id": "yellow_F1_interaction",
-        "model_file": "mo_hinh/yellow_F1.joblib",
-        "prediction_file": "du_doan/yellow_F1.parquet"
+        "validation_mean_error": 0.4522239499536157
       },
       {
         "service": "green",
         "feature_group": "F1",
         "representation": "interaction",
+        "case_id": "green_F1_interaction",
         "best_alpha": 2.0,
         "mean_cv_MAE": 1.8885487522472937,
         "mean_cv_RMSE": 2.8636270374617223,
         "train_rows": 27110,
         "validation_rows": 7440,
+        "run_id": "148fccfe4f6e",
+        "model_file": "mo_hinh/green_F1.joblib",
+        "prediction_file": "du_doan/green_F1.parquet",
         "train_MAE": 1.7607286225856793,
         "train_RMSE": 2.676447415315566,
         "train_mean_error": 0.008655726841851494,
         "validation_MAE": 1.854851569193501,
         "validation_RMSE": 2.896479455706171,
-        "validation_mean_error": 0.129873825890326,
-        "run_id": "20261207T111043Z_bf55a551",
-        "reused": false,
-        "new_fit": true,
-        "case_id": "green_F1_interaction",
-        "model_file": "mo_hinh/green_F1.joblib",
-        "prediction_file": "du_doan/green_F1.parquet"
+        "validation_mean_error": 0.129873825890326
       },
       {
         "service": "yellow",
         "feature_group": "F2",
         "representation": "interaction",
+        "case_id": "yellow_F2_interaction",
         "best_alpha": 3.0,
         "mean_cv_MAE": 20.288559283953017,
         "mean_cv_RMSE": 29.530981398807228,
         "train_rows": 27110,
         "validation_rows": 7440,
+        "run_id": "148fccfe4f6e",
+        "model_file": "mo_hinh/yellow_F2.joblib",
+        "prediction_file": "du_doan/yellow_F2.parquet",
         "train_MAE": 18.588826517253878,
         "train_RMSE": 27.271377325904062,
         "train_mean_error": 0.09071096864793941,
         "validation_MAE": 20.62557823341314,
         "validation_RMSE": 30.951435187803366,
-        "validation_mean_error": -0.010392561000124274,
-        "run_id": "20261207T111043Z_bf55a551",
-        "reused": false,
-        "new_fit": true,
-        "case_id": "yellow_F2_interaction",
-        "model_file": "mo_hinh/yellow_F2.joblib",
-        "prediction_file": "du_doan/yellow_F2.parquet"
+        "validation_mean_error": -0.010392561000124274
       },
       {
         "service": "green",
         "feature_group": "F2",
         "representation": "interaction",
+        "case_id": "green_F2_interaction",
         "best_alpha": 1.0,
         "mean_cv_MAE": 1.890198121834058,
         "mean_cv_RMSE": 2.8580961717066473,
         "train_rows": 27110,
         "validation_rows": 7440,
+        "run_id": "148fccfe4f6e",
+        "model_file": "mo_hinh/green_F2.joblib",
+        "prediction_file": "du_doan/green_F2.parquet",
         "train_MAE": 1.7433720063772493,
         "train_RMSE": 2.633023702647225,
         "train_mean_error": 0.010218717003401174,
         "validation_MAE": 1.8090966267961108,
         "validation_RMSE": 2.8105700217092413,
-        "validation_mean_error": -0.034418001223754956,
-        "run_id": "20261207T111043Z_bf55a551",
-        "reused": false,
-        "new_fit": true,
-        "case_id": "green_F2_interaction",
-        "model_file": "mo_hinh/green_F2.joblib",
-        "prediction_file": "du_doan/green_F2.parquet"
+        "validation_mean_error": -0.034418001223754956
       }
     ],
     "selected_models": {
@@ -1584,456 +732,88 @@
         "service": "yellow",
         "feature_group": "F2",
         "representation": "interaction",
+        "case_id": "yellow_F2_interaction",
         "best_alpha": 3.0,
         "mean_cv_MAE": 20.288559283953017,
         "mean_cv_RMSE": 29.530981398807228,
         "train_rows": 27110,
         "validation_rows": 7440,
+        "run_id": "148fccfe4f6e",
+        "model_file": "mo_hinh/yellow_F2.joblib",
+        "prediction_file": "du_doan/yellow_F2.parquet",
         "train_MAE": 18.588826517253878,
         "train_RMSE": 27.271377325904062,
         "train_mean_error": 0.09071096864793941,
         "validation_MAE": 20.62557823341314,
         "validation_RMSE": 30.951435187803366,
-        "validation_mean_error": -0.010392561000124274,
-        "run_id": "20261207T111043Z_bf55a551",
-        "reused": false,
-        "new_fit": true,
-        "case_id": "yellow_F2_interaction",
-        "model_file": "mo_hinh/yellow_F2.joblib",
-        "prediction_file": "du_doan/yellow_F2.parquet"
+        "validation_mean_error": -0.010392561000124274
       },
       "green": {
         "service": "green",
         "feature_group": "F2",
         "representation": "interaction",
+        "case_id": "green_F2_interaction",
         "best_alpha": 1.0,
         "mean_cv_MAE": 1.890198121834058,
         "mean_cv_RMSE": 2.8580961717066473,
         "train_rows": 27110,
         "validation_rows": 7440,
+        "run_id": "148fccfe4f6e",
+        "model_file": "mo_hinh/green_F2.joblib",
+        "prediction_file": "du_doan/green_F2.parquet",
         "train_MAE": 1.7433720063772493,
         "train_RMSE": 2.633023702647225,
         "train_mean_error": 0.010218717003401174,
         "validation_MAE": 1.8090966267961108,
         "validation_RMSE": 2.8105700217092413,
-        "validation_mean_error": -0.034418001223754956,
-        "run_id": "20261207T111043Z_bf55a551",
-        "reused": false,
-        "new_fit": true,
-        "case_id": "green_F2_interaction",
-        "model_file": "mo_hinh/green_F2.joblib",
-        "prediction_file": "du_doan/green_F2.parquet"
-      }
-    },
-    "runtime_sha256": {
-      "Mo_hinh/02_Ridge_Regression/train_ridge_experiments.py": "ae99c3ced78533df74099d856d0cbddd11b5cbd518420beca6638c7eeec7f072",
-      "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/split_data.py": "5c8221f854616f16662cd320e7cf017f106a95e406310ec618cc3d65ddae3ced",
-      "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/preprocessing.py": "e0dd86c2eefbdd7c43c693a7aeb6ef72d1e92cfdbdffe65cb27ad5f559f1a8de",
-      "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/split_data_v2.py": "a10591a76f6f0053c54de34d4894538404e1dda45b7dc3761cc672d2db8df8ca",
-      "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/preprocessing_v2.py": "cf0f3ba70a10fffd675abc4746c9b2b88674e7b8878a80ed47cfcb270d341849",
-      "Chuan_bi_chung/06_Baseline_va_danh_gia/evaluation.py": "6f8cb569e5b8fa23830204279390093e5a031716d2ff61feeedfcc5fd44d3101",
-      "Mo_hinh/02_Ridge_Regression/train_ridge_regression.py": "315979a742bd567b8469d1ab7deb491b4e934be1ec24f296a673765a4af03a59"
-    },
-    "artifact_sha256": {
-      "du_doan/yellow_F2.parquet": "b51e20f9966cdf935ba901cd75502844772bb8118d077a2728423b07f575e2c6",
-      "mo_hinh/yellow_F2.joblib": "c0f5d1d3bcce1565294b7b81ffc1338f032ee466f214e5d24862de326cc67763",
-      "du_doan/green_F1.parquet": "68eb6ad5844da6d80ddd1acbd74011c7bdb9e381a87d758b0fcd3bf78ca2814f",
-      "du_doan/yellow_F1.parquet": "7d0b8f9f67ad7492feb28388fab886b7c35099a88f134748673a9413e4eebf5b",
-      "mo_hinh/green_F2.joblib": "be6f3a9ca52736e1c4aa41fc5daea1d9bce297deea270480a35778cc426237fd",
-      "mo_hinh/green_F1.joblib": "2f60ab4df795b8ccf56d8bb4610aecd10d711af6d8b409e5f53f8289e95c8983",
-      "mo_hinh/yellow_F1.joblib": "47ac96aeb5524c6f48ab73ed05fed0ef01565646dbac3a78e83709de8dba7bfa",
-      "du_doan/green_F2.parquet": "dd66bc11840bc21c56bc22c665906eb31f4f4848da73dab7a913dce99fd14d5f",
-      "validation.csv": "c69eb739fb56f144b49c8182c7742d1c5796a79a7813541daaa085e8306e56e9"
-    },
-    "case_details": {
-      "yellow_F1": {
-        "source_sha256": {
-          "Yellow/01_Train/yellow_train.parquet": "a92dcd003a6aee28c0223b5130d695968e5b8102515c70e1b1564ae29cc754fc",
-          "feature_schema.json": "e9eeee0bb231916c8cb1e0553b37b302f271da687f35b0bac9805991f1f42e26",
-          "Yellow/02_Validation/yellow_validation.parquet": "ac39eb6c8eb42bd4f2a4320795c518f2a9b416ed7da7338792757356706ac927"
-        },
-        "origin_code_sha256": {
-          "Mo_hinh/02_Ridge_Regression/train_ridge_experiments.py": "6b9d795219aaaa83da0e2c4b3356e5b10700ecdd65026dcec1c4e9e6506d60cb",
-          "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/split_data.py": "e059034c2d94ea090e1c22a5c4d81f93f24c618453cf49043a796b4be4da626a",
-          "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/preprocessing.py": "3936b63bfae36268d315748152177c9a2ebe0c0a1a42c131338c23b6871221be",
-          "Chuan_bi_chung/06_Baseline_va_danh_gia/evaluation.py": "a25e5629cdbab3bfffce9806ecd500bb82366433a706ea946f1fbb9f6cade68d",
-          "Mo_hinh/01_Linear_Regression/linear_basis_v2.py": "c6a01492d7a78175f97a76565f45c32f073dc31111fa1ca942c527bb72573248",
-          "Mo_hinh/02_Ridge_Regression/train_ridge_regression.py": "1c0141f1cc4f705f0ba82c3edf03a1391f9503f1203ce82c03531dccbbead4de"
-        },
-        "estimator_params": {
-          "alpha": 3.0,
-          "copy_X": true,
-          "fit_intercept": true,
-          "max_iter": null,
-          "positive": false,
-          "random_state": null,
-          "solver": "auto",
-          "tol": 0.0001
-        },
-        "metrics": {
-          "train": {
-            "n_samples": 27110,
-            "MAE": 18.664269857384035,
-            "RMSE": 27.47199182271077,
-            "mean_error": 0.0850470720555559,
-            "zero_target_fraction": 0.008188860199188491
-          },
-          "validation": {
-            "n_samples": 7440,
-            "MAE": 20.911147946538282,
-            "RMSE": 31.459896508097547,
-            "mean_error": 0.4522239499536157,
-            "zero_target_fraction": 0.008333333333333333
-          }
-        },
-        "run_id": "20261207T050253Z_c3843eb0"
-      },
-      "green_F1": {
-        "source_sha256": {
-          "Green/01_Train/green_train.parquet": "99d0949d5a576e1baba5118b7bc2c23dc02ea4b24bb14830c04cd84daf3ba5eb",
-          "feature_schema.json": "e9eeee0bb231916c8cb1e0553b37b302f271da687f35b0bac9805991f1f42e26",
-          "Green/02_Validation/green_validation.parquet": "b650f5b2bfec100539d65efba2bdeb5498ed80205717ccf36d52e32d54b13d78"
-        },
-        "origin_code_sha256": {
-          "Mo_hinh/02_Ridge_Regression/train_ridge_experiments.py": "6b9d795219aaaa83da0e2c4b3356e5b10700ecdd65026dcec1c4e9e6506d60cb",
-          "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/split_data.py": "e059034c2d94ea090e1c22a5c4d81f93f24c618453cf49043a796b4be4da626a",
-          "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/preprocessing.py": "3936b63bfae36268d315748152177c9a2ebe0c0a1a42c131338c23b6871221be",
-          "Chuan_bi_chung/06_Baseline_va_danh_gia/evaluation.py": "a25e5629cdbab3bfffce9806ecd500bb82366433a706ea946f1fbb9f6cade68d",
-          "Mo_hinh/01_Linear_Regression/linear_basis_v2.py": "c6a01492d7a78175f97a76565f45c32f073dc31111fa1ca942c527bb72573248",
-          "Mo_hinh/02_Ridge_Regression/train_ridge_regression.py": "98b9398ff10b5d465649dc6df6b97ff6334313c78cc4d81f3a53d64938d06781"
-        },
-        "estimator_params": {
-          "alpha": 2.0,
-          "copy_X": true,
-          "fit_intercept": true,
-          "max_iter": null,
-          "positive": false,
-          "random_state": null,
-          "solver": "auto",
-          "tol": 0.0001
-        },
-        "metrics": {
-          "train": {
-            "n_samples": 27110,
-            "MAE": 1.7607286225856793,
-            "RMSE": 2.676447415315566,
-            "mean_error": 0.008655726841851494,
-            "zero_target_fraction": 0.2112873478421247
-          },
-          "validation": {
-            "n_samples": 7440,
-            "MAE": 1.854851569193501,
-            "RMSE": 2.896479455706171,
-            "mean_error": 0.129873825890326,
-            "zero_target_fraction": 0.210752688172043
-          }
-        },
-        "run_id": "20261207T111043Z_bf55a551"
-      },
-      "yellow_F2": {
-        "source_sha256": {
-          "Yellow/01_Train/yellow_train.parquet": "3de441b4e55c0cf5498b516f86eb958267ac4468b3b4aa0a10d7e1e34f5faada",
-          "feature_schema_v2.json": "bc4ddcb9009ce3a2cb90447adddba866e985796bd4299465809e700a939bf092",
-          "Yellow/02_Validation/yellow_validation.parquet": "1009650a21f9873eae22d2f968ad24811abd2b4a682db4f2b5248b3c896996a6"
-        },
-        "origin_code_sha256": {
-          "Mo_hinh/02_Ridge_Regression/train_ridge_experiments.py": "6b9d795219aaaa83da0e2c4b3356e5b10700ecdd65026dcec1c4e9e6506d60cb",
-          "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/split_data.py": "e059034c2d94ea090e1c22a5c4d81f93f24c618453cf49043a796b4be4da626a",
-          "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/split_data_v2.py": "9d3f1a1221f8cb9defd6cee2d43e6711c82aaa898cfe0fd956d01c315afb8fb7",
-          "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/preprocessing_v2.py": "64b399cbb78c7ad8f7fb3636a7f96f7221e0598cb408d1df9e107b2b335ceb6a",
-          "Chuan_bi_chung/06_Baseline_va_danh_gia/evaluation.py": "a25e5629cdbab3bfffce9806ecd500bb82366433a706ea946f1fbb9f6cade68d",
-          "Mo_hinh/01_Linear_Regression/linear_basis_v2.py": "c6a01492d7a78175f97a76565f45c32f073dc31111fa1ca942c527bb72573248",
-          "Mo_hinh/02_Ridge_Regression/train_ridge_regression.py": "98b9398ff10b5d465649dc6df6b97ff6334313c78cc4d81f3a53d64938d06781"
-        },
-        "estimator_params": {
-          "alpha": 3.0,
-          "copy_X": true,
-          "fit_intercept": true,
-          "max_iter": null,
-          "positive": false,
-          "random_state": null,
-          "solver": "auto",
-          "tol": 0.0001
-        },
-        "metrics": {
-          "train": {
-            "n_samples": 27110,
-            "MAE": 18.588826517253878,
-            "RMSE": 27.271377325904062,
-            "mean_error": 0.09071096864793941,
-            "zero_target_fraction": 0.008188860199188491
-          },
-          "validation": {
-            "n_samples": 7440,
-            "MAE": 20.62557823341314,
-            "RMSE": 30.951435187803366,
-            "mean_error": -0.010392561000124274,
-            "zero_target_fraction": 0.008333333333333333
-          }
-        },
-        "run_id": "20261207T111043Z_bf55a551"
-      },
-      "green_F2": {
-        "source_sha256": {
-          "Green/01_Train/green_train.parquet": "1d10846d9c17b4066535d8cd12a0d4b35ed17bc410f0c1749b9a3078a3472e0e",
-          "feature_schema_v2.json": "bc4ddcb9009ce3a2cb90447adddba866e985796bd4299465809e700a939bf092",
-          "Green/02_Validation/green_validation.parquet": "6d208869a6dce15912c66dfbe881aaedfb3c068d06a2b510816798ed38f2e86b"
-        },
-        "origin_code_sha256": {
-          "Mo_hinh/02_Ridge_Regression/train_ridge_experiments.py": "6b9d795219aaaa83da0e2c4b3356e5b10700ecdd65026dcec1c4e9e6506d60cb",
-          "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/split_data.py": "e059034c2d94ea090e1c22a5c4d81f93f24c618453cf49043a796b4be4da626a",
-          "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/split_data_v2.py": "9d3f1a1221f8cb9defd6cee2d43e6711c82aaa898cfe0fd956d01c315afb8fb7",
-          "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/preprocessing_v2.py": "64b399cbb78c7ad8f7fb3636a7f96f7221e0598cb408d1df9e107b2b335ceb6a",
-          "Chuan_bi_chung/06_Baseline_va_danh_gia/evaluation.py": "a25e5629cdbab3bfffce9806ecd500bb82366433a706ea946f1fbb9f6cade68d",
-          "Mo_hinh/01_Linear_Regression/linear_basis_v2.py": "c6a01492d7a78175f97a76565f45c32f073dc31111fa1ca942c527bb72573248",
-          "Mo_hinh/02_Ridge_Regression/train_ridge_regression.py": "98b9398ff10b5d465649dc6df6b97ff6334313c78cc4d81f3a53d64938d06781"
-        },
-        "estimator_params": {
-          "alpha": 1.0,
-          "copy_X": true,
-          "fit_intercept": true,
-          "max_iter": null,
-          "positive": false,
-          "random_state": null,
-          "solver": "auto",
-          "tol": 0.0001
-        },
-        "metrics": {
-          "train": {
-            "n_samples": 27110,
-            "MAE": 1.7433720063772493,
-            "RMSE": 2.633023702647225,
-            "mean_error": 0.010218717003401174,
-            "zero_target_fraction": 0.2112873478421247
-          },
-          "validation": {
-            "n_samples": 7440,
-            "MAE": 1.8090966267961108,
-            "RMSE": 2.8105700217092413,
-            "mean_error": -0.034418001223754956,
-            "zero_target_fraction": 0.210752688172043
-          }
-        },
-        "run_id": "20261207T111043Z_bf55a551"
+        "validation_mean_error": -0.034418001223754956
       }
     }
   },
-  "linear_reference": {
-    "source": "Mo_hinh/01_Linear_Regression/Bieu_do/bang_so_sanh_baseline_v1_v2.csv",
-    "sha256": "cd84fbaabb398be8e4e7d74f0a6c28dee602e31262ee5cab2b96284918a43625",
-    "provenance": "Optional static May comparison; never a Ridge runtime dependency; individual Linear predictions not verified",
-    "original_sha256": "760076ca4a87cd4d298e43f63412d12750e3ac4697c638ebb4255e947a87c4a7",
-    "rows": [
-      {
-        "service": "yellow",
-        "model": "Baseline (lag_168)",
-        "CV_MAE": null,
-        "CV_std": null,
-        "MAE": 30.76881720430108,
-        "RMSE": 48.50304557558759,
-        "R2": 0.8740367593225967,
-        "WAPE_%": 16.701150666382624,
-        "sMAPE_%": 24.93696564761697,
-        "MedAE": 18.0,
-        "Bias": -5.454301075268817
-      },
-      {
-        "service": "yellow",
-        "model": "V1 OLS gốc",
-        "CV_MAE": 23.43493007616887,
-        "CV_std": 0.6426745106588068,
-        "MAE": 24.78766522792408,
-        "RMSE": 36.39951243371238,
-        "R2": 0.9290590599362109,
-        "WAPE_%": 13.454613119855134,
-        "sMAPE_%": 25.06019033693592,
-        "MedAE": 16.47217630009868,
-        "Bias": -3.321211547182392
-      },
-      {
-        "service": "yellow",
-        "model": "V1 AdaptiveLinear",
-        "CV_MAE": 19.959845425803287,
-        "CV_std": 0.2959897416302878,
-        "MAE": 20.560111013963557,
-        "RMSE": 31.891291516381624,
-        "R2": 0.9455434628703208,
-        "WAPE_%": 11.159919131170192,
-        "sMAPE_%": 18.94076610516197,
-        "MedAE": 12.821552600449644,
-        "Bias": 1.6865534607500858
-      },
-      {
-        "service": "yellow",
-        "model": "V2 Tối ưu",
-        "CV_MAE": 19.671941502890714,
-        "CV_std": 0.1648734103891193,
-        "MAE": 20.13475650777025,
-        "RMSE": 31.20989411103012,
-        "R2": 0.947845666855407,
-        "WAPE_%": 10.929038962868947,
-        "sMAPE_%": 18.325123666917893,
-        "MedAE": 12.50457324786214,
-        "Bias": 1.5785297260865774
-      },
-      {
-        "service": "green",
-        "model": "Baseline (lag_168)",
-        "CV_MAE": null,
-        "CV_std": null,
-        "MAE": 2.4368279569892475,
-        "RMSE": 3.999227075861169,
-        "R2": 0.7808663182893816,
-        "WAPE_%": 39.725667207151936,
-        "sMAPE_%": 62.72052872818668,
-        "MedAE": 1.0,
-        "Bias": -0.2161290322580645
-      },
-      {
-        "service": "green",
-        "model": "V1 OLS gốc",
-        "CV_MAE": 2.086779483641005,
-        "CV_std": 0.0609067388002517,
-        "MAE": 2.0587734331839007,
-        "RMSE": 3.193720886083753,
-        "R2": 0.860250287109908,
-        "WAPE_%": 33.56254512224072,
-        "sMAPE_%": 68.17192496761005,
-        "MedAE": 1.3277561919089187,
-        "Bias": -0.1444900517706874
-      },
-      {
-        "service": "green",
-        "model": "V1 AdaptiveLinear",
-        "CV_MAE": 1.8699207525354185,
-        "CV_std": 0.0740534206620997,
-        "MAE": 1.8206914098755316,
-        "RMSE": 2.92067810047606,
-        "R2": 0.8831242539913773,
-        "WAPE_%": 29.681283337293383,
-        "sMAPE_%": 73.80805372567984,
-        "MedAE": 1.0839090305107284,
-        "Bias": 0.1876615796176986
-      },
-      {
-        "service": "green",
-        "model": "V2 Tối ưu",
-        "CV_MAE": 1.850352062682018,
-        "CV_std": 0.0799340231245249,
-        "MAE": 1.7801253589617887,
-        "RMSE": 2.7878423281125104,
-        "R2": 0.8935137770718826,
-        "WAPE_%": 29.019967287514152,
-        "sMAPE_%": 72.26914669763707,
-        "MedAE": 1.0627676705257525,
-        "Bias": 0.1952436403290327
-      }
-    ]
-  },
   "test": {
     "status": "completed",
-    "run_id": "test_8aff10a74ffe",
-    "frozen_utc": "2026-12-07T12:18:03.987510+00:00",
+    "run_id": "test_75ee2b4121b1",
     "selected_models": {
       "yellow": {
         "service": "yellow",
         "feature_group": "F2",
         "representation": "interaction",
+        "case_id": "yellow_F2_interaction",
         "best_alpha": 3.0,
         "mean_cv_MAE": 20.288559283953017,
         "mean_cv_RMSE": 29.530981398807228,
         "train_rows": 27110,
         "validation_rows": 7440,
+        "run_id": "148fccfe4f6e",
+        "model_file": "mo_hinh/yellow_F2.joblib",
+        "prediction_file": "du_doan/yellow_F2.parquet",
         "train_MAE": 18.588826517253878,
         "train_RMSE": 27.271377325904062,
         "train_mean_error": 0.09071096864793941,
         "validation_MAE": 20.62557823341314,
         "validation_RMSE": 30.951435187803366,
-        "validation_mean_error": -0.010392561000124274,
-        "run_id": "20261207T111043Z_bf55a551",
-        "reused": false,
-        "new_fit": true,
-        "case_id": "yellow_F2_interaction",
-        "model_file": "mo_hinh/yellow_F2.joblib",
-        "prediction_file": "du_doan/yellow_F2.parquet"
+        "validation_mean_error": -0.010392561000124274
       },
       "green": {
         "service": "green",
         "feature_group": "F2",
         "representation": "interaction",
+        "case_id": "green_F2_interaction",
         "best_alpha": 1.0,
         "mean_cv_MAE": 1.890198121834058,
         "mean_cv_RMSE": 2.8580961717066473,
         "train_rows": 27110,
         "validation_rows": 7440,
+        "run_id": "148fccfe4f6e",
+        "model_file": "mo_hinh/green_F2.joblib",
+        "prediction_file": "du_doan/green_F2.parquet",
         "train_MAE": 1.7433720063772493,
         "train_RMSE": 2.633023702647225,
         "train_mean_error": 0.010218717003401174,
         "validation_MAE": 1.8090966267961108,
         "validation_RMSE": 2.8105700217092413,
-        "validation_mean_error": -0.034418001223754956,
-        "run_id": "20261207T111043Z_bf55a551",
-        "reused": false,
-        "new_fit": true,
-        "case_id": "green_F2_interaction",
-        "model_file": "mo_hinh/green_F2.joblib",
-        "prediction_file": "du_doan/green_F2.parquet"
+        "validation_mean_error": -0.034418001223754956
       }
-    },
-    "development_metadata_sha256": "b9beaa94154259acf862c9d5fd84a34a3e6ed44fc5a3a58f21dd85368cda9f23",
-    "development_sha256": {
-      "cv.csv": "80eb107a4854a4a860f1176c9c395f15150f64f1a8f3f5aef88a06c8e3641472",
-      "cv_folds.csv": "55823e46644dbf6a97dcd4968361e8f673e36f4b7f6eaec836c5eacaa89e1ff7",
-      "du_doan/yellow_F2.parquet": "b51e20f9966cdf935ba901cd75502844772bb8118d077a2728423b07f575e2c6",
-      "mo_hinh/yellow_F2.joblib": "c0f5d1d3bcce1565294b7b81ffc1338f032ee466f214e5d24862de326cc67763",
-      "du_doan/green_F1.parquet": "68eb6ad5844da6d80ddd1acbd74011c7bdb9e381a87d758b0fcd3bf78ca2814f",
-      "du_doan/yellow_F1.parquet": "7d0b8f9f67ad7492feb28388fab886b7c35099a88f134748673a9413e4eebf5b",
-      "mo_hinh/green_F2.joblib": "be6f3a9ca52736e1c4aa41fc5daea1d9bce297deea270480a35778cc426237fd",
-      "mo_hinh/green_F1.joblib": "2f60ab4df795b8ccf56d8bb4610aecd10d711af6d8b409e5f53f8289e95c8983",
-      "mo_hinh/yellow_F1.joblib": "47ac96aeb5524c6f48ab73ed05fed0ef01565646dbac3a78e83709de8dba7bfa",
-      "du_doan/green_F2.parquet": "dd66bc11840bc21c56bc22c665906eb31f4f4848da73dab7a913dce99fd14d5f",
-      "validation.csv": "c69eb739fb56f144b49c8182c7742d1c5796a79a7813541daaa085e8306e56e9"
-    },
-    "runtime_sha256": {
-      "Mo_hinh/02_Ridge_Regression/train_ridge_experiments.py": "ae99c3ced78533df74099d856d0cbddd11b5cbd518420beca6638c7eeec7f072",
-      "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/split_data.py": "5c8221f854616f16662cd320e7cf017f106a95e406310ec618cc3d65ddae3ced",
-      "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/preprocessing.py": "e0dd86c2eefbdd7c43c693a7aeb6ef72d1e92cfdbdffe65cb27ad5f559f1a8de",
-      "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/split_data_v2.py": "a10591a76f6f0053c54de34d4894538404e1dda45b7dc3761cc672d2db8df8ca",
-      "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/preprocessing_v2.py": "cf0f3ba70a10fffd675abc4746c9b2b88674e7b8878a80ed47cfcb270d341849",
-      "Chuan_bi_chung/06_Baseline_va_danh_gia/evaluation.py": "6f8cb569e5b8fa23830204279390093e5a031716d2ff61feeedfcc5fd44d3101",
-      "Mo_hinh/02_Ridge_Regression/train_ridge_regression.py": "315979a742bd567b8469d1ab7deb491b4e934be1ec24f296a673765a4af03a59",
-      "Mo_hinh/02_Ridge_Regression/evaluate_ridge.py": "7beaab77958715380003166631411425880091faefc34f1ced3cacd176fa4008"
-    },
-    "sources_sha256": {
-      "yellow": {
-        "development": {
-          "Yellow/01_Train/yellow_train.parquet": "3de441b4e55c0cf5498b516f86eb958267ac4468b3b4aa0a10d7e1e34f5faada",
-          "feature_schema_v2.json": "bc4ddcb9009ce3a2cb90447adddba866e985796bd4299465809e700a939bf092",
-          "Yellow/02_Validation/yellow_validation.parquet": "1009650a21f9873eae22d2f968ad24811abd2b4a682db4f2b5248b3c896996a6"
-        },
-        "v1_development": {
-          "Yellow/01_Train/yellow_train.parquet": "a92dcd003a6aee28c0223b5130d695968e5b8102515c70e1b1564ae29cc754fc",
-          "feature_schema.json": "e9eeee0bb231916c8cb1e0553b37b302f271da687f35b0bac9805991f1f42e26",
-          "Yellow/02_Validation/yellow_validation.parquet": "ac39eb6c8eb42bd4f2a4320795c518f2a9b416ed7da7338792757356706ac927"
-        },
-        "v1_test": "ca620af182575b050b5b0fb03b835f03af84b1923e0a7b7f2522c50bfb48e5d3",
-        "v2_test": "cd09c86c85609341d4182c0f445a9d295a767fb70bd24206be83f0b9eed17b1c"
-      },
-      "green": {
-        "development": {
-          "Green/01_Train/green_train.parquet": "1d10846d9c17b4066535d8cd12a0d4b35ed17bc410f0c1749b9a3078a3472e0e",
-          "feature_schema_v2.json": "bc4ddcb9009ce3a2cb90447adddba866e985796bd4299465809e700a939bf092",
-          "Green/02_Validation/green_validation.parquet": "6d208869a6dce15912c66dfbe881aaedfb3c068d06a2b510816798ed38f2e86b"
-        },
-        "v1_development": {
-          "Green/01_Train/green_train.parquet": "99d0949d5a576e1baba5118b7bc2c23dc02ea4b24bb14830c04cd84daf3ba5eb",
-          "feature_schema.json": "e9eeee0bb231916c8cb1e0553b37b302f271da687f35b0bac9805991f1f42e26",
-          "Green/02_Validation/green_validation.parquet": "b650f5b2bfec100539d65efba2bdeb5498ed80205717ccf36d52e32d54b13d78"
-        },
-        "v1_test": "e5d15f43e4f5fcef778154b2d2b6c9f17b6d587e4bbe546bef0480382ee2318e",
-        "v2_test": "2df5769304c3db3546adb7a14fff6ef6b8d0d39a04a2652a08948ea173d1791e"
-      },
-      "baseline": "5ce5eb9ffb76b3b9ce268a62403a7a08609ff96832234eeb163e68c3900d3fa3"
     },
     "baseline_selection_split": "validation",
     "test_used_for_selection": false,
@@ -2048,8 +828,8 @@
         "representation": "interaction",
         "alpha": 3.0,
         "model_file": "mo_hinh/yellow_F2.joblib",
-        "model_run_id": "20261207T111043Z_bf55a551",
-        "run_id": "test_8aff10a74ffe",
+        "model_run_id": "148fccfe4f6e",
+        "run_id": "test_75ee2b4121b1",
         "prediction_file": "du_doan/yellow_test.parquet",
         "train_rows": 27110,
         "n_samples": 7200,
@@ -2067,7 +847,7 @@
         "alpha": null,
         "model_file": null,
         "model_run_id": "selected_baseline",
-        "run_id": "test_8aff10a74ffe",
+        "run_id": "test_75ee2b4121b1",
         "prediction_file": "du_doan/yellow_test.parquet",
         "train_rows": 0,
         "n_samples": 7200,
@@ -2084,8 +864,8 @@
         "representation": "interaction",
         "alpha": 1.0,
         "model_file": "mo_hinh/green_F2.joblib",
-        "model_run_id": "20261207T111043Z_bf55a551",
-        "run_id": "test_8aff10a74ffe",
+        "model_run_id": "148fccfe4f6e",
+        "run_id": "test_75ee2b4121b1",
         "prediction_file": "du_doan/green_test.parquet",
         "train_rows": 27110,
         "n_samples": 7200,
@@ -2103,7 +883,7 @@
         "alpha": null,
         "model_file": null,
         "model_run_id": "selected_baseline",
-        "run_id": "test_8aff10a74ffe",
+        "run_id": "test_75ee2b4121b1",
         "prediction_file": "du_doan/green_test.parquet",
         "train_rows": 0,
         "n_samples": 7200,
@@ -2111,421 +891,6 @@
         "RMSE": 4.20771447594904,
         "mean_error": 0.032916666666666684,
         "zero_target_fraction": 0.205
-      }
-    ],
-    "case_details": {
-      "yellow": {
-        "train_demand_quantiles": {
-          "q50": 169.0,
-          "q90": 344.0
-        },
-        "test_rows": 7200
-      },
-      "green": {
-        "train_demand_quantiles": {
-          "q50": 3.0,
-          "q90": 16.0
-        },
-        "test_rows": 7200
-      }
-    },
-    "artifact_sha256": {
-      "du_doan/yellow_test.parquet": "99d6c4dce298b0c9304dba3335d2aafb3b3dc667c44b06dda10ddcd76101cf18",
-      "test.csv": "cac163144cb595bb6311d6e10454273437d726ed365104edb9dfa5b2857db493",
-      "loi.csv": "3e6bae25f6665b7ec0eddac6554e7bae3e412fe28e1ed34fd36c3203f212b1d3",
-      "du_doan/green_test.parquet": "e785f3aaf47fff8d0ac1cb4a3c71246229bd3b1fa12cb83befda71859826fbe7"
-    },
-    "completed_utc": "2026-12-07T12:18:06.300523+00:00",
-    "implementation_verification": {
-      "verified_utc": "2026-12-07T12:30:42.095883+00:00",
-      "initial_runtime_sha256": {
-        "Mo_hinh/02_Ridge_Regression/train_ridge_experiments.py": "13f30104ba52137cee04e96267f7607cf3712ad05ff20fa137df8fc055a33154",
-        "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/split_data.py": "e059034c2d94ea090e1c22a5c4d81f93f24c618453cf49043a796b4be4da626a",
-        "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/preprocessing.py": "3936b63bfae36268d315748152177c9a2ebe0c0a1a42c131338c23b6871221be",
-        "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/split_data_v2.py": "9d3f1a1221f8cb9defd6cee2d43e6711c82aaa898cfe0fd956d01c315afb8fb7",
-        "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/preprocessing_v2.py": "64b399cbb78c7ad8f7fb3636a7f96f7221e0598cb408d1df9e107b2b335ceb6a",
-        "Chuan_bi_chung/06_Baseline_va_danh_gia/evaluation.py": "a25e5629cdbab3bfffce9806ecd500bb82366433a706ea946f1fbb9f6cade68d",
-        "Mo_hinh/01_Linear_Regression/linear_basis_v2.py": "c6a01492d7a78175f97a76565f45c32f073dc31111fa1ca942c527bb72573248",
-        "Mo_hinh/02_Ridge_Regression/train_ridge_regression.py": "37a3074e20d86a50e47cae18f9a4579caa9c6468ab89c582acfaf9e061fb57f9",
-        "Mo_hinh/02_Ridge_Regression/evaluate_ridge.py": "c3f4426064e8f63c4612463d509d31968ed98c2f5ff33642341a04c380e13ff1"
-      },
-      "current_runtime_sha256": {
-        "Mo_hinh/02_Ridge_Regression/train_ridge_experiments.py": "13f30104ba52137cee04e96267f7607cf3712ad05ff20fa137df8fc055a33154",
-        "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/split_data.py": "e059034c2d94ea090e1c22a5c4d81f93f24c618453cf49043a796b4be4da626a",
-        "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/preprocessing.py": "3936b63bfae36268d315748152177c9a2ebe0c0a1a42c131338c23b6871221be",
-        "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/split_data_v2.py": "9d3f1a1221f8cb9defd6cee2d43e6711c82aaa898cfe0fd956d01c315afb8fb7",
-        "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/preprocessing_v2.py": "64b399cbb78c7ad8f7fb3636a7f96f7221e0598cb408d1df9e107b2b335ceb6a",
-        "Chuan_bi_chung/06_Baseline_va_danh_gia/evaluation.py": "a25e5629cdbab3bfffce9806ecd500bb82366433a706ea946f1fbb9f6cade68d",
-        "Mo_hinh/01_Linear_Regression/linear_basis_v2.py": "c6a01492d7a78175f97a76565f45c32f073dc31111fa1ca942c527bb72573248",
-        "Mo_hinh/02_Ridge_Regression/train_ridge_regression.py": "37a3074e20d86a50e47cae18f9a4579caa9c6468ab89c582acfaf9e061fb57f9",
-        "Mo_hinh/02_Ridge_Regression/evaluate_ridge.py": "570ccecc8fd1d83ccbdee7554fadfe919e5bbbf9131bb53fb59321c928a2b436"
-      },
-      "reason": "Added v1-v2 lag168 equality, test-output guard before figure publication, strict receipt protocol validation",
-      "method": "zero-fit temporary-copy full validation/test re-prediction; independent NumPy metrics; six regenerated PNGs byte-identical",
-      "initial_metadata_sha256": "f6d9f75a0dd3afff0140376f562c792cbf7434410b374d705168abe1ea8b8ea1",
-      "numerical_artifacts_unchanged": true,
-      "figure_bytes_unchanged": true
-    },
-    "visualization_revision": {
-      "updated_utc": "2026-12-16T15:05:44.904306+00:00",
-      "new_fits": 0,
-      "original_metadata_sha256": "c4884a4059f6b7e72c6e3ea111ca54fea59f0abb6fd578e745bfd98d6bb981ea",
-      "original_runtime_sha256": {
-        "Mo_hinh/02_Ridge_Regression/train_ridge_experiments.py": "eb18b52847476afcaca276944aa6d9cd5819a9f538d0690a4bf99347f41419b0",
-        "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/split_data.py": "e059034c2d94ea090e1c22a5c4d81f93f24c618453cf49043a796b4be4da626a",
-        "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/preprocessing.py": "3936b63bfae36268d315748152177c9a2ebe0c0a1a42c131338c23b6871221be",
-        "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/split_data_v2.py": "9d3f1a1221f8cb9defd6cee2d43e6711c82aaa898cfe0fd956d01c315afb8fb7",
-        "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/preprocessing_v2.py": "64b399cbb78c7ad8f7fb3636a7f96f7221e0598cb408d1df9e107b2b335ceb6a",
-        "Chuan_bi_chung/06_Baseline_va_danh_gia/evaluation.py": "a25e5629cdbab3bfffce9806ecd500bb82366433a706ea946f1fbb9f6cade68d",
-        "Mo_hinh/01_Linear_Regression/linear_basis_v2.py": "c6a01492d7a78175f97a76565f45c32f073dc31111fa1ca942c527bb72573248",
-        "Mo_hinh/02_Ridge_Regression/train_ridge_regression.py": "b0ffbddee2e3c761840ea709d3ea5ee6a174779159e55c7136ec8665a5e7e229",
-        "Mo_hinh/02_Ridge_Regression/evaluate_ridge.py": "cee97607004042b39b4bcd3abbbddcae7ea17886393ad0fd594a9c49900447d1"
-      },
-      "original_figures_sha256": {
-        "Bieu_do/01_cv_alpha.png": "00d49f0501e36c3cfa9f9f17e2e0d279497ac0deb9fb72be5d4cf0e5744fd5da",
-        "Bieu_do/02_validation.png": "796d9cbac6b8b381bb56e347745472131452f8fb5aa10922f15bf27effa98647",
-        "Bieu_do/03_test_predictions.png": "57d46dcf27e76506f9073a25e5e231b588576afb7e49c4ee65739e2fdefdc6a4",
-        "Bieu_do/04_test_errors.png": "c654c53fd4234a5b34a0c2c8723d953768f813f604fadd3b6d0b63876d51ff3e",
-        "Bieu_do/05_test_hour_zone.png": "6ae8d89110c7ae62e87cb623dd5678e4a7aa96347dcd86981c6e6651c717c72c",
-        "Bieu_do/06_test_demand.png": "6126359fca6505c6f7e85b0838fcab00e46a067e25f3a3df556c87d3ca7e82a8"
-      },
-      "protected_numerical_sha256": {
-        "cv.csv": "80eb107a4854a4a860f1176c9c395f15150f64f1a8f3f5aef88a06c8e3641472",
-        "cv_folds.csv": "55823e46644dbf6a97dcd4968361e8f673e36f4b7f6eaec836c5eacaa89e1ff7",
-        "loi.csv": "3e6bae25f6665b7ec0eddac6554e7bae3e412fe28e1ed34fd36c3203f212b1d3",
-        "test.csv": "cac163144cb595bb6311d6e10454273437d726ed365104edb9dfa5b2857db493",
-        "validation.csv": "c69eb739fb56f144b49c8182c7742d1c5796a79a7813541daaa085e8306e56e9",
-        "du_doan/green_F1.parquet": "68eb6ad5844da6d80ddd1acbd74011c7bdb9e381a87d758b0fcd3bf78ca2814f",
-        "du_doan/green_F2.parquet": "dd66bc11840bc21c56bc22c665906eb31f4f4848da73dab7a913dce99fd14d5f",
-        "du_doan/green_test.parquet": "e785f3aaf47fff8d0ac1cb4a3c71246229bd3b1fa12cb83befda71859826fbe7",
-        "du_doan/yellow_F1.parquet": "7d0b8f9f67ad7492feb28388fab886b7c35099a88f134748673a9413e4eebf5b",
-        "du_doan/yellow_F2.parquet": "b51e20f9966cdf935ba901cd75502844772bb8118d077a2728423b07f575e2c6",
-        "du_doan/yellow_test.parquet": "99d6c4dce298b0c9304dba3335d2aafb3b3dc667c44b06dda10ddcd76101cf18",
-        "mo_hinh/green_F1.joblib": "8960e48c31fde1d7fe69438ef5dfce516a1e65d305122570581ae2139e40c683",
-        "mo_hinh/green_F2.joblib": "fe61ec47a2ea3526deacaac3da157be32a8a501bedf3e9c21587bfeb7f76274a",
-        "mo_hinh/yellow_F1.joblib": "0a5acd3fa50cbfc800dac644d3fdaa13ec5ad8ca23d9930de1c30e5742632097",
-        "mo_hinh/yellow_F2.joblib": "ce0831c38fdf355006519ae76c7ec9597e9b2542cfb6716972f8595febca8720"
-      },
-      "method": "Five two-panel figures from verified frozen outputs; evaluator drawing delegates to single renderer. Numerical evaluation functions unchanged by AST comparison."
-    },
-    "figures": {
-      "status": "completed",
-      "matplotlib": "3.9.2",
-      "runtime_sha256": {
-        "Mo_hinh/02_Ridge_Regression/train_ridge_experiments.py": "ae99c3ced78533df74099d856d0cbddd11b5cbd518420beca6638c7eeec7f072",
-        "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/split_data.py": "5c8221f854616f16662cd320e7cf017f106a95e406310ec618cc3d65ddae3ced",
-        "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/preprocessing.py": "e0dd86c2eefbdd7c43c693a7aeb6ef72d1e92cfdbdffe65cb27ad5f559f1a8de",
-        "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/split_data_v2.py": "a10591a76f6f0053c54de34d4894538404e1dda45b7dc3761cc672d2db8df8ca",
-        "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/preprocessing_v2.py": "cf0f3ba70a10fffd675abc4746c9b2b88674e7b8878a80ed47cfcb270d341849",
-        "Chuan_bi_chung/06_Baseline_va_danh_gia/evaluation.py": "6f8cb569e5b8fa23830204279390093e5a031716d2ff61feeedfcc5fd44d3101",
-        "Mo_hinh/02_Ridge_Regression/train_ridge_regression.py": "315979a742bd567b8469d1ab7deb491b4e934be1ec24f296a673765a4af03a59",
-        "Mo_hinh/02_Ridge_Regression/evaluate_ridge.py": "7beaab77958715380003166631411425880091faefc34f1ced3cacd176fa4008"
-      },
-      "renderer_file": "Mo_hinh/02_Ridge_Regression/plot_ridge.py",
-      "renderer_sha256": "584d9094715edc226956795ed1f9b99e6760eb4242e2a9bf29ca86c91072359c",
-      "rendered_utc": "2026-12-16T15:06:04.563983+00:00",
-      "trace_rule": "June 1–2 local time; highest total train demand zone; ties: smallest zone ID",
-      "traces": {
-        "yellow": {
-          "zone_id": 132,
-          "start": "2023-06-01 00:00:00-04:00",
-          "end": "2023-06-02 23:00:00-04:00",
-          "n_samples": 48
-        },
-        "green": {
-          "zone_id": 74,
-          "start": "2023-06-01 00:00:00-04:00",
-          "end": "2023-06-02 23:00:00-04:00",
-          "n_samples": 48
-        }
-      },
-      "previous_artifact_sha256": {},
-      "artifact_sha256": {
-        "Bieu_do/01_validation.png": "2c17dcc3bfd066d96f62d84a56b638a1fe669d033f28f9b5cd97861670fdb72f",
-        "Bieu_do/02_test_baseline.png": "2267ccab9d0da0696d8b427e1686696cf1702ed63d139099a890fce6ccb947ed",
-        "Bieu_do/03_test_predictions.png": "b0c9e9d719a0538634a0cf0d10687ef83696c7c8f0074aeb0513cd38b5dd12aa",
-        "Bieu_do/04_cv_alpha.png": "7cef871980d08b393bdb12185b4f6af6657095bda77090a355b8373f377cf7a5",
-        "Bieu_do/05_test_hour.png": "d56f7aab96f79e74292d10717d2b0c9309c10a40e1a798e31dd97c3bd59b2712"
-      }
-    }
-  },
-  "scope_revision": {
-    "completed_utc": "2026-12-16T14:39:54.650267+00:00",
-    "reason": "Keep only the basic and full feature groups for a compact Ridge study",
-    "method": "Project previously verified saved observations; retain original row bytes and model run identities; no training or test-driven selection",
-    "original_metadata_sha256": "793d5e19b18bfdba087529aecd70b302a951c3e61774f6b65c3f45b81abee74d",
-    "original_runtime_sha256": {
-      "Mo_hinh/02_Ridge_Regression/train_ridge_experiments.py": "415f61c9af8aa636d311460c456c9c6fff9a647ead27ac669745b25badc96aa7",
-      "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/split_data.py": "e059034c2d94ea090e1c22a5c4d81f93f24c618453cf49043a796b4be4da626a",
-      "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/preprocessing.py": "3936b63bfae36268d315748152177c9a2ebe0c0a1a42c131338c23b6871221be",
-      "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/split_data_v2.py": "9d3f1a1221f8cb9defd6cee2d43e6711c82aaa898cfe0fd956d01c315afb8fb7",
-      "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/preprocessing_v2.py": "64b399cbb78c7ad8f7fb3636a7f96f7221e0598cb408d1df9e107b2b335ceb6a",
-      "Chuan_bi_chung/06_Baseline_va_danh_gia/evaluation.py": "a25e5629cdbab3bfffce9806ecd500bb82366433a706ea946f1fbb9f6cade68d",
-      "Mo_hinh/01_Linear_Regression/linear_basis_v2.py": "c6a01492d7a78175f97a76565f45c32f073dc31111fa1ca942c527bb72573248",
-      "Mo_hinh/02_Ridge_Regression/train_ridge_regression.py": "37a3074e20d86a50e47cae18f9a4579caa9c6468ab89c582acfaf9e061fb57f9",
-      "Mo_hinh/02_Ridge_Regression/evaluate_ridge.py": "570ccecc8fd1d83ccbdee7554fadfe919e5bbbf9131bb53fb59321c928a2b436"
-    },
-    "original_factory_sha256": "88cf3ab243ce6701749ef9ee3f276c69febe049167777f64d8c9cbd1b73dbba5",
-    "original_cv_artifact_sha256": {
-      "cv.csv": "d4f90854b13c9ffb69c6e4b6d635717ad8a07595ceeacc203efce5b61a4cc548",
-      "cv_folds.csv": "5b771cceaa80173c931f77e1f5f0bfcc446bf36a2ce69507d422440f82e21757"
-    },
-    "original_validation_csv_sha256": "e891657b6ff355319b5d021f341c2882c499ca7fa4238757d31bc47a8152060d",
-    "original_run_ids": {
-      "cv": "20261206T170541Z_3a8dd945",
-      "validation": "20261207T111043Z_bf55a551",
-      "test": "test_8aff10a74ffe"
-    },
-    "original_validation_fit_counts": {
-      "new_fits": 4,
-      "reused_runs": 2
-    },
-    "feature_groups": [
-      "F1",
-      "F2"
-    ],
-    "retained_case_count": 8,
-    "retained_candidate_rows": 120,
-    "retained_fold_rows": 360,
-    "retained_validation_models": 4,
-    "removed_artifact_count": 4,
-    "new_fits": 0,
-    "selected_models_unchanged": true,
-    "preserved_numerical_artifact_sha256": {
-      "loi.csv": "3e6bae25f6665b7ec0eddac6554e7bae3e412fe28e1ed34fd36c3203f212b1d3",
-      "test.csv": "cac163144cb595bb6311d6e10454273437d726ed365104edb9dfa5b2857db493",
-      "du_doan/green_F1.parquet": "68eb6ad5844da6d80ddd1acbd74011c7bdb9e381a87d758b0fcd3bf78ca2814f",
-      "du_doan/green_F2.parquet": "dd66bc11840bc21c56bc22c665906eb31f4f4848da73dab7a913dce99fd14d5f",
-      "du_doan/green_test.parquet": "e785f3aaf47fff8d0ac1cb4a3c71246229bd3b1fa12cb83befda71859826fbe7",
-      "du_doan/yellow_F1.parquet": "7d0b8f9f67ad7492feb28388fab886b7c35099a88f134748673a9413e4eebf5b",
-      "du_doan/yellow_F2.parquet": "b51e20f9966cdf935ba901cd75502844772bb8118d077a2728423b07f575e2c6",
-      "du_doan/yellow_test.parquet": "99d6c4dce298b0c9304dba3335d2aafb3b3dc667c44b06dda10ddcd76101cf18",
-      "mo_hinh/green_F1.joblib": "8960e48c31fde1d7fe69438ef5dfce516a1e65d305122570581ae2139e40c683",
-      "mo_hinh/green_F2.joblib": "fe61ec47a2ea3526deacaac3da157be32a8a501bedf3e9c21587bfeb7f76274a",
-      "mo_hinh/yellow_F1.joblib": "0a5acd3fa50cbfc800dac644d3fdaa13ec5ad8ca23d9930de1c30e5742632097",
-      "mo_hinh/yellow_F2.joblib": "ce0831c38fdf355006519ae76c7ec9597e9b2542cfb6716972f8595febca8720"
-    },
-    "verification": "Original results verified before edits; retained CV/validation/test rechecked under current code with fit blocked before publication"
-  },
-  "independence_revision": {
-    "completed_utc": "2026-12-19T16:01:29.980418+00:00",
-    "new_estimator_fits": 0,
-    "original_metadata_sha256": "100c3a46ab51cba97ecdbafe978a6b9c7a6886ae7185445eb7d6547d10cd556b",
-    "original_cv_runtime_sha256": {
-      "Mo_hinh/02_Ridge_Regression/train_ridge_experiments.py": "eb18b52847476afcaca276944aa6d9cd5819a9f538d0690a4bf99347f41419b0",
-      "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/split_data.py": "e059034c2d94ea090e1c22a5c4d81f93f24c618453cf49043a796b4be4da626a",
-      "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/preprocessing.py": "3936b63bfae36268d315748152177c9a2ebe0c0a1a42c131338c23b6871221be",
-      "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/split_data_v2.py": "9d3f1a1221f8cb9defd6cee2d43e6711c82aaa898cfe0fd956d01c315afb8fb7",
-      "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/preprocessing_v2.py": "64b399cbb78c7ad8f7fb3636a7f96f7221e0598cb408d1df9e107b2b335ceb6a",
-      "Chuan_bi_chung/06_Baseline_va_danh_gia/evaluation.py": "a25e5629cdbab3bfffce9806ecd500bb82366433a706ea946f1fbb9f6cade68d",
-      "Mo_hinh/01_Linear_Regression/linear_basis_v2.py": "c6a01492d7a78175f97a76565f45c32f073dc31111fa1ca942c527bb72573248"
-    },
-    "original_factory_sha256": "16f68bd54b0da6ef0030192ec8288edcce8bae50b159493c4dc108a67cbdb631",
-    "original_basis_params": {
-      "yellow_F1_interaction": {
-        "alpha_int": 1.0,
-        "alpha_main": 1.0,
-        "alpha_zone_nl": 1.0,
-        "holiday_lag_int": true,
-        "interaction_mode": "compact",
-        "knots": "quantile",
-        "n_knots": 0,
-        "poly_core_deg": 0,
-        "rush_lag_int": true,
-        "rush_zone_int": true,
-        "zone_hour_wknd": true,
-        "zone_spline_cols": [],
-        "zone_spline_knots": 5
-      },
-      "green_F1_interaction": {
-        "alpha_int": 1.0,
-        "alpha_main": 1.0,
-        "alpha_zone_nl": 1.0,
-        "holiday_lag_int": true,
-        "interaction_mode": "compact",
-        "knots": "quantile",
-        "n_knots": 0,
-        "poly_core_deg": 0,
-        "rush_lag_int": true,
-        "rush_zone_int": true,
-        "zone_hour_wknd": true,
-        "zone_spline_cols": [],
-        "zone_spline_knots": 5
-      },
-      "yellow_F2_interaction": {
-        "alpha_int": 1.0,
-        "alpha_main": 1.0,
-        "alpha_zone_nl": 1.0,
-        "holiday_lag_int": true,
-        "interaction_mode": "compact",
-        "knots": "quantile",
-        "n_knots": 0,
-        "poly_core_deg": 0,
-        "rush_lag_int": true,
-        "rush_zone_int": true,
-        "zone_hour_wknd": true,
-        "zone_spline_cols": [],
-        "zone_spline_knots": 5
-      },
-      "green_F2_interaction": {
-        "alpha_int": 1.0,
-        "alpha_main": 1.0,
-        "alpha_zone_nl": 1.0,
-        "holiday_lag_int": true,
-        "interaction_mode": "compact",
-        "knots": "quantile",
-        "n_knots": 0,
-        "poly_core_deg": 0,
-        "rush_lag_int": true,
-        "rush_zone_int": true,
-        "zone_hour_wknd": true,
-        "zone_spline_cols": [],
-        "zone_spline_knots": 5
-      }
-    },
-    "original_renderer_sha256": "fe1236e2ba20378b3fde42594208a53b6db4632f2cfe02a5caa3bf0e5e10fe44",
-    "method": "Local fixed interactions; canonical LF source hashes. Verified legacy source matches recorded SHA256 (CRLF). Oracle/local matrices exact on train and three CV train/holdout folds. Four pipelines reserialized with same preprocessing, coefficients and exact raw predictions; no estimator fit or selection changes.",
-    "source_hash_policy": "Python bytes with CRLF normalized to LF; artifact hashes byte-exact",
-    "preserved_artifact_sha256": {
-      "cv.csv": "80eb107a4854a4a860f1176c9c395f15150f64f1a8f3f5aef88a06c8e3641472",
-      "cv_folds.csv": "55823e46644dbf6a97dcd4968361e8f673e36f4b7f6eaec836c5eacaa89e1ff7",
-      "loi.csv": "3e6bae25f6665b7ec0eddac6554e7bae3e412fe28e1ed34fd36c3203f212b1d3",
-      "test.csv": "cac163144cb595bb6311d6e10454273437d726ed365104edb9dfa5b2857db493",
-      "validation.csv": "c69eb739fb56f144b49c8182c7742d1c5796a79a7813541daaa085e8306e56e9",
-      "Bieu_do/01_validation.png": "2c17dcc3bfd066d96f62d84a56b638a1fe669d033f28f9b5cd97861670fdb72f",
-      "Bieu_do/02_test_baseline.png": "2267ccab9d0da0696d8b427e1686696cf1702ed63d139099a890fce6ccb947ed",
-      "Bieu_do/03_test_predictions.png": "b0c9e9d719a0538634a0cf0d10687ef83696c7c8f0074aeb0513cd38b5dd12aa",
-      "Bieu_do/04_cv_alpha.png": "7cef871980d08b393bdb12185b4f6af6657095bda77090a355b8373f377cf7a5",
-      "Bieu_do/05_test_hour.png": "d56f7aab96f79e74292d10717d2b0c9309c10a40e1a798e31dd97c3bd59b2712",
-      "du_doan/green_F1.parquet": "68eb6ad5844da6d80ddd1acbd74011c7bdb9e381a87d758b0fcd3bf78ca2814f",
-      "du_doan/green_F2.parquet": "dd66bc11840bc21c56bc22c665906eb31f4f4848da73dab7a913dce99fd14d5f",
-      "du_doan/green_test.parquet": "e785f3aaf47fff8d0ac1cb4a3c71246229bd3b1fa12cb83befda71859826fbe7",
-      "du_doan/yellow_F1.parquet": "7d0b8f9f67ad7492feb28388fab886b7c35099a88f134748673a9413e4eebf5b",
-      "du_doan/yellow_F2.parquet": "b51e20f9966cdf935ba901cd75502844772bb8118d077a2728423b07f575e2c6",
-      "du_doan/yellow_test.parquet": "99d6c4dce298b0c9304dba3335d2aafb3b3dc667c44b06dda10ddcd76101cf18"
-    },
-    "converted_models": {
-      "mo_hinh/yellow_F1.joblib": {
-        "original_sha256": "0a5acd3fa50cbfc800dac644d3fdaa13ec5ad8ca23d9930de1c30e5742632097",
-        "current_sha256": "47ac96aeb5524c6f48ab73ed05fed0ef01565646dbac3a78e83709de8dba7bfa",
-        "coefficients_unchanged": true,
-        "predictions_exact": true
-      },
-      "mo_hinh/green_F1.joblib": {
-        "original_sha256": "8960e48c31fde1d7fe69438ef5dfce516a1e65d305122570581ae2139e40c683",
-        "current_sha256": "2f60ab4df795b8ccf56d8bb4610aecd10d711af6d8b409e5f53f8289e95c8983",
-        "coefficients_unchanged": true,
-        "predictions_exact": true
-      },
-      "mo_hinh/yellow_F2.joblib": {
-        "original_sha256": "ce0831c38fdf355006519ae76c7ec9597e9b2542cfb6716972f8595febca8720",
-        "current_sha256": "c0f5d1d3bcce1565294b7b81ffc1338f032ee466f214e5d24862de326cc67763",
-        "coefficients_unchanged": true,
-        "predictions_exact": true
-      },
-      "mo_hinh/green_F2.joblib": {
-        "original_sha256": "fe61ec47a2ea3526deacaac3da157be32a8a501bedf3e9c21587bfeb7f76274a",
-        "current_sha256": "be6f3a9ca52736e1c4aa41fc5daea1d9bce297deea270480a35778cc426237fd",
-        "coefficients_unchanged": true,
-        "predictions_exact": true
-      }
-    },
-    "feature_equivalence": [
-      {
-        "case_id": "yellow_F1_interaction",
-        "fold": "full",
-        "rows": 27110,
-        "columns": 975
-      },
-      {
-        "case_id": "yellow_F1_interaction",
-        "fold": "1",
-        "rows": 12480,
-        "columns": 975
-      },
-      {
-        "case_id": "yellow_F1_interaction",
-        "fold": "2",
-        "rows": 19910,
-        "columns": 975
-      },
-      {
-        "case_id": "yellow_F1_interaction",
-        "fold": "3",
-        "rows": 27110,
-        "columns": 975
-      },
-      {
-        "case_id": "green_F1_interaction",
-        "fold": "full",
-        "rows": 27110,
-        "columns": 975
-      },
-      {
-        "case_id": "green_F1_interaction",
-        "fold": "1",
-        "rows": 12480,
-        "columns": 975
-      },
-      {
-        "case_id": "green_F1_interaction",
-        "fold": "2",
-        "rows": 19910,
-        "columns": 975
-      },
-      {
-        "case_id": "green_F1_interaction",
-        "fold": "3",
-        "rows": 27110,
-        "columns": 975
-      },
-      {
-        "case_id": "yellow_F2_interaction",
-        "fold": "full",
-        "rows": 27110,
-        "columns": 1051
-      },
-      {
-        "case_id": "yellow_F2_interaction",
-        "fold": "1",
-        "rows": 12480,
-        "columns": 1051
-      },
-      {
-        "case_id": "yellow_F2_interaction",
-        "fold": "2",
-        "rows": 19910,
-        "columns": 1051
-      },
-      {
-        "case_id": "yellow_F2_interaction",
-        "fold": "3",
-        "rows": 27110,
-        "columns": 1051
-      },
-      {
-        "case_id": "green_F2_interaction",
-        "fold": "full",
-        "rows": 27110,
-        "columns": 1051
-      },
-      {
-        "case_id": "green_F2_interaction",
-        "fold": "1",
-        "rows": 12480,
-        "columns": 1051
-      },
-      {
-        "case_id": "green_F2_interaction",
-        "fold": "2",
-        "rows": 19910,
-        "columns": 1051
-      },
-      {
-        "case_id": "green_F2_interaction",
-        "fold": "3",
-        "rows": 27110,
-        "columns": 1051
       }
     ]
   }

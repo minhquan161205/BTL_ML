@@ -1,5 +1,5 @@
 ﻿service,model,split,feature_group,representation,alpha,model_file,model_run_id,run_id,prediction_file,train_rows,n_samples,MAE,RMSE,mean_error,zero_target_fraction
-yellow,ridge,test,F2,interaction,3.0,mo_hinh/yellow_F2.joblib,20261207T111043Z_bf55a551,test_8aff10a74ffe,du_doan/yellow_test.parquet,27110,7200,21.306288515795686,31.494186606852995,-0.2953743094705974,0.006666666666666667
-yellow,lag_168,test,lag_168,identity,,,selected_baseline,test_8aff10a74ffe,du_doan/yellow_test.parquet,0,7200,34.03194444444444,52.66578585761348,-1.0327777777777778,0.006666666666666667
-green,ridge,test,F2,interaction,1.0,mo_hinh/green_F2.joblib,20261207T111043Z_bf55a551,test_8aff10a74ffe,du_doan/green_test.parquet,27110,7200,1.8239716674913602,2.778130818564486,0.08626548591497658,0.205
-green,lag_168,test,lag_168,identity,,,selected_baseline,test_8aff10a74ffe,du_doan/green_test.parquet,0,7200,2.4890277777777774,4.20771447594904,0.032916666666666684,0.205
+yellow,ridge,test,F2,interaction,3.0,mo_hinh/yellow_F2.joblib,148fccfe4f6e,test_75ee2b4121b1,du_doan/yellow_test.parquet,27110,7200,21.306288515795686,31.494186606852995,-0.2953743094705974,0.006666666666666667
+yellow,lag_168,test,lag_168,identity,,,selected_baseline,test_75ee2b4121b1,du_doan/yellow_test.parquet,0,7200,34.03194444444444,52.66578585761348,-1.0327777777777778,0.006666666666666667
+green,ridge,test,F2,interaction,1.0,mo_hinh/green_F2.joblib,148fccfe4f6e,test_75ee2b4121b1,du_doan/green_test.parquet,27110,7200,1.8239716674913602,2.778130818564486,0.08626548591497658,0.205
+green,lag_168,test,lag_168,identity,,,selected_baseline,test_75ee2b4121b1,du_doan/green_test.parquet,0,7200,2.4890277777777774,4.20771447594904,0.032916666666666684,0.205

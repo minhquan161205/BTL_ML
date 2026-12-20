@@ -1,6 +1,10 @@
 # Ridge Regression — phương pháp và kết quả thí nghiệm
 
-**Trạng thái hiện tại:** giữ hai bộ F1/F2, hai biểu diễn base/interaction và hai loại taxi Yellow/Green. Có 8 cấu hình CV → 4 ứng viên validation → 2 mô hình cuối. Đã chấm test và có năm biểu đồ. Phần Ridge tự quản lý mã tạo tương tác và mô hình; không cần thư mục Linear để chạy.
+**Luồng chính: so sánh F1/F2 → chọn F2 bằng validation → phân tích bổ sung chỉ trên F2.** Phần Ridge tự quản lý mã tạo tương tác và mô hình; không cần thư mục Linear để chạy.
+
+1. **Lựa chọn bộ đặc trưng (mục 2–7):** F1 có 9 biến gốc, F2 có 21 biến gốc. Với mỗi dịch vụ, CV tháng 1–4 chọn biểu diễn base/interaction và alpha trong từng bộ. Từ 8 cấu hình CV của hai dịch vụ, giữ 4 ứng viên validation. MAE tháng 5 chọn **F2 + interaction cho cả Yellow và Green**; đây là căn cứ chọn F2, không phải số đặc trưng nhiều hơn hay MAE CV thấp nhất.
+2. **Đánh giá cuối (mục 8):** chấm hai mô hình Ridge F2 đã chọn trên test tháng 6, phân tích lỗi và vẽ năm hình chính. Bốn pipeline F1/F2 đã lưu được giữ để đối chiếu và tái lập quá trình lựa chọn.
+3. **Phân tích bổ sung trên bộ đã chọn (mục 10):** chỉ dùng **F2** để đối chiếu OLS–Ridge trên cùng biểu diễn, khảo sát mở rộng tương tác và độ nhạy hệ số. Chẩn đoán phần dư dùng dự đoán test đã lưu. Không triển khai thêm F1 cho mục này, không chọn lại mô hình cuối bằng test.
 
 ## 1. Các kiến thức cần hiểu để đọc kết quả và bảo vệ
 
@@ -24,7 +28,7 @@ Ridge ở đây dùng `fit_intercept=True`, các tham số khác theo sklearn v�
 
 **Phân biệt alpha và hệ số mô hình:** alpha là **siêu tham số** do quy trình thử nghiệm lựa chọn; w và b là **tham số được học** từ dữ liệu trong mỗi lần fit. Chọn alpha = 3 không có nghĩa mọi hệ số đều bằng 3. Với alpha đã cố định, Ridge tự tìm w, b để hàm mục tiêu trên nhỏ nhất. Thay tập train thì hệ số có thể thay đổi dù vẫn giữ alpha = 3.
 
-OLS và Ridge đều thuộc hồi quy tuyến tính. Khác biệt chính là OLS không có phạt L2, còn Ridge có phạt L2 khi alpha > 0. Nếu một cấu hình trong phần Linear có dùng Ridge, cần gọi đúng cấu hình đó là hồi quy có điều chuẩn; chỉ riêng việc dùng Ridge chưa đủ để kết luận họ làm sai đề. Phần Ridge này kế thừa kết quả OLS đã có, không huấn luyện lại OLS. Tên thư mục Linear cũng không chứng minh mọi cấu hình trong đó đều là OLS thuần.
+OLS và Ridge đều thuộc hồi quy tuyến tính. Khác biệt chính là OLS không có phạt L2, còn Ridge có phạt L2 khi alpha > 0. Nếu một cấu hình trong phần Linear có dùng Ridge, cần gọi đúng cấu hình đó là hồi quy có điều chuẩn; chỉ riêng việc dùng Ridge chưa đủ để kết luận họ làm sai đề. Luồng mô hình chính kế thừa bảng kết quả Linear; mục 10 fit thêm OLS tham chiếu trên đúng biểu diễn đối chiếu để tách tác dụng L2, không chạy lại quy trình tối ưu của người 1. Tên thư mục Linear cũng không chứng minh mọi cấu hình trong đó đều là OLS thuần.
 
 **Tại sao cần điều chuẩn?** Các biến như lag_1, lag_2 và rolling_mean_24 thường biến động cùng nhau, gọi là tương quan giữa đặc trưng. Khi nhiều cột giải thích thông tin gần giống nhau, OLS có thể cho các hệ số lớn bù trừ nhau và nhạy với dữ liệu train. Phạt L2 khuyến khích các hệ số có độ lớn vừa phải, thường giúp mô hình ổn định hơn. Ridge thường làm hệ số nhỏ lại, không chủ đích đưa chúng về đúng 0 để chọn bỏ đặc trưng.
 
@@ -135,7 +139,7 @@ Dùng lớp `RidgeInteractions` ngay trong `train_ridge_experiments.py`. Lớp c
 
 Lớp tương tác không có alpha hay tham số tìm kiếm riêng; `basis_params = {}` là cấu hình cố định. Một alpha chung (`model__alpha`) điều khiển phạt L2 của mỗi mô hình Ridge, còn mỗi cột vẫn có trọng số riêng. Không áp thêm scaler sau tương tác: các tích dùng biến số đã chuẩn hóa và cột one-hot.
 
-## 3. Cách tìm alpha và kế thừa kết quả
+## 3. Cách tìm alpha
 
 Mỗi trường hợp có hai lượt tìm kiếm:
 
@@ -143,7 +147,7 @@ Mỗi trường hợp có hai lượt tìm kiếm:
 2. Lấy alpha thắng lượt thô nhân `[0.3, 0.5, 0.75, 1, 1.5, 2, 3]`, bỏ các giá trị đã thử. Ví dụ tâm 100 thì chạy bổ sung 30, 50, 75, 150, 200, 300.
 3. Chọn MAE thấp nhất trên hợp của cả hai lượt, không chỉ lượt tinh. Nếu hòa, theo thứ tự ứng viên: coarse trước, fine tăng dần.
 
-Mỗi trường hợp thử 15 alpha khác nhau. Hai nhóm base kế thừa 9 alpha đã chạy trước đó sau khi đối chiếu hash train/schema, code chung, phiên bản thư viện, fold và tính nhất quán điểm từng fold/trung bình/độ lệch chuẩn giữa hai CSV; chỉ fit thêm 6 alpha. Các trường hợp nâng cấp tự tìm lại đủ coarse và fine, không dùng chung alpha với base.
+Mỗi trường hợp thử 15 alpha khác nhau: 9 coarse và 6 fine. Bản hiện tại chạy lại đủ cả hai lượt trên scikit-learn **1.8.0** cho toàn bộ 8 cấu hình. Mỗi trường hợp tự chọn alpha, không dùng chung alpha giữa base và interaction hoặc giữa F1/F2 và hai dịch vụ.
 
 Đây là một lượt tinh chỉnh cục bộ cố định, không phải tìm nghiệm tối ưu trên mọi alpha thực. Nếu giá trị thắng ở mép vùng fine, vẫn có thể còn giá trị tốt hơn giữa các điểm chưa thử. Điểm cải thiện alpha trong bảng là chênh lệch MAE thực đo giữa coarse tốt nhất và kết quả cuối của chính trường hợp đó.
 
@@ -161,7 +165,7 @@ F1 là mốc cơ bản; F2 bổ sung đồng thời lịch, độ biến động
 
 ## 4. Kết quả sau tinh chỉnh alpha
 
-Run CV nguồn: `20261206T170541Z_3a8dd945` (UTC). Phạm vi hiện tại giữ **8 cấu hình, 120 alpha ứng viên và 360 điểm alpha–fold**. Ngày 16/12/2026 thu gọn còn F1/F2 theo yêu cầu: giữ nguyên từng dòng kết quả của các cấu hình còn lại, không chạy lại CV hoặc dùng test để chọn lại. `cau_hinh.json` ghi hash nguồn, run_id gốc và biên nhận thu gọn.
+Bản scikit-learn **1.8.0** chạy lại **8 cấu hình, 120 alpha ứng viên và 360 điểm alpha–fold**. `cau_hinh.json` ghi phiên bản ở `scikit_learn_version`, thời điểm/run_id và cấu hình của lượt chạy hiện tại. Cách chọn chỉ dùng train/CV và validation; test không tham gia chọn lại cấu hình.
 
 Mỗi dòng đã tự chọn alpha. Giảm MAE so với base dùng base **đã tinh chỉnh, cùng bộ đặc trưng và dịch vụ** làm mốc.
 
@@ -246,25 +250,29 @@ Sau CV đã refit trên train tháng 1–4 và đánh giá tháng 5 (mục 7). B
 
 ## 6. Các file và cách đọc code
 
-Giữ bốn file Python, không thêm module hoặc thư mục kết quả:
+Giữ năm file Python, gồm bốn file chính và một file phân tích bổ sung; không thêm thư mục kết quả:
 
 | File | Công việc | Phần nên đọc trước |
 |---|---|---|
 | `train_ridge_experiments.py` | Tự tạo tương tác/pipeline, tìm alpha bằng CV trên train tháng 1–4 | `RidgeInteractions`, `GROUPS`, `make_experiment_pipeline`, `search_alphas`, `run_case`, `run_matrix` |
 | `train_ridge_regression.py` | Chọn ứng viên của từng bộ, fit trên toàn bộ train, chấm tháng 5 và chọn mô hình cuối | `select_candidates`, `fit_candidate`, `select_validation_winners`, `run_validation_comparison` |
 | `evaluate_ridge.py` | Nạp hai mô hình cuối, chấm tháng 6, tổng hợp lỗi; không fit | `predict_case`, `summarize_errors`, `evaluate` |
-| `plot_ridge.py` | Đọc kết quả đã lưu, vẽ năm hình báo cáo | `draw`, `render` |
+| `plot_ridge.py` | Quản lý cả tám hình: năm kết quả chính và ba chẩn đoán bổ sung | `draw`, `draw_diagnostics`, `render` |
+| `analyze_ridge.py` | Đối chiếu OLS–Ridge trên cùng F2/base hoặc tương tác chung; độ nhạy hệ số và phần dư test cũ | `LinearInteractions`, `search_representation`, `coefficient_sensitivity`, `residual_diagnostics`, `run_analysis` |
 
-Các hàm `validate_saved_results`, `verify_saved`, `guard` và hàm hash dùng để kiểm chứng kết quả đã lưu; đọc sau khi hiểu luồng học và dự đoán. F1 dùng loader/preprocessing chung bản đầu; F2 dùng bản v2. Cả hai dùng chung cách chia fold và scorer của nhóm. Tương tác nằm trong `RidgeInteractions` của Ridge; không thêm file/module mới. Luồng CV, validation, test, vẽ hình và cả việc nạp joblib không đọc hay import thư mục `01_Linear_Regression`. Chỉ dùng chung phần chuẩn bị dữ liệu, tiền xử lý và đánh giá trong `Chuan_bi_chung`. Đối số `model_type='linear'` trong factory chung chỉ chọn cách tiền xử lý cho họ mô hình tuyến tính (one-hot/StandardScaler); không phải gọi mô hình hay thư mục của người 1.
+Nên đọc lần lượt `run_case` → `fit_candidate` → `predict_case`, rồi `run_analysis`. Các hàm đọc dữ liệu (`load_data`), tính chỉ số (`metrics`), tạo alpha tinh chỉnh (`refined_alphas`) và lưu bảng (`write_tables`) dùng chung trong file CV; `metrics` gọi trực tiếp bộ chấm chung. `load_results` chỉ đọc cấu hình đã lưu và kiểm tra bước đã hoàn tất; các lớp kiểm chứng hash đã được bỏ để code tập trung vào phương pháp. F1 dùng loader/preprocessing chung bản đầu; F2 dùng bản v2. Cả hai dùng chung cách chia fold và scorer của nhóm. Tương tác chính nằm trong `RidgeInteractions`; tương tác đối chiếu nằm trong `LinearInteractions` ở script phân tích bổ sung. Luồng CV, validation, test, vẽ hình và cả việc nạp joblib không đọc hay import thư mục `01_Linear_Regression`. Chỉ dùng chung phần chuẩn bị dữ liệu, tiền xử lý và đánh giá trong `Chuan_bi_chung`. Đối số `family='linear'` trong factory chung chỉ chọn cách tiền xử lý cho họ mô hình tuyến tính (one-hot/StandardScaler); không phải gọi mô hình hay thư mục của người 1.
+
+Phần lưu kết quả chỉ cần hiểu hai hàm: `write_tables` ghi các DataFrame thành CSV; `write_json` lưu cấu hình, điểm và lựa chọn mô hình. Các bước CV, validation và test giữ trạng thái `running` đến khi lưu xong mới chuyển sang `completed`. Đọc kết quả cũ chỉ dùng các file đã lưu, không cần mở lại dữ liệu train để kiểm tra hash.
 
 `ridge_experiments.json` là cấu hình đầu vào, còn `Ket_qua/cau_hinh.json` ghi cấu hình và nguồn của kết quả thực tế đã chạy. `GROUPS = ['F1', 'F2']` là danh sách bộ được hỗ trợ; CLI và hàm tạo pipeline từ chối bộ ngoài danh sách.
 
-Chạy từ thư mục gốc BTL_ML; khi đã có kết quả, các lệnh sau chỉ kiểm chứng và dùng lại:
+Chạy từ thư mục gốc BTL_ML; khi đã có kết quả, các lệnh sau chỉ đọc và dùng lại:
 
 ```powershell
 python Mo_hinh/02_Ridge_Regression/train_ridge_regression.py --service both
 python Mo_hinh/02_Ridge_Regression/evaluate_ridge.py
 python Mo_hinh/02_Ridge_Regression/plot_ridge.py
+python Mo_hinh/02_Ridge_Regression/analyze_ridge.py
 ```
 
 Chỉ khi muốn chạy một thí nghiệm mới, chọn thư mục đích chưa tồn tại:
@@ -274,7 +282,7 @@ python Mo_hinh/02_Ridge_Regression/train_ridge_experiments.py --matrix --service
 python Mo_hinh/02_Ridge_Regression/train_ridge_regression.py --service both --results <thu_muc_moi>
 ```
 
-Có thể thay `--matrix` bằng `--feature-group F2 --representation interaction`. `--smoke` dùng thư mục tạm tự dọn và chỉ đọc train. `plot_ridge.py --refresh` cho phép thay hình cũ đã kiểm chứng khi mã vẽ thay đổi; không bỏ qua kiểm tra dữ liệu hoặc mô hình.
+Có thể thay `--matrix` bằng `--feature-group F2 --representation interaction`. `--smoke` dùng thư mục tạm tự dọn và chỉ đọc train. `plot_ridge.py --refresh` vẽ lại năm hình chính; mặc định giữ nguyên khi đã có đủ năm PNG, không fit lại mô hình.
 
 | Kết quả | Nội dung |
 |---|---|
@@ -282,12 +290,13 @@ Có thể thay `--matrix` bằng `--feature-group F2 --representation interactio
 | `cv_folds.csv` | 360 điểm alpha–fold, kèm thời gian/số mẫu |
 | `validation.csv` | Bốn ứng viên tháng 5 |
 | `test.csv`, `loi.csv` | Điểm test và lỗi theo nhóm |
-| `cau_hinh.json` | Cấu hình, run_id, hash, lựa chọn và xuất xứ |
+| `cau_hinh.json` | Phiên bản scikit-learn, cấu hình, run_id, điểm và lựa chọn mô hình |
 | `mo_hinh/` | Bốn pipeline: Yellow/Green × F1/F2 |
 | `du_doan/` | Bốn bảng validation và hai bảng test |
-| `Bieu_do/` | Năm PNG |
+| `chan_doan.json` | Phiên bản scikit-learn, điểm train/CV/May, hệ số và độ nhạy, thống kê phần dư và cấu hình |
+| `Bieu_do/` | Năm PNG chính (01–05) và ba PNG bổ sung (06–08) |
 
-Tổng **21 file kết quả**; không giữ ZIP, bản sao mã hoặc thư mục run lịch sử. `Ket_qua/` hiện chưa được Git theo dõi; bàn giao mô hình đã học cần kèm cả thư mục này.
+Tổng **25 file kết quả**: 21 file chính và 4 file bổ sung; không giữ ZIP, bản sao mã hoặc thư mục run lịch sử. Bàn giao cần commit cả code và `Ket_qua/` để các file mô hình, dự đoán và báo cáo đi cùng nhau.
 
 ## 7. Validation tháng 5 và lựa chọn cuối
 
@@ -301,6 +310,8 @@ Từ 8 cấu hình CV, giữ cách biểu diễn tốt nhất trong từng bộ 
 | Green | F2 | 1 | 1.743372 | 1.890198 | 1.809097 | 2.810570 |
 
 Chọn **F2 + interaction** cho cả hai: Yellow alpha **3**, Green alpha **1**. So F1, MAE validation giảm **1,3656% Yellow / 2,4668% Green**. Đây là hai mô hình cuối, không phải hai thuật toán khác nhau.
+
+**Kết thúc bước chọn F1/F2 tại đây.** F1 có MAE CV thấp hơn F2 ở các ứng viên interaction, nhưng quy tắc chọn bộ cuối dựa trên validation tháng 5; F2 thắng trên tập này ở cả hai dịch vụ. Vì vậy, mục 10 chỉ phân tích sâu trên F2 đã chọn. Không cần làm thêm một phiên bản F1 hoặc lặp lại phép chọn bộ trong phần bổ sung. Kết luận này áp dụng cho thí nghiệm hiện tại, không có nghĩa F2 luôn tốt hơn F1 trên mọi dữ liệu.
 
 ### Đối chiếu với bảng Linear đã lưu
 
@@ -327,11 +338,11 @@ Lượt chấm `test_8aff10a74ffe` dùng đúng hai pipeline đã được thán
 
 Mỗi dịch vụ chấm **7.200 mẫu = 720 giờ × 10 vùng**, từ **01/06/2023 00:00 đến 30/06/2023 23:00 America/New_York**. Danh sách vùng phải khớp train; khóa vùng–giờ, thứ tự và nhãn giữa v1/v2 được đối chiếu trước khi tính điểm. Không bỏ các giờ nhu cầu thấp, nhãn bằng 0 hoặc mẫu lỗi lớn.
 
-Baseline là **lag_168**, tức lấy nhu cầu cùng vùng, cùng giờ của tuần trước làm dự báo. Đây là baseline đã được phần chung chọn bằng tháng 5; runner kiểm tra lại nguồn và điểm lựa chọn trên tháng 5 trước khi chấm test. Không thử nhiều baseline rồi chọn theo tháng 6. Ridge và baseline được chấm trên **cùng 7.200 khóa/nhãn** của từng dịch vụ, cùng quy tắc chặn dự đoán âm về 0 và không làm tròn.
+Baseline là **lag_168**, tức lấy nhu cầu cùng vùng, cùng giờ của tuần trước làm dự báo. Đây là baseline đã được phần chung chọn bằng tháng 5; runner kiểm tra baseline lag_168 đã được chọn bằng validation trước khi chấm test. Không thử nhiều baseline rồi chọn theo tháng 6. Ridge và baseline được chấm trên **cùng 7.200 khóa/nhãn** của từng dịch vụ, cùng quy tắc chặn dự đoán âm về 0 và không làm tròn.
 
 Quy trình dự báo theo từng giờ, cập nhật lịch sử thật của các giờ đã qua: lag/rolling trong June có thể dùng các quan sát June đã xảy ra trước giờ đích. Vì vậy, kết quả mô tả dự báo từng giờ khi lịch sử sẵn có, không phải dự báo cả tháng tại ngày 31/5. F2 còn dùng thời tiết cùng giờ đã lưu; muốn áp dụng thực tế cần nguồn thời tiết hợp lệ tại thời điểm dự báo.
 
-Trước khi dự báo, `cau_hinh.json` → `test` ghi cố định lựa chọn mô hình, hash nguồn train/May/June/schema, baseline, mã thực thi, metadata phát triển và các artifact CV/validation. Lần chấm gốc giữ metadata phát triển và thêm khối `test`; lần thu gọn hiện tại cập nhật danh mục, hash và biên nhận sau kiểm chứng; các trường `test_evaluated=false` thuộc lượt validation lịch sử không bị sửa thành kết quả của lượt khác. Trạng thái hiện tại đọc ở `test.status=completed` và `test.figures.status=completed`. Hash là dấu kiểm tra file có đổi byte hay không, không phải bản sao file hay bằng chứng chống mọi thao tác sửa đồng thời.
+Trước khi dự báo, `cau_hinh.json` → `test` ghi cố định lựa chọn từ tháng 5, quy trình chấm và trạng thái. Runner nạp mô hình đã học, không fit lại hoặc dùng test chọn alpha. JSON hiện tại không giữ hash/biên nhận của phiên bản cũ. Trạng thái lần chấm đọc ở `test.status=completed`.
 
 ### 8.2. Kết quả test cuối
 
@@ -453,12 +464,143 @@ Yellow có MAE Ridge cao nhất lúc **22h: 36,018**; Green lúc **18h: 2,993**.
 
 ## 9. Kiểm chứng và giới hạn
 
-Ridge hiện độc lập với mã Linear. Bốn pipeline đã được lưu lại với lớp `RidgeInteractions` của Ridge, giữ nguyên preprocessing, hệ số hồi quy, intercept, alpha và run_id. Không fit lại Ridge, không chọn lại cấu hình. Các ma trận đặc trưng được đối chiếu chính xác với cách tạo tương tác của thí nghiệm gốc trên toàn bộ train và cả phần train/holdout của ba fold CV; dự đoán thô trên train, bốn ứng viên May và hai mô hình June giữ nguyên. Vì thay đường dẫn lớp trong joblib, byte/hash của bốn file mô hình đổi; **5 CSV, 6 parquet và 5 PNG giữ nguyên từng byte**. Tổng vẫn 21 artifact, bốn script Python và một file cấu hình đầu vào.
+Ridge độc lập với mã Linear và dùng scikit-learn **1.8.0**. Toàn bộ CV, bốn pipeline, bốn ứng viên May, hai mô hình June và phân tích OLS–Ridge được chạy lại trên phiên bản này. Giữ nguyên đặc trưng, fold, dải alpha và quy tắc lựa chọn; không dùng June để chỉnh mô hình. Bốn checkpoint được fit thực sự bằng 1.8.0, không chỉ đổi nhãn phiên bản hoặc tắt cảnh báo. Các kết quả được đối chiếu với bản trước khi bàn giao. Luồng chính có 21 file kết quả; phần bổ sung có một JSON và ba PNG, tổng 25 file và năm script Python.
 
-Biên nhận `independence_revision` ghi hash metadata trước chuyển đổi, hash bốn mô hình trước/sau, cấu hình cũ và bằng chứng tương đương; nguồn huấn luyện ban đầu vẫn được lưu như thông tin xuất xứ. Tham chiếu Linear chỉ phục vụ bảng so sánh tĩnh. Hash mã Python chuẩn hóa xuống dòng CRLF thành LF để kết quả không bị từ chối chỉ vì checkout trên Windows; hash dữ liệu, joblib, CSV, parquet và PNG vẫn kiểm tra nguyên byte, thay nội dung thực sự vẫn bị từ chối.
+Kiểm chứng bàn giao: 47 kiểm thử có sẵn của nhóm đạt trên scikit-learn1.8.0. Một môi trường sạch được cài đúng `requirements.txt` chung; bản sao bàn giao đổi toàn bộ file văn bản sang LF để mô phỏng dữ liệu trên Git. Cả bốn lệnh chính chạy được từ thư mục làm việc khác; bốn checkpoint nạp không có cảnh báo lệch phiên bản, dự đoán khớp sáu bảng đã lưu và cả tám hình vẽ được. Các phép kiểm tra dùng thư mục tạm tự dọn. So với kết quả trước: alpha không đổi, điểm CV/May/test và dự đoán khớp trong ngưỡng số học, 32 chỉ số độ nhạy hệ số trùng chính xác, tám PNG giữ nguyên từng byte.
 
-Kiểm chứng cấu hình chỉ hỗ trợ F1/F2; kiểm tra số ứng viên, trung bình/độ lệch chuẩn giữa fold, alpha, nguồn dữ liệu và pipeline. Nạp lại mô hình để đối chiếu dự đoán và điểm đã lưu; chặn `Pipeline.fit`/`Ridge.fit` trong luồng kiểm chứng. Kiểm tra từ chối CSV, alpha hoặc PNG bị sửa; chạy lại giữ nguyên file. Các kiểm tra tạm thực hiện qua stdin hoặc thư mục tạm tự dọn.
+## 10. Phân tích bổ sung trên F2 đã chọn: hàm cơ sở và chính quy hóa
 
-Ridge có thể khớp train kém hơn OLS nhưng điều đó chưa chứng minh khái quát tốt hơn; cần nhìn validation/test cùng điều kiện. Kết quả hiện tại chứng minh mô hình được chọn tốt hơn baseline lag_168 trên test này; chưa tách riêng đóng góp L2 vì đầu vào có thêm tương tác. Bỏ bộ trung gian giúp bài gọn nhưng không còn đo riêng phần lợi ích của lịch trước khi thêm thời tiết. Không thay mô hình dựa trên lỗi June rồi tiếp tục gọi June là test độc lập.
+### 10.1. Mục tiêu và phạm vi đối chiếu
 
-Môi trường artifact: numpy2.3.4, pandas2.3.3, scikit-learn1.7.2, scipy1.16.2, pyarrow23.0.1, joblib1.5.2, threadpoolctl3.6.0, matplotlib3.9.2. Đối chiếu phiên bản trong metadata khi nạp pipeline cũ.
+Phần này trả lời ba câu hỏi: mở rộng hàm cơ sở có giúp dự báo hơn biểu diễn gốc không; thêm L2 trên **cùng ma trận đặc trưng** có thay đổi lỗi và độ nhạy hệ số không; phần dư của mô hình đã chốt còn cấu trúc gì? Kết quả tính được lưu trong `Ket_qua/chan_doan.json`, gồm từng alpha, từng fold, chỉ số so sánh, các vector hệ số và thống kê phần dư. Không tạo thêm file mô hình hay thư mục thí nghiệm.
+
+Phạm vi là **F2 đã được chọn bằng validation ở mục 7**. F1 đã hoàn thành vai trò đối chiếu trong bước lựa chọn bộ đặc trưng; không triển khai thêm F1 cho phần này. Hai mức độ phức tạp cùng xuất phát từ **21 biến gốc của F2**: **base: 65 cột** và **interaction: 982 cột**, tính sau mã hóa và mở rộng. Đây là so sánh hai cách biểu diễn của F2, không phải chọn lại giữa F1 và F2. OLS và Ridge của từng biểu diễn nhận đúng cùng ma trận, cùng mục tiêu gốc, cùng intercept và quy tắc chặn dự đoán âm về 0 khi chấm điểm. Mỗi dịch vụ có hai biểu diễn × hai phương pháp để phân tích; các estimator này không lưu thành joblib và **không thay thế bốn pipeline chính**.
+
+Biểu diễn tương tác chung khớp cách tạo của `RichLinearBasisV2` bên Linear với `slim_ts=True`, `hol_temp=True`, `n_knots=0`, `poly_core_deg=0` và các tương tác phân loại bật mặc định. Nó giữ các cột chính và thêm vùng×giờ, vùng×giờ×cuối tuần, thứ×giờ, vùng×thứ, vùng×giờ cao điểm, lễ×lag, lễ×nhiệt độ, vùng/giờ/cuối tuần×các biến lịch sử. Nhóm lịch sử được nhân gồm `lag_1`, `lag_24`, `lag_168`, `rolling_mean_24`. Có cả tích ba biến; không sinh mọi cặp một cách máy móc. Các tương tác hợp lý vì nhịp nhu cầu từng giờ có thể khác theo vùng, cuối tuần và ngày lễ. Đây vẫn là giả thuyết cần kiểm chứng bằng điểm ngoài train.
+
+**Không dùng spline, đa thức, IRLS hoặc biến đổi mục tiêu.** Vì vậy bảng dưới là đối chiếu OLS–Ridge trên phần tương tác chung với Linear, không tái lập mô hình V2 tốt nhất của người 1 vốn còn những lựa chọn khác. Biểu diễn này cũng khác tương tác 1.051 cột của F2 trong luồng chính ở các mục trước. Khi trình bày phải ghi rõ đang nói đến luồng nào; không ghép các điểm của hai biểu diễn thành một kết quả.
+
+Người 1 đã làm OLS; bình thường có thể dùng lại kết quả nếu toàn bộ điều kiện giống nhau. Ở đây cần fit một **OLS tham chiếu tối thiểu** vì bảng tổng hợp cũ không cung cấp đúng điều kiện kiểm soát trên. Không chạy lại lưới tối ưu hay toàn bộ bài của người 1. Lớp `LinearInteractions` được cài đặt ngay trong Ridge; kiểm tra đã đối chiếu chính xác toàn bộ ma trận train và ba fold của cả hai dịch vụ với Linear cấu hình trên, nhưng chạy phân tích không import code phần 1.
+
+### 10.2. Liên hệ lý thuyết với code và cách chọn alpha
+
+Gọi `Z` là ma trận đã biến đổi, `w` là các trọng số, `b` là intercept, dự báo thô là `Z w + b`. Nếu định nghĩa phần dư theo sách là `r = y − dự báo`, tổng bình phương sai số là `SSE = Σ r²`. OLS tối thiểu hóa SSE. Ridge tối thiểu hóa:
+
+```text
+J(w, b) = ||Z w + b − y||² + alpha × ||w||²
+gradient_w = 2 Zᵀ(Z w + b − y) + 2 alpha w
+gradient_b = 2 Σ(Z w + b − y)
+```
+
+Alpha là một số **chung cho các trọng số của một mô hình**; mỗi cột có trọng số riêng và `b` không bị phạt. Phạt L2 khuyến khích hệ số nhỏ hơn, giảm việc dùng các hệ số rất lớn để bù trừ nhau giữa những cột tương quan. Alpha quá lớn có thể làm mô hình thiếu khớp. Với cách viết SSE này, nếu chuyển sang MSE thì hệ số phạt tương đương phải đổi theo số mẫu; không so alpha giữa hai định nghĩa một cách trực tiếp.
+
+Với `Zc, yc` đã trừ trung bình, nghiệm Ridge thỏa `(ZcᵀZc + alpha I)w = Zcᵀyc`; intercept được khôi phục từ các trung bình. OLS có nghiệm bình phương tối thiểu; khi các cột phụ thuộc tuyến tính, có thể dùng giả nghịch đảo và lấy nghiệm có chuẩn nhỏ nhất. Trong code, `fit_metrics` dùng `LinearRegression()` cho alpha = 0 và `Ridge(alpha=...)` cho alpha > 0. Thư viện giải bài toán số này; script **không tự chạy vòng lặp gradient descent**. Công thức gradient giúp giải thích vai trò L2, không phải mô tả một vòng cập nhật đang có trong code.
+
+Preprocessing được fit riêng trên phần train của mỗi fold: mã hóa biến phân loại, xử lý và chuẩn hóa biến số theo pipeline chung. Tương tác được tạo sau preprocessing; không thêm bước chuẩn hóa riêng cho từng cột tương tác. Vì L2 phụ thuộc thang đo, kết luận hệ số chỉ áp dụng cho tọa độ này. Sau khi chọn alpha, preprocessing được fit lại trên toàn bộ tháng 1–4 để so sánh tháng 5.
+
+`search_representation` dùng **ba fold mở rộng theo thời gian trong tháng 1–4** như luồng chính, không chia ngẫu nhiên. Mỗi alpha được fit trên phần train của từng fold và chấm trên phần thời gian tiếp theo; lấy MAE sau chặn âm trung bình ngang nhau giữa ba fold. Thử chín alpha coarse từ 0,0001 đến 10.000, rồi thử các hệ số nhân quanh alpha coarse tốt nhất theo `ridge_experiments.json`, bỏ giá trị trùng. Chọn alpha dương có MAE CV nhỏ nhất; hòa thì giữ ứng viên được xét trước. OLS được chấm cùng fold làm mốc, không tham gia chọn alpha dương. CV này không lồng nhau, nên điểm CV tốt nhất có thể lạc quan do đã dùng để chọn alpha.
+
+Chốt alpha cho cả hai biểu diễn của từng dịch vụ **trước khi đọc nhãn tháng 5**. Tháng 5 dùng kiểm tra kết quả ngoài train, không tối ưu alpha thêm. Thí nghiệm bổ sung không fit/chấm ứng viên mới trên tháng 6, không refit trên tháng 5 và không đổi mô hình cuối. Test đã được xem ở các mục trước; các gợi ý từ chẩn đoán test cần tập thời gian mới để kiểm chứng.
+
+### 10.3. Kết quả cùng biểu diễn: OLS so với Ridge
+
+Các chỉ số dưới đều sau chặn âm. `Train MAE` là fit trên toàn bộ tháng 1–4; `CV MAE` là trung bình ba holdout theo thời gian, **không phải điểm của mô hình fit toàn train**. Tháng 5 không được dùng để fit hệ số.
+
+| Dịch vụ | Biểu diễn | Phương pháp | Alpha | Train MAE | CV MAE | May MAE | May RMSE |
+|---|---|---|---:|---:|---:|---:|---:|
+| Yellow | Gốc, 65 cột | OLS | 0 | 23.207097 | 23.464602 | 24.555498 | 36.032871 |
+| Yellow | Gốc, 65 cột | Ridge | 50 | 23.182301 | 23.388491 | 24.555485 | 36.062613 |
+| Yellow | Tương tác chung, 982 cột | OLS | 0 | 18.563667 | 20.564194 | 20.915912 | 31.276012 |
+| Yellow | Tương tác chung, 982 cột | Ridge | 2 | 18.628545 | 20.246173 | 20.856191 | 31.193787 |
+| Green | Gốc, 65 cột | OLS | 0 | 2.078045 | 2.090003 | 2.029530 | 3.178764 |
+| Green | Gốc, 65 cột | Ridge | 100 | 2.075335 | 2.086793 | 2.027140 | 3.177670 |
+| Green | Tương tác chung, 982 cột | OLS | 0 | 1.740440 | 1.900775 | 1.807484 | 2.819557 |
+| Green | Tương tác chung, 982 cột | Ridge | 1 | 1.745638 | 1.884407 | 1.802377 | 2.807722 |
+
+Mở rộng tương tác giúp cả OLS lẫn Ridge giảm MAE CV và May so với gốc, hỗ trợ lý do dùng các hàm cơ sở này. Với cùng tương tác, Ridge làm MAE train tăng nhưng CV/May giảm: Yellow May giảm khoảng **0,059721 lượt/giờ/vùng (0,286%)**, Green giảm **0,005107 (0,283%)** so OLS. Mức cải thiện dự đoán do L2 nhỏ hơn nhiều so với thay đổi từ gốc sang tương tác. Chưa có kiểm định hay khoảng tin cậy để kết luận khác biệt nhỏ này có ý nghĩa thống kê.
+
+Ở Yellow/base, MAE May gần như bằng nhau và **RMSE Ridge cao hơn OLS**. Không nên tuyên bố Ridge luôn thắng. Train MAE của Ridge/base có thể thấp hơn OLS vì OLS tối ưu **SSE trên dự đoán thô**, không tối ưu MAE sau chặn âm. So sánh đúng mục tiêu và đúng quy tắc chấm tránh hiểu nhầm điều này.
+
+Các alpha mới **50/2 cho Yellow, 100/1 cho Green** thuộc thí nghiệm kiểm soát. Alpha cuối của luồng chính vẫn là **3/1** với biểu diễn tương tác cũ; điểm test và bốn joblib giữ nguyên. Hai mức 65/982 cột cho thấy hiệu quả của mở rộng đã chọn, chưa là khảo sát đầy đủ mọi mức độ phức tạp hay mọi hàm cơ sở.
+
+### 10.4. Hệ số có bớt nhạy khi dữ liệu train thay đổi không?
+
+Độ lớn hệ số và độ ổn định hệ số là hai câu hỏi khác nhau. Một mô hình có hệ số nhỏ chưa chắc ít dao động khi thay dữ liệu. `coefficient_sensitivity` thực hiện phép đo riêng:
+
+1. Fit preprocessing và hàm cơ sở trên toàn bộ train tháng 1–4, giữ cố định cùng tên cột và thang đo.
+2. Lần lượt bỏ **ngày 8–14 của tháng 1, 2, 3, 4**, tạo bốn tập train còn lại. Mỗi lần chỉ bỏ một tuần của một tháng; các biến lag của những hàng còn lại được giữ theo lịch sử quan sát sẵn có, không xây dựng lại chuỗi sau khi bỏ tuần.
+3. Giữ alpha đã chọn bằng CV, fit lại riêng estimator OLS và Ridge trên từng tập còn lại. Không dùng May/June trong phép đo này.
+4. Tính độ lệch chuẩn của từng hệ số qua bốn lần fit (`ddof=0`), rồi lấy **RMS SD = căn trung bình bình phương các độ lệch chuẩn**. Số nhỏ hơn nghĩa là dao động tuyệt đối trung bình trên cùng tọa độ nhỏ hơn.
+
+Mỗi dịch vụ có 27.110 hàng train. Các lần bỏ tuần tháng 1/2/4 loại 1.680 hàng, còn 25.430; tháng 3 loại 1.670, còn 25.440 do tuần có chuyển giờ mùa hè. JSON lưu đủ số hàng từng lần, hệ số tham chiếu toàn train, bốn vector hệ số, RMS SD, SD lớn nhất và độ dịch chuyển L2 trung bình so với hệ số toàn train.
+
+| Dịch vụ | Biểu diễn | Chuẩn L2 OLS → Ridge, fit toàn train | RMS SD OLS | RMS SD Ridge | Ridge / OLS |
+|---|---|---:|---:|---:|---:|
+| Yellow | Gốc | 96,849618 → 94,585690 | 0,503755 | 0,462258 | 91,8% |
+| Yellow | Tương tác chung | 572,366920 → 466,374733 | 1,651249 | 1,020443 | 61,8% |
+| Green | Gốc | 5,832331 → 5,550958 | 0,033190 | 0,027577 | 83,1% |
+| Green | Tương tác chung | 77,258344 → 58,810155 | 0,137512 | 0,115603 | 84,1% |
+
+Ví dụ tương tác lễ×lag_24 của Yellow có SD giảm **8,055614 → 6,336181**; vùng 74×giờ 8 của Green giảm **0,907431 → 0,550611**. Tám cột minh họa trong JSON được chọn theo SD của OLS trên train, sau đó nhìn đúng các cột ấy ở Ridge, không chọn cột theo kết quả test.
+
+Trong bốn phép nhiễu đã chọn, L2 làm giảm cả độ lớn hệ số và dao động tuyệt đối tổng hợp. Đây là **độ nhạy estimator có điều kiện khi giữ cố định preprocessing**, không phải độ ổn định toàn bộ pipeline khi dữ liệu triển khai thay đổi. Bốn tuần không phải mẫu độc lập, ngẫu nhiên hay đại diện mọi biến động; RMS SD không phải sai số chuẩn thống kê. Chuẩn hóa đã dùng toàn train nên không dùng thí nghiệm này làm điểm dự báo ngoài mẫu.
+
+One-hot đầy đủ và các tương tác tạo phụ thuộc tuyến tính: một số bộ hệ số OLS có thể cho cùng dự đoán; thư viện chọn một nghiệm bình phương tối thiểu. Đổi mã hóa/thang đo có thể đổi chuẩn và độ nhạy hệ số. Vì vậy chỉ đối chiếu OLS–Ridge **trong cùng biểu diễn**, không diễn giải hệ số lớn là quan trọng hơn về nhân quả, không suy ra chuẩn hệ số nhỏ bảo đảm dự báo tốt. Ridge thường co hệ số nhưng không tạo tính thưa có chủ đích như LASSO. Phần so sánh tính thưa giữa OLS/Ridge/LASSO cần phối hợp với người phụ trách LASSO trên cùng biểu diễn và quy trình chấm.
+
+### 10.5. Phần dư test trước và sau chặn âm
+
+Phần này chỉ đọc hai parquet dự đoán June đã có, mỗi dịch vụ **7.200 mẫu**. Để nhất quán với bảng lỗi trước, đặt **sai số e = dự đoán − thực tế**: e > 0 là dự báo dư, e < 0 là dự báo thiếu. Nếu dùng định nghĩa residual `y − dự đoán` trong công thức học ở mục 10.2 thì dấu đổi lại; MAE, RMSE và tương quan theo độ trễ không đổi. Không trộn hai quy ước khi giải thích bias.
+
+| Dịch vụ | Dự đoán | MAE | RMSE | Sai số trung bình |
+|---|---|---:|---:|---:|
+| Yellow | Thô | 21.340785 | 31.502429 | −0.329871 |
+| Yellow | Chặn âm về 0 | 21.306289 | 31.494187 | −0.295374 |
+| Green | Thô | 1.860511 | 2.784962 | +0.049727 |
+| Green | Chặn âm về 0 | 1.823972 | 2.778131 | +0.086265 |
+
+Có **82 dự đoán âm ở Yellow, 839 ở Green**. Với nhãn lượt đón không âm, thay dự đoán âm bằng 0 không thể tăng sai số tuyệt đối hay bình phương của từng mẫu; đây là tác dụng của hậu xử lý, không phải L2 được học tốt hơn. Green giảm MAE/RMSE nhưng bias dương tăng: cải thiện độ chính xác và đưa sai số trung bình gần 0 không phải cùng mục tiêu. Cần nhìn cả dự đoán thô để chặn âm không che mất hành vi mô hình.
+
+`residual_diagnostics` còn tính **tương quan Pearson giữa e_t và e_(t−k)** tại k = 1, 2, 3, 6, 12, 24, 48, 168 giờ, riêng từng vùng. Mỗi vùng có 720 giờ liên tiếp; lag k dùng 720−k cặp. Sắp xếp giờ, kiểm tra trùng/thiếu giờ, không ghép cuối vùng này với đầu vùng khác. Chuỗi sai số hằng không xác định được tương quan thì lưu `null`. Đây là tương quan của hai chuỗi dịch theo độ trễ, không dùng cách chuẩn hóa của đồ thị ACF truyền thống, không kèm khoảng tin cậy/kiểm định.
+
+| Dịch vụ | Lag | Trung vị tương quan thô qua 10 vùng | Trung vị sau chặn âm |
+|---|---:|---:|---:|
+| Yellow | 1 giờ | 0,058615 | 0,058383 |
+| Yellow | 24 giờ | 0,113434 | 0,113693 |
+| Yellow | 168 giờ | 0,108077 | 0,107847 |
+| Green | 1 giờ | 0,123503 | 0,120669 |
+| Green | 24 giờ | 0,072145 | 0,069939 |
+| Green | 168 giờ | 0,122876 | 0,116861 |
+
+Các giá trị không bằng nhau giữa vùng; chẳng hạn Yellow sau chặn âm ở lag 168 nằm từ **−0,192637 đến +0,296140**. Có dấu vết liên hệ theo thời gian ở một số vùng/lag, nhưng không kết luận mọi vùng đều còn chu kỳ hoặc tương quan có ý nghĩa thống kê. Gộp trung vị chỉ tóm tắt mô tả, không thay bản đồ từng vùng. Đây là chẩn đoán hạn chế của mô hình đã chốt; không dùng nó để chỉnh alpha trên chính test.
+
+### 10.6. Cách đọc ba hình bổ sung
+
+**Hình 6 — Chính quy hóa và độ nhạy hệ số.** Hàng trên Yellow, hàng dưới Green; vàng là biểu diễn gốc, xanh là tương tác chung. Cột trái: trục ngang alpha theo log, trục dọc MAE CV, thấp hơn tốt hơn; chấm lớn là alpha đã chọn, đường chấm ngang là OLS cùng màu. Đường nối không có nghĩa đã thử mọi alpha ở giữa; vùng gần tối ưu khá phẳng nên xem số ở bảng 10.3/JSON. Cột giữa: trục dọc là chuẩn L2 hệ số trung bình ba fold, alpha tăng làm chuẩn giảm; **không dùng chuẩn nhỏ nhất để chọn mô hình** vì alpha rất lớn làm lỗi tăng. Hai cột này là trung bình CV, khác chuẩn toàn train trong bảng 10.4. Cột phải: RMS SD của Ridge tính theo phần trăm OLS cùng biểu diễn; 100% là dao động bằng OLS, thấp hơn là ít dao động tuyệt đối hơn trong phép bỏ tuần đã mô tả. Không đọc 61,8% thành độ chính xác 61,8% hay MAE giảm 38,2%.
+
+![L2 và độ nhạy hệ số trên train, không phải điểm test](Ket_qua/Bieu_do/06_regularization.png)
+
+**Hình 7 — Sai số theo mức dự báo.** Hàng là dịch vụ; cột trái dự đoán thô, cột phải đã chặn âm. Trục ngang là lượt đón dự báo, trục dọc e = dự đoán − thực tế. Mỗi ô lục giác gom các mẫu gần nhau; màu đậm nghĩa là nhiều mẫu, đọc số theo thanh màu log của từng ô hình, không so độ đậm trực tiếp giữa các ô. Đường ngang 0 là dự báo đúng; điểm trên/dưới lần lượt là dư/thiếu. Đường cam là sai số trung bình trong tối đa mười nhóm phân vị theo dự đoán; không phải đường hồi quy hay khoảng tin cậy. Đường cam gần 0 không chứng minh mọi sai số nhỏ, vì lỗi dư/thiếu có thể triệt tiêu. Đám mây rộng hơn ở một số mức dự báo gợi ý độ phân tán không đồng đều, chưa là kiểm định phương sai. Tại x = 0 sau chặn âm, nhiều dự đoán thô khác nhau bị gom về 0, cần đọc cùng hình bên trái.
+
+![Sai số theo giá trị dự báo, trước và sau chặn âm](Ket_qua/Bieu_do/07_residuals.png)
+
+**Hình 8 — Liên hệ thời gian của sai số theo vùng.** Hàng là mã vùng, cột là những lag giờ được chọn, **không phải các giờ liên tiếp với khoảng cách đều**. Thanh màu dùng cùng khoảng −1 đến 1 cho bốn ô hình: đỏ là tương quan dương (sai số hai thời điểm có xu hướng cùng chiều so với trung bình), xanh là âm, gần trắng là gần 0. Ví dụ ô hàng vùng 236, cột 24 của Yellow cho biết mối liên hệ sai số cùng vùng cách một ngày. Hình không biểu diễn MAE; vùng đỏ hơn không tự động là vùng dự báo kém hơn. Gần trắng ở các lag đã xét cũng không chứng minh toàn bộ sai số độc lập, vì còn lag khác và các dạng phụ thuộc khác.
+
+![Tương quan Pearson của sai số theo độ trễ trong từng vùng](Ket_qua/Bieu_do/08_residual_time.png)
+
+### 10.7. Chạy lại và giới hạn bàn giao
+
+Chạy từ gốc repo: `python Mo_hinh/02_Ridge_Regression/analyze_ridge.py`. Nếu chưa có chẩn đoán: chạy CV/train/May trên F2, đọc dự đoán June cũ rồi xuất một JSON và ba PNG. Khi đã có `chan_doan.json`: đọc trực tiếp phần `data`, **không fit lại**. Mã hiện tập trung vào tính toán và lưu kết quả, không còn kiểm tra hash mã/dữ liệu/JSON/PNG. Các kiểm tra có ý nghĩa với phép tính phần dư vẫn giữ: không trùng giờ, giá trị hợp lệ và chuỗi liên tiếp trong từng vùng.
+
+Bản bàn giao hiện tại chỉ lưu dữ liệu cần cho thí nghiệm; đã bỏ `source_revision`, `refactor_revision` và các hash/biên nhận cũ khỏi JSON. Điều này tránh chặn lệnh khi mã được rút gọn hoặc Git đổi kiểu xuống dòng CSV giữa LF và CRLF.
+
+Các lần kiểm chứng trước đã đối chiếu nghiệm Ridge nhỏ tính tay, OLS, cách bỏ tuần, tách vùng khi tính tương quan, thiếu/trùng giờ, chuỗi hằng và hiệu ứng chặn âm. Cơ chế từ chối JSON/PNG/artifact bị sửa từng được kiểm thử, nhưng đã được bỏ khỏi runner hiện tại để tối giản code. Kiểm tra độc lập đã chặn import/đọc code Linear và đọc dữ liệu June gốc trong lúc chạy phân tích đầy đủ. Các phép tính và kết quả được giữ nguyên; các kiểm thử tạm được dọn sau chạy, giữ bộ kiểm thử có sẵn của nhóm.
+
+Phần Ridge bổ sung được bằng chứng về hai mức mở rộng, so sánh kiểm soát OLS–Ridge và độ nhạy hệ số, đồng thời nêu phần dư còn hạn chế gì. Báo cáo chung vẫn cần thống nhất cùng biểu diễn với LASSO để kết luận đầy đủ về cả ba phương pháp và tính thưa. Không dùng bảng tham chiếu Linear V2 đầy đủ để quy toàn bộ chênh lệch cho L2; không tuyên bố mô hình bổ sung tốt hơn trên test khi chưa có một tập thời gian mới chưa được xem.
+
+Code hiện giữ phần lõi: tạo đặc trưng → CV chọn alpha → fit train → chọn bằng May → chấm test → phân tích/vẽ hình. Đã bỏ các hàm hash, biên nhận nhiều tầng, đối chiếu lại CSV/metadata, nguồn dữ liệu và tham số mô hình. `write_tables`/`write_json` chỉ ghi file; `load_results` kiểm tra trạng thái hoàn tất. Giữ kiểm tra tháng/dịch vụ trong loader, fold chỉ nằm trong train, nhãn May giống nhau giữa F1/F2 và chuỗi thời gian hợp lệ khi tính tương quan phần dư. Kết quả có sẵn được đọc trực tiếp; khi CV/validation/test bị dừng giữa chừng, dùng thư mục mới để chạy lại.
+
+**Lần chuyển sang scikit-learn 1.8.0 tạo lại đủ 25 file kết quả.** Không yêu cầu byte giống bản 1.7.2: checkpoint và run_id được tạo mới. Đối chiếu các alpha, điểm CV/May/test và dự đoán để kiểm tra ý nghĩa số liệu. Runner không tự phát hiện file bị sửa hoặc thay đổi dữ liệu/cách học; khi thay dữ liệu, đặc trưng hay cấu hình thì chạy thí nghiệm mới vào thư mục khác. Các kiểm thử tạm được dọn sau chạy.
+
+Ridge có thể khớp train kém hơn OLS nhưng điều đó chưa chứng minh khái quát tốt hơn; cần nhìn validation/test cùng điều kiện. Mô hình F2 được chọn tốt hơn baseline lag_168 trên test này; riêng phép so với baseline không tách được đóng góp L2 vì đầu vào và mô hình cũng khác. Mục 10 đối chiếu OLS–Ridge trên cùng biểu diễn F2 để khảo sát L2 bằng train/CV/May, không chấm thêm các ứng viên này trên June. Bỏ bộ trung gian giúp bài gọn nhưng không còn đo riêng phần lợi ích của lịch trước khi thêm thời tiết. Không thay mô hình dựa trên lỗi June rồi tiếp tục gọi June là test độc lập.
+
+Môi trường tạo kết quả: Python3.12.6, numpy2.3.4, pandas2.3.3, scikit-learn1.8.0, scipy1.16.2, pyarrow23.0.1, joblib1.5.2, threadpoolctl3.6.0, matplotlib3.9.2. `requirements.txt` chung đã quy định scikit-learn1.8.0. Máy đã đủ thư viện có thể cập nhật bằng `python -m pip install scikit-learn==1.8.0`; máy mới dùng `python -m pip install -r requirements.txt`. Không nạp checkpoint 1.7.2 của bản cũ để thay cho bốn checkpoint 1.8.0 hiện tại.
