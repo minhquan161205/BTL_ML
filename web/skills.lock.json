@@ -1,0 +1,52 @@
+{
+  "ui-ux-pro-max": {
+    "source": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+    "commit": "1752d28c14474ef8e2240e8732898e0fe8de7c71",
+    "source_path": ".claude/skills/ui-ux-pro-max",
+    "fingerprint": {
+      "count": 92,
+      "entry_lf": "da9076af213b8cf93043cd80501dc45845713e9ba83dec2c1b4bdf797188e6df",
+      "tree_lf": "e63e2ef59aa0e130c11e847d5be8743566c3c617c702e853c5e025b0aac50a16"
+    }
+  },
+  "frontend-design": {
+    "source": "https://github.com/anthropics/skills",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "source_path": "skills/frontend-design",
+    "fingerprint": {
+      "count": 2,
+      "entry_lf": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3",
+      "tree_lf": "bfaf399ef64709e44984c746e0ba0d6d8f24b2de4d5579dd9daae98c84965293"
+    }
+  },
+  "web-design-guidelines": {
+    "source": "https://github.com/vercel-labs/agent-skills",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+    "source_path": "skills/web-design-guidelines",
+    "fingerprint": {
+      "count": 2,
+      "entry_lf": "360b1240acfffa95e76373db9f837a1f28aba8f6d4c361e3d588be0eaefaa070",
+      "tree_lf": "f29d2e44cd6472ce40460713d2ae8b80136f0c5deb6a10309e26690eb241f5b4"
+    }
+  },
+  "design-taste-frontend": {
+    "source": "https://github.com/Leonxlnx/taste-skill",
+    "commit": "bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb",
+    "source_path": "skills/taste-skill",
+    "fingerprint": {
+      "count": 3531,
+      "entry_lf": "bd9b01b1dc6ccab3319a4ba8cc13a5c6b52fb270238023ff5a25c7f0493f4e7a",
+      "tree_lf": "f724b88c8795df9eef48d82270d2e40f4f706344d504bd10fd32e026e2240307"
+    }
+  },
+  "hallmark": {
+    "source": "https://github.com/Nutlope/hallmark",
+    "commit": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+    "source_path": "skills/hallmark",
+    "fingerprint": {
+      "count": 187,
+      "entry_lf": "78a505409f3d1d275b86ae3e825e7a07e683fddca35ce0f21e0d431f9d9e1d0a",
+      "tree_lf": "1c863f128de193e4b2ce252f095bd0a42722134c73115275c1b685dc929b4f0a"
+    }
+  }
+}

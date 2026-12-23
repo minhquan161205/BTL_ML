@@ -1,11 +1,104 @@
 """Kiểm tra dự báo từng giờ trên chuỗi giả, không cần dữ liệu taxi."""
 import unittest
+import contextlib
+import io
+import subprocess
+import sys
+import runpy
+import types
+from unittest.mock import Mock, patch
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 from importlib import import_module
 rf = import_module("Mo_hinh.04_Random_Forest.rf_v2.train_random_forest")
+report = import_module("Mo_hinh.04_Random_Forest.rf_v2.report_by_zone")
+
+
+class TestForestCLI(unittest.TestCase):
+    def test_valid_cli_delegates_to_shared_training(self):
+        entry = rf.__file__
+        delegate = Mock()
+        with patch.dict(sys.modules, {"training": types.SimpleNamespace(main=delegate)}), \
+                patch.object(sys, "argv", [entry, "--service", "green", "--feature-group=F1", "--smoke"]), \
+                patch.object(sys, "path", sys.path.copy()):
+            runpy.run_path(entry, run_name="__main__")
+        delegate.assert_called_once()
+        args = delegate.call_args.args
+        self.assertEqual(args[:2], ("random_forest", "tree"))
+        self.assertIsInstance(args[2], rf.SeasonalForest)
+        self.assertEqual(args[3:5], (rf.PARAM_GRID, rf.SMOKE_GRID))
+
+    def test_supported_options_and_defaults(self):
+        self.assertEqual(rf.parse_args([]).feature_group, "F1")
+        args = rf.parse_args(["--service", "green", "--feature-group=F1", "--smoke"])
+        self.assertEqual(args.service, "green")
+        self.assertTrue(args.smoke)
+
+    def test_reject_unsupported_groups_before_training(self):
+        # Lỗi phải đến từ parser RF, trước cả khi import bộ huấn luyện chung.
+        script = str(Path(rf.__file__).resolve())
+        for value in ["F0", "F_lag"]:
+            for option in [["--feature-group", value], ["--feature-group=" + value]]:
+                with self.subTest(option=option):
+                    result = subprocess.run([sys.executable, "-B", "-X", "utf8", script, *option],
+                                            capture_output=True, text=True, encoding="utf8")
+                    self.assertEqual(result.returncode, 2)
+                    self.assertIn("invalid choice", result.stderr)
+                    self.assertNotIn("Traceback", result.stderr)
+
+    def test_help_shows_only_supported_group(self):
+        with contextlib.redirect_stdout(io.StringIO()) as output, self.assertRaises(SystemExit) as exit:
+            rf.parse_args(["--help"])
+        self.assertEqual(exit.exception.code, 0)
+        self.assertIn("--feature-group {F1}", output.getvalue())
+
+
+class TestZoneReport(unittest.TestCase):
+    def fixture(self):
+        keys = pd.DataFrame(dict(service_type=["green"] * 4, zone_id=[7, 74, 7, 74],
+                                target_hour=pd.date_range("2023-06-01", periods=2, freq="h",
+                                                          tz="America/New_York").repeat(2)))
+        actual = np.array([1., 10., 3., 14.])
+        pred = np.array([2., 12., 2., 12.])
+        table = report.evaluation.make_prediction_table(
+            keys, actual, pred, "random_forest_v2", "test", report.RUN)
+        return table, keys.assign(pickup_count=actual, lag_168=[1., 8., 1., 10.])
+
+    def test_group_metrics_and_pooled_r2_are_distinct(self):
+        table, reference = self.fixture()
+        rows, summary = report.summarize("green", "test", table, reference)
+        self.assertEqual([r["n_samples"] for r in rows], [2, 2])
+        np.testing.assert_allclose([r["MAE"] for r in rows], [1., 2.])
+        np.testing.assert_allclose([r["R2"] for r in rows], [0., 0.])
+        np.testing.assert_allclose([r["WAPE_pct"] for r in rows], [50., 100 * 4 / 24])
+        self.assertEqual(summary["R2_zone_mean"], 0.)
+        self.assertGreater(summary["R2"], .8)
+
+    def test_degenerate_targets_have_explicit_undefined_metrics(self):
+        table, _ = self.fixture()
+        zero = table.iloc[:2].copy()
+        zero["y_true"] = 0.
+        zero["y_pred"] = 0.
+        result = report.stats(zero, np.zeros(2))
+        self.assertTrue(np.isnan(result["R2"]))
+        self.assertTrue(np.isnan(result["WAPE_pct"]))
+        self.assertTrue(np.isnan(result["MAE_reduction_pct"]))
+        result = report.stats(zero.assign(y_true=2., y_pred=2.), np.ones(2))
+        self.assertTrue(np.isnan(result["R2"]))
+        self.assertEqual(result["WAPE_pct"], 0.)
+
+    def test_misaligned_labels_keys_or_split_are_rejected(self):
+        table, reference = self.fixture()
+        bad_label = reference.copy()
+        bad_label.loc[0, "pickup_count"] += 1
+        for ref in [reference.iloc[::-1].reset_index(drop=True), bad_label]:
+            with self.assertRaises((ValueError, AssertionError)):
+                report.summarize("green", "test", table, ref)
+        with self.assertRaises(ValueError):
+            report.summarize("green", "validation", table, reference)
 
 
 def make_panel(counts):
