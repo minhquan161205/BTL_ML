@@ -59,3 +59,7 @@ Bảng cơ bản dùng May/F1 có chủ đích. Bảng trên là bản tối ưu
 - Bản cơ bản: runtime/basic_f1/README.md; Linear hiện tại: runtime/README.md. README V1 của thành viên là hồ sơ lịch sử, không thay thế trạng thái V2 hiện tại.
 
 Giữ nguyên592 tệp gốc được bảo vệ, checkpoint và bảng điểm chính; bổ sung bản tái lập vào runtime riêng. Chưa stage, commit hay push.
+
+## Dọn sau rà soát
+
+Đã xóa51 tệp tạm/cache/bản sao, giải phóng1,565 MiB; giữ file Word tham khảo và toàn bộ dữ liệu, kết quả, checkpoint, dependencies. Đã kiểm tra lại18 test backend,288 kiểm tra Node,13 tài nguyên HTTP và4 phạm vi RF;592 tệp gốc và các runtime checkpoint giữ nguyên SHA. Biên nhận: scripts/Ket_qua_tinh_gon_20261223/cleanup_after_audit_20261224.json. Cache dự báo/Python có thể tự sinh lại khi chạy.

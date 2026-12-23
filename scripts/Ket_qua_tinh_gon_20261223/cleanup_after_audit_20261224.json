@@ -1,0 +1,249 @@
+{
+  "status": "completed",
+  "purpose": "Remove disposable caches, superseded audit backups, initial map exploration and document-generation helpers; keep final artifacts and Word reference",
+  "files": {
+    "outputs/audit_20261223/archived_experiments.json": {
+      "bytes": 48129,
+      "sha256": "977fe9d6fb636f488d9c24d0e3cdbe2768610963518c67e096eeb678bb8494f3"
+    },
+    "outputs/audit_20261223/core_audit.json": {
+      "bytes": 6966,
+      "sha256": "958a9dad70232f08a02c6e8babac2eea1f1fa84c88e453cf38be2e4d51c87465"
+    },
+    "outputs/audit_20261223/native_linear_replay.json": {
+      "bytes": 634,
+      "sha256": "e4e7b512a483d94f5c0f6444938a79771242f7862121ec2908554f5dcd428805"
+    },
+    "outputs/audit_20261223/push_results.json": {
+      "bytes": 375,
+      "sha256": "ea259b617132421b5ebca2bc1a521f4b415b1a995d3605044a430664d69f91bf"
+    },
+    "outputs/audit_20261223/before_fixes/comparison.js": {
+      "bytes": 13657,
+      "sha256": "772f4c01bbdd588cf09dedb4e1ff447a311906a9e61fe225b6fc3ad4e0a80466"
+    },
+    "outputs/audit_20261223/before_fixes/forecaster.py": {
+      "bytes": 4947,
+      "sha256": "f81f329b33b6e26337e88bd9abde52cf78e969b8e86ca6dc1211c23cf2f495d6"
+    },
+    "outputs/audit_20261223/before_fixes/manifest.json": {
+      "bytes": 40347,
+      "sha256": "2af751f8f96f81c764242cdba3a43f3e293218533aac085353c20620cff2e465"
+    },
+    "outputs/audit_20261223/before_fixes/RA_SOAT_HE_THONG.md": {
+      "bytes": 6050,
+      "sha256": "55b36a6aca35250329012da221522cd7533f6a9aa177aedd1f1605cb4c3f1ac7"
+    },
+    "outputs/audit_20261223/before_fixes/README.md": {
+      "bytes": 6969,
+      "sha256": "faa12a905e16cd316587cf1cb2b6e33156f1ea153c6ed3215d91312f74fd5566"
+    },
+    "outputs/audit_20261223/before_fixes/source_manifest.json": {
+      "bytes": 2619,
+      "sha256": "df50c5f82456e88659d84028bccc897b8bb32d800128805fd5372dc1a26fe604"
+    },
+    "outputs/audit_20261223/before_fixes/train.ipynb": {
+      "bytes": 25800,
+      "sha256": "f8f9a406fc1ecec7a0ef23b0a2a505a9bdbdbb5bc5b170157e7ac922e68b359d"
+    },
+    "outputs/audit_20261223/before_fixes/web_README.md": {
+      "bytes": 18209,
+      "sha256": "fe854e858ef302aeb2973bf558718e81662e074b085a43dd1ab838f3b52760ef"
+    },
+    "outputs/chronos3_mini_experiment.zip": {
+      "bytes": 259835,
+      "sha256": "f736033914d56362f0486bdb363ee54d7db512a681e7d261a2713eb1d7319d81"
+    },
+    "outputs/cleanup_20261223/deletion_receipt.json": {
+      "bytes": 48203,
+      "sha256": "187015cf9aa8de6c88da25e94218ee779183bbbf533f58ba005774e89f2e5fb6"
+    },
+    "outputs/cleanup_20261223/deletion_receipt.part1.json": {
+      "bytes": 90778,
+      "sha256": "1a26dd8b148244f06bd51b730ed6e3e21940cf9671511ffc602b2db5b49d50bc"
+    },
+    "outputs/cleanup_20261223/plan.json": {
+      "bytes": 90777,
+      "sha256": "56a18a64c9c28489c7c9f486167833a3c2113de4cc87e47d20de670ced2adb5c"
+    },
+    "outputs/map_build_20261223/full_advanced_audit.log": {
+      "bytes": 989,
+      "sha256": "f6bef4900cfe4658e438630575d34e92b42a5eb9a7e8dcb3f080ff7123c639de"
+    },
+    "outputs/map_build_20261223/full_core_audit.log": {
+      "bytes": 563,
+      "sha256": "50283d4409c67eba2a4d7e5ff27438faf0a49011f2f7a1836bb6a689f2152fc0"
+    },
+    "outputs/map_build_20261223/http_inference.log": {
+      "bytes": 14230,
+      "sha256": "b31cfc33b26b39c105ced2373769f69c4b6a990424102766229bf859291bfaea"
+    },
+    "outputs/map_build_20261223/http_legacy_review.log": {
+      "bytes": 1567,
+      "sha256": "959bdcb1d084759f45c64f708a0400184c81e4c1e1a901568b5482ba88482819"
+    },
+    "outputs/map_build_20261223/inference_checks.json": {
+      "bytes": 582,
+      "sha256": "430056169a87a5b68e7a0afbddc35186b70a8614ededcaef1313c0c30dbabc4a"
+    },
+    "outputs/map_build_20261223/before/app.js": {
+      "bytes": 26299,
+      "sha256": "ea11446ac6a73313aed093dc83834279be82fd3060414a70165cc033d6a7fc23"
+    },
+    "outputs/map_build_20261223/before/forecaster.py": {
+      "bytes": 5210,
+      "sha256": "1d068ff92384ca363fb5b46ea0f4be099241e17b158cac1ed049223eeea54f11"
+    },
+    "outputs/map_build_20261223/before/index.html": {
+      "bytes": 3006,
+      "sha256": "e081b3242fe9a1db46a02eab13018fa5941c0913a8bf0687c124091304cc6624"
+    },
+    "outputs/map_build_20261223/before/server.py": {
+      "bytes": 4991,
+      "sha256": "8a97ef6ba44c53c137ba640a789a2454f40265fdfc283d7f21f38706c7ce2400"
+    },
+    "runtime/__pycache__/map_worker.cpython-314.pyc": {
+      "bytes": 4807,
+      "sha256": "9ddaf8fd1f3b3901445c69a0f7d82d2f4e5d9460e3c847d0857f0013e85eadfc"
+    },
+    "scripts/prepare_map_feasibility.py": {
+      "bytes": 3677,
+      "sha256": "172acdbe244f38260cf7b81bceb585c7215efef1bd991116b6465d57195af65e"
+    },
+    "taxi_overview_work/build_assignment.py": {
+      "bytes": 29945,
+      "sha256": "c48e4fdb65c6c5944f5b8914ac745dd011fe6cc4d81ecb7187fb1c09bb5645a1"
+    },
+    "taxi_overview_work/build_overview.py": {
+      "bytes": 40289,
+      "sha256": "5cfbc749fa939ce1980803a13783a3d72d2e4dec4d0ac8083c4a8156c0a12584"
+    },
+    "taxi_overview_work/build_overview_updated.py": {
+      "bytes": 44311,
+      "sha256": "d61ec3006f78cdbda24c1d6ffcd0be42bcdb3cfd5b2e38c13fd892c5e823676d"
+    },
+    "taxi_overview_work/library_file_transfer.py": {
+      "bytes": 22263,
+      "sha256": "833c58a23fa7d456cd89e27a1bb2c39e9e9db8de5404b6daa9e362d448524f3a"
+    },
+    "taxi_overview_work/update_overview.py": {
+      "bytes": 13546,
+      "sha256": "4c587901049cfa3add152a13fc87fa47e178fe2aeceeb06b298eba377d64196e"
+    },
+    "taxi_overview_work/upload_updated/library_file_transfer.py": {
+      "bytes": 22299,
+      "sha256": "cfdad6bce327fe41170d90acfd39a3a72705831ef44d36975a0cb80db4902470"
+    },
+    "taxi_overview_work/upload_updated/library_hosted_apps.py": {
+      "bytes": 15996,
+      "sha256": "afb77200b1b7b1608dfda6722ab209ed8d74000c677205f966b4ad59ad6f8c4c"
+    },
+    "taxi_overview_work/upload_updated/library_upload.py": {
+      "bytes": 45886,
+      "sha256": "d2f7355c84addd5cc4da971afd457ea8731235ef8f3d349baeb5da52c19f32ed"
+    },
+    "taxi_overview_work/upload_updated/__pycache__/library_file_transfer.cpython-314.pyc": {
+      "bytes": 36324,
+      "sha256": "21da3c8ba9d3461924d6c581d53e09228418cc392c11b7eed13f513a7cd5bfed"
+    },
+    "taxi_overview_work/upload_updated/__pycache__/library_hosted_apps.cpython-314.pyc": {
+      "bytes": 24023,
+      "sha256": "78290fabdd49dcbf7c1057faca68bd2b55cac22f4d38bd2632d366d38da2e6ca"
+    },
+    "web/__pycache__/map_api.cpython-314.pyc": {
+      "bytes": 15492,
+      "sha256": "0ebe37a2179f6a41c738c4f57203c9fe56b32c75775f9758b3cb2e5d4dd712f4"
+    },
+    "web/__pycache__/map_protocol.cpython-314.pyc": {
+      "bytes": 15990,
+      "sha256": "dcec0c19f0adb8642c721c070d9ee1319c8150510b0a112e1ff6931d5a35f649"
+    },
+    "web/__pycache__/server.cpython-314.pyc": {
+      "bytes": 11809,
+      "sha256": "7f941ce909e43c18268cdcb6041b60cf82fe70f4f0786fc5b991093fe549e6a8"
+    },
+    "outputs/map_cache/09cd9d032c5ebce6907c133b8bb2bf2b9374a276fe70ef444284c4ac6a97a4d6.json": {
+      "bytes": 33530,
+      "sha256": "29a6f307260e55892a45d3f34f1c16aeb157d406d20d0309872c4383d9c1a07e"
+    },
+    "outputs/map_cache/33afbe651de8824278c56c02c1298f77ba3ec95dd144d328fc247b7519b23fb3.json": {
+      "bytes": 33814,
+      "sha256": "79cc71f040f0e259505dc95131ca596bcd75ba33af0811ced5df4d21f97d9730"
+    },
+    "outputs/map_cache/491af2daa5ec8c3f39a5ad1633de06144994acccbb488e758bc7a7bf31362ca0.json": {
+      "bytes": 32786,
+      "sha256": "faa3f1602b595d16e7ba77dc93babce3a2200f6fbdbf31ba47ff847874ebe29a"
+    },
+    "outputs/map_cache/566467e9338d33ad89cde7f9f8d8ccf8625fcc0d9594f2b116e151be8d93f4ce.json": {
+      "bytes": 33182,
+      "sha256": "4bd14c49e075e1a0481bb10c56c99998c7e3271a8995067de5d186d323150480"
+    },
+    "outputs/map_cache/5a6ecb4d89d710eb918c358c3f765be64bf39fad6784e882896c2edb152507fe.json": {
+      "bytes": 33184,
+      "sha256": "beea5291426bb4e158d049d6c27bdedb21d611d4a3d33dc8a40295a2866c2828"
+    },
+    "outputs/map_cache/6f9caf6f2224be6ddc69a8bdfc77addd08a3399f3f9766c3b994982e34faf783.json": {
+      "bytes": 33815,
+      "sha256": "d6832843024ef9abbeee0b8e175a8538df1946d1f1020ee81dbe7a6260716bea"
+    },
+    "outputs/map_cache/7589965e7c1810974754a202e7a14a8d3157e668ace1a7d2cfc457705e105e21.json": {
+      "bytes": 33183,
+      "sha256": "311d4a8654b7393a4080760f9a49bf881fe5c9464ba47fe94a187fc1459778ad"
+    },
+    "outputs/map_runtime/worker.log": {
+      "bytes": 3237,
+      "sha256": "4b36f084edd0fcbcd6c640610faff1be7b4f153bf3bb6977d2fd03857e61f992"
+    },
+    "web/map_resources/feasibility.json": {
+      "bytes": 1153,
+      "sha256": "4577d7665d4ae38645cd09f03c9e736a4161417bf5fe368758b71eb32bb46760"
+    },
+    "web/map_resources/selected_zones_candidate.geojson": {
+      "bytes": 197656,
+      "sha256": "40d7bead76877cdd5424d98739e9ca3a61d770584a6ba65692da479b36328205"
+    },
+    "web/map_resources/zone_coverage_preview.png": {
+      "bytes": 137325,
+      "sha256": "34c0e4841d18e2ae6db4c5b8f212c28a153ab9283edb24ed05e578da4bed190e"
+    }
+  },
+  "removed": [
+    "outputs/audit_20261223",
+    "outputs/chronos3_mini_experiment.zip",
+    "outputs/cleanup_20261223",
+    "outputs/map_build_20261223",
+    "runtime/__pycache__",
+    "scripts/prepare_map_feasibility.py",
+    "taxi_overview_work/build_assignment.py",
+    "taxi_overview_work/build_overview.py",
+    "taxi_overview_work/build_overview_updated.py",
+    "taxi_overview_work/library_file_transfer.py",
+    "taxi_overview_work/update_overview.py",
+    "taxi_overview_work/upload_updated",
+    "web/__pycache__",
+    "outputs/map_cache/09cd9d032c5ebce6907c133b8bb2bf2b9374a276fe70ef444284c4ac6a97a4d6.json",
+    "outputs/map_cache/33afbe651de8824278c56c02c1298f77ba3ec95dd144d328fc247b7519b23fb3.json",
+    "outputs/map_cache/491af2daa5ec8c3f39a5ad1633de06144994acccbb488e758bc7a7bf31362ca0.json",
+    "outputs/map_cache/566467e9338d33ad89cde7f9f8d8ccf8625fcc0d9594f2b116e151be8d93f4ce.json",
+    "outputs/map_cache/5a6ecb4d89d710eb918c358c3f765be64bf39fad6784e882896c2edb152507fe.json",
+    "outputs/map_cache/6f9caf6f2224be6ddc69a8bdfc77addd08a3399f3f9766c3b994982e34faf783.json",
+    "outputs/map_cache/7589965e7c1810974754a202e7a14a8d3157e668ace1a7d2cfc457705e105e21.json",
+    "outputs/map_runtime/worker.log",
+    "web/map_resources/feasibility.json",
+    "web/map_resources/selected_zones_candidate.geojson",
+    "web/map_resources/zone_coverage_preview.png"
+  ],
+  "skipped": [],
+  "files_removed": 51,
+  "bytes_removed": 1641254,
+  "MiB_removed": 1.565,
+  "verification": {
+    "web_backend_tests": 18,
+    "node_component_checks": 288,
+    "http_assets": 13,
+    "RF_api_scopes": 4,
+    "original_protected_files_unchanged": 592,
+    "runtime_checkpoint_hashes": "PASS",
+    "browser_source_receipt_still_current": true
+  }
+}

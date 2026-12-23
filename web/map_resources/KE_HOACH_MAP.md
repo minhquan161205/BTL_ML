@@ -13,8 +13,8 @@
 | Xem lại |Chế độ riêng đọc predictions đã chốt, có actual để đối chiếu |
 | Trực quan |Bố cục theo ảnh mẫu: vùng vàng–cam, popup navy, chi tiết/dự báo-thực tế, đồ thị theo ngày, xếp hạng, zoom/pan/fit, CSV |
 | Kiểm tra |Unit/component/HTTP; suy luận thật cả hai dịch vụ và cache; xem inference_verification.json |
-| Còn giới hạn |Chưa browser QA qua MCP Playwright; chưa đối chiếu ZIP gốc/topology; không có dữ liệu taxi trực tiếp |
+| Còn giới hạn |Đã browser QA qua CUA được người dùng cho phép; chưa đối chiếu ZIP gốc/topology; không có dữ liệu taxi trực tiếp |
 
-Nguồn hình học và SHA tại manifest.json. city_zones.geojson chứa263 feature nhưng260 ID khác nhau (một số ID lặp ở nền);20 vùng dự báo đều khớp duy nhất. selected_zones_candidate.geojson và preview là tài nguyên khảo sát ban đầu, không được dùng để hiển thị giá trị dự báo giả.
+Nguồn hình học và SHA tại manifest.json. city_zones.geojson chứa263 feature nhưng260 ID khác nhau (một số ID lặp ở nền);20 vùng dự báo đều khớp duy nhất. Bộ khảo sát20 vùng/preview ban đầu đã dọn; web dùng trực tiếp city_zones.geojson.
 
 API: GET /map/meta, /map/geometry, /map/day?service=…&date=…&horizon=…, /map/saved?service=…&origin=…; POST /map/forecast JSON; GET /map/jobs/{id}. Job giới hạn hàng chờ, cache theo dữ liệu/mô hình/origin, thiếu hoặc trùng giờ/vùng bị từ chối. Mô hình đã chốt và các kết quả đánh giá không thay đổi.

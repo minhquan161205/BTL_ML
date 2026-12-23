@@ -38,7 +38,7 @@ node web/test_upgrades.cjs
 
 Lượt rà soát hiện tại dùng Python, component Node và HTTP thật; chưa kiểm thử layout/accessibility bằng trình duyệt thật. test_browser.cjs là bộ test tùy chọn có sẵn, không phải bằng chứng đã chạy trên bản web hiện tại. Những tuyên bố Edge/responsive của bản bàn giao cũ không thay thế kiểm tra bản mới.
 
-Git hiện cho phép web, không cần git add -f. Kiểm tra bằng scripts/check_push_results.py. Tài liệu cũ giữ trong outputs/audit_20261223/before_fixes.
+Git hiện cho phép web, không cần git add -f. Kiểm tra bằng scripts/check_push_results.py. Các bản sao tài liệu trước sửa đã dọn; giữ báo cáo kiểm tra cuối tại scripts/Ket_qua_kiem_tra_toan_bo_20261223.
 
 ## Cập nhật sau tinh gọn
 
