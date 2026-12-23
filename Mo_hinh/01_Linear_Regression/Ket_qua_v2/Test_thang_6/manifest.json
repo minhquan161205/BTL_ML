@@ -1,0 +1,66 @@
+{
+  "status": "completed",
+  "run_id": "20261223T053030Z_bb00e2ab",
+  "model_name": "linear_regression_v2",
+  "feature_group": "F2",
+  "test_evaluated": true,
+  "fit_period": "2023-01..2023-04",
+  "refit": false,
+  "scored_month": 6,
+  "baseline": "lag_168",
+  "validation_matches": true,
+  "validation_checks": {
+    "yellow": {
+      "validation_MAE": 20.13475650777025,
+      "expected_MAE": 20.1348,
+      "matches": true
+    },
+    "green": {
+      "validation_MAE": 1.7801253589617887,
+      "expected_MAE": 1.7801,
+      "matches": true
+    }
+  },
+  "params": {
+    "yellow": {
+      "interaction_mode": "compact",
+      "drop_dow_hour": false,
+      "drop_zone_dow": false,
+      "slim_ts": true,
+      "hol_temp": true,
+      "n_knots": 4,
+      "knots": "quantile",
+      "poly_core_deg": 2,
+      "target_power": 0.5,
+      "irls_mode": "pseudo_huber",
+      "irls_steps": 3,
+      "huber_delta": 1.0
+    },
+    "green": {
+      "interaction_mode": "compact",
+      "drop_dow_hour": true,
+      "drop_zone_dow": true,
+      "slim_ts": true,
+      "hol_temp": true,
+      "n_knots": 4,
+      "knots": "quantile",
+      "poly_core_deg": 0,
+      "target_power": 0.6,
+      "irls_mode": "pseudo_huber",
+      "irls_steps": 3,
+      "huber_delta": 0.75
+    }
+  },
+  "input_sha256": {
+    "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/Ket_qua_v2/feature_schema_v2.json": "bc4ddcb9009ce3a2cb90447adddba866e985796bd4299465809e700a939bf092",
+    "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/Ket_qua_v2/Yellow/01_Train/yellow_train.parquet": "3de441b4e55c0cf5498b516f86eb958267ac4468b3b4aa0a10d7e1e34f5faada",
+    "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/Ket_qua_v2/Yellow/02_Validation/yellow_validation.parquet": "1009650a21f9873eae22d2f968ad24811abd2b4a682db4f2b5248b3c896996a6",
+    "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/Ket_qua_v2/Yellow/03_Test/yellow_test.parquet": "cd09c86c85609341d4182c0f445a9d295a767fb70bd24206be83f0b9eed17b1c",
+    "Mo_hinh/01_Linear_Regression/Ket_qua_v2/Yellow/20261223T053030Z_bb00e2ab/pipeline.joblib": "2132823764a1f5fd5381326c19a76603dba13c6b4f4d1c9b92527ab2f4153db6",
+    "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/Ket_qua_v2/Green/01_Train/green_train.parquet": "1d10846d9c17b4066535d8cd12a0d4b35ed17bc410f0c1749b9a3078a3472e0e",
+    "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/Ket_qua_v2/Green/02_Validation/green_validation.parquet": "6d208869a6dce15912c66dfbe881aaedfb3c068d06a2b510816798ed38f2e86b",
+    "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/Ket_qua_v2/Green/03_Test/green_test.parquet": "2df5769304c3db3546adb7a14fff6ef6b8d0d39a04a2652a08948ea173d1791e",
+    "Mo_hinh/01_Linear_Regression/Ket_qua_v2/Green/20261223T053030Z_bb00e2ab/pipeline.joblib": "b59c6022515c7415eaa36db2bab7b701fc434268df0d38b2cb7d62fc83b47ef3"
+  },
+  "finished_utc": "2026-12-23T05:30:46.470109+00:00"
+}

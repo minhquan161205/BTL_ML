@@ -1,0 +1,17 @@
+{
+  "params": {
+    "interaction_mode": "compact",
+    "drop_dow_hour": true,
+    "drop_zone_dow": true,
+    "slim_ts": true,
+    "hol_temp": true,
+    "n_knots": 4,
+    "knots": "quantile",
+    "poly_core_deg": 0,
+    "target_power": 0.6,
+    "irls_mode": "pseudo_huber",
+    "irls_steps": 3,
+    "huber_delta": 0.75
+  },
+  "source": "frozen_20261216_cv"
+}
