@@ -1,0 +1,2 @@
+# The per-zone manifest checks the original script byte for byte.
+report_by_zone.py text eol=lf

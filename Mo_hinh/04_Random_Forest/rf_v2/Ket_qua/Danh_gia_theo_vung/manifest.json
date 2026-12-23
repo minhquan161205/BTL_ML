@@ -1,0 +1,19 @@
+{
+  "run_id": "20261214T104804Z_3d7f77ea",
+  "purpose": "descriptive only; no fit, selection or test tuning",
+  "undefined_metrics": "NaN for constant-target R2 or zero-total WAPE",
+  "source_sha256": {
+    "Mo_hinh/04_Random_Forest/rf_v2/Ket_qua/Yellow/20261214T104804Z_3d7f77ea/validation_predictions.parquet": "007c72307c325c8e25b86f567c79459437a5a7f6c994dd9f2631be7b97955166",
+    "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/Ket_qua/Yellow/02_Validation/yellow_validation.parquet": "ac39eb6c8eb42bd4f2a4320795c518f2a9b416ed7da7338792757356706ac927",
+    "Mo_hinh/04_Random_Forest/rf_v2/Ket_qua/Test_thang_6/yellow_test.parquet": "26824b5133a971ef4af0b5facc4bd6302a5b07d375cf1108bf11c1a788294905",
+    "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/Ket_qua/Yellow/03_Test/yellow_test.parquet": "ca620af182575b050b5b0fb03b835f03af84b1923e0a7b7f2522c50bfb48e5d3",
+    "Mo_hinh/04_Random_Forest/rf_v2/Ket_qua/Green/20261214T104804Z_3d7f77ea/validation_predictions.parquet": "2a8f5c128458f38bf548d91f940ba5d430405173c99cc26304096f8af9f65c18",
+    "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/Ket_qua/Green/02_Validation/green_validation.parquet": "b650f5b2bfec100539d65efba2bdeb5498ed80205717ccf36d52e32d54b13d78",
+    "Mo_hinh/04_Random_Forest/rf_v2/Ket_qua/Test_thang_6/green_test.parquet": "880221117f0192bb9ffa259c92fbd9dc3330261fe9385f6ed5635d9e9524c7f1",
+    "Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/Ket_qua/Green/03_Test/green_test.parquet": "e5d15f43e4f5fcef778154b2d2b6c9f17b6d587e4bbe546bef0480382ee2318e"
+  },
+  "code_sha256": {
+    "Mo_hinh/04_Random_Forest/rf_v2/report_by_zone.py": "cb2d8cd0f3516f01a49fae1168c4c8b13eda3baae291496ef03d321344b58573",
+    "Chuan_bi_chung/06_Baseline_va_danh_gia/evaluation.py": "a25e5629cdbab3bfffce9806ecd500bb82366433a706ea946f1fbb9f6cade68d"
+  }
+}

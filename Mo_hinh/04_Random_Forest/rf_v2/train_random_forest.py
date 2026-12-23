@@ -1,5 +1,6 @@
 """Random Forest cho panel F1 từng giờ, dùng quy trình CV và chấm điểm chung."""
 from pathlib import Path
+import argparse
 from importlib import import_module
 import sys
 
@@ -171,7 +172,18 @@ PARAM_GRID = [
 SMOKE_GRID = {'model__n_estimators': [5], 'model__min_samples_leaf': [30]}
 
 
+def parse_args(argv=None):
+    """Kiểm tra giao diện riêng RF V2 trước khi tạo thư mục hoặc đọc dữ liệu."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--service', choices=['yellow', 'green', 'both'], default='both')
+    parser.add_argument('--feature-group', choices=['F1'], default='F1',
+                        help='RF V2 cần đủ lịch sử và chín cột F1.')
+    parser.add_argument('--smoke', action='store_true', help='Chạy thử cấu hình nhỏ.')
+    return parser.parse_args(argv)
+
+
 if __name__ == '__main__':
+    parse_args()
     # Dùng tên module đầy đủ để joblib.load hoạt động từ thư mục gốc,
     # không lưu tham chiếu đến __main__ của tiến trình huấn luyện.
     root = HERE.parents[2]

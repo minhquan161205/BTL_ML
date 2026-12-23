@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f8">
+  <meta name="description" content="Đối chiếu lượt đón Yellow Taxi và Green Taxi với dự báo theo vùng và giờ tại New York trong tháng 5 và 6/2023.">
+  <title>TaxiScope | Dự báo nhu cầu taxi</title>
+  <link rel="icon" href="/taxi.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/dispatch.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Đến nội dung</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="/" translate="no">
+        <img src="/taxi.svg" alt="" width="38" height="38">TaxiScope
+      </a>
+      <nav aria-label="Phân tích">
+        <a id="overview" href="?view=overview"><span data-icon="grid"></span>Tổng quan</a>
+        <a id="compare" href="?view=compare"><span data-icon="bars"></span>So sánh</a>
+        <a id="plan" href="?view=plan"><span data-icon="taxi"></span>Điều phối</a>
+        <a id="records" href="?view=records"><span data-icon="table"></span>Bảng dữ liệu</a>
+      </nav>
+      <button type="button" id="source"><span data-icon="database"></span>Nguồn dữ liệu</button>
+    </div>
+  </header>
+  <main class="wrap" id="main" tabindex="-1">
+    <div class="heading">
+      <div>
+        <h1>Dự báo nhu cầu taxi</h1>
+        <p class="subtitle"><span data-icon="clock"></span><span>Giờ New York (UTC−4)</span><span class="separator"></span><span>Dự báo trước 1 giờ trên dữ liệu lịch sử</span></p>
+      </div>
+      <button type="button" id="export" class="primary" disabled><span data-icon="download"></span>Xuất CSV</button>
+    </div>
+    <noscript>Bật JavaScript và mở trang qua máy chủ Python để đọc các kết quả đã lưu tháng 5 và 6/2023.</noscript>
+    <div id="filters" role="group" aria-label="Bộ lọc"></div>
+    <div id="live" role="status" aria-atomic="true" class="sr"></div>
+    <div id="content"></div>
+    <footer>NYC TLC Trip Record Data <span>/</span> BTL_ML <span>/</span> Kết quả lưu sẵn, không cập nhật trực tiếp</footer>
+  </main>
+  <dialog id="modal" aria-labelledby="modalTitle">
+    <div class="row"><h2 id="modalTitle"></h2><button type="button" id="close" aria-label="Đóng"><span data-icon="close"></span></button></div>
+    <div id="details"></div>
+  </dialog>
+</body>
+</html>

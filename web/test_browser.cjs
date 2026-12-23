@@ -1,0 +1,256 @@
+// Optional. Uses an existing Playwright installation and browser, never installs either.
+const assert = require("node:assert/strict");
+const { chromium } = require("playwright");
+const { readFile } = require("node:fs/promises");
+
+async function main() {
+  const browser = await chromium.launch({channel:process.env.BROWSER_CHANNEL || "msedge"});
+  try {
+    const page = await browser.newPage({viewport:{width:1440,height:950},reducedMotion:"reduce"});
+    const errors = [];
+    page.on("pageerror", e=>errors.push(e.message));
+    const base = "http://127.0.0.1:"+(process.env.PORT || "8765");
+    const click = id=>page.click("#"+id);
+    const select = (id,v)=>page.selectOption("#"+id,String(v));
+    const wait = selector=>page.waitForSelector(selector,{timeout:30000});
+    const text = selector=>page.locator(selector).innerText();
+    const exportRows = async ()=>{
+      const [download] = await Promise.all([page.waitForEvent("download"),click("export")]);
+      return (await readFile(await download.path(),"utf8")).trim().split("\r\n");
+    };
+    for(const path of ["/api/yellow/7","/api/blue/5","/server.py","/.git/config"]){
+      assert.equal((await page.request.get(base+path)).status(),404);
+    }
+    await page.goto(base);
+    await wait("#plot");
+    assert.equal(await text(".stat:first-child strong"),"44.264");
+    assert.equal(await page.locator(".matrix td").count(),240);
+    await page.keyboard.press("Tab");
+    assert.equal(await page.evaluate(()=>document.activeElement.className),"skip");
+    assert.equal((await exportRows()).length,241);
+    await page.focus("#plot");
+    await page.keyboard.press("End");
+    assert.match(await text("#tip"),/23:00/);
+    await page.keyboard.press("ArrowLeft");
+    assert.match(await text("#tip"),/22:00/);
+    await page.keyboard.press("Escape");
+    assert.equal(await page.isVisible("#tip"),false);
+    await click("mae");
+    assert.equal(await page.locator(".graph polyline").count(),1);
+    await click("toggleBase");
+    assert.equal(await page.locator(".graph polyline.baseline").count(),1);
+    await click("toggleBase");
+    await click("source");
+    assert.match(await text("#details"),/Test_thang_6/);
+    await page.keyboard.press("Escape");
+    assert.equal(await page.evaluate(()=>document.activeElement.id),"source");
+    await select("heat","bias");
+    assert.equal(await page.locator(".matrix td[class^='d']").count(),240);
+    await select("heat","pred");
+    await select("rank","wape");
+    assert.match(await text(".ranking ol li:first-child strong"),/%$/);
+    await select("rank","mae");
+    await click("all");
+    assert.equal(await page.locator("dialog li").count(),10);
+    await click("rank-10-132");
+    assert.equal(await page.inputValue("#zone"),"132");
+    assert.equal(await page.locator(".matrix td").count(),24);
+    await click("fullMonth");
+    assert.equal((await exportRows()).length,721);
+    await select("zone",0);
+    assert.equal(await text(".stat:nth-child(3) strong"),"19,75");
+    assert.match(await text(".stat:nth-child(3) .meta"),/41,96%/);
+    assert.match(await text(".stat:nth-child(3) .meta"),/11,07%/);
+    await click("compare");
+    await wait(".scores");
+    const scores=async()=> {
+      const [header,...rows]=await exportRows();
+      const keys=header.split(",");
+      return rows.map(line=>Object.fromEntries(line.split(",").map((v,i)=>[keys[i],v])));
+    };
+    assert.equal(await page.locator(".scores tbody tr").count(),1);
+    assert.equal(await text(".scores tbody th"),"Random Forest V2 – F1");
+    assert.equal(await page.locator(".breakdown tbody tr").count(),10);
+    await click("info-score");
+    assert.match(await text("#details"),/WAPE/);
+    await page.keyboard.press("Escape");
+    const yellowScores=await scores();
+    assert.equal(yellowScores.length,11);
+    assert.equal(yellowScores[0].samples,"7200");
+    assert.ok(Math.abs(+yellowScores[0].R2-.9470655103914214)<1e-10);
+    assert.ok(Math.abs(+yellowScores[0].WAPE_pct-11.070083126249035)<1e-10);
+    assert.equal(yellowScores[1].zone_id,"132");
+    assert.ok(Math.abs(+yellowScores[1].MAE-30.907544293229442)<1e-10);
+    await page.focus("#drill-132");
+    await page.keyboard.press("Enter");
+    await wait("#back-zones");
+    assert.equal(await page.locator(".breakdown tbody tr").count(),24);
+    await select("day",2);
+    const hourly=await scores();
+    assert.equal(hourly.length,25);
+    assert.equal(hourly[19].hour_ny,"18");
+    assert.equal(hourly[19].actual,"206");
+    assert.equal(hourly[19].R2,"");
+    await click("back-zones");
+    assert.equal(await page.inputValue("#zone"),"0");
+    await select("day",0);
+    await select("service","green");
+    await wait(".scores");
+    assert.ok(Math.abs(+(await scores())[0].R2-.889667687206907)<1e-10);
+    await select("month",5);
+    await wait(".scores");
+    assert.equal((await scores())[0].samples,"7440");
+    await click("overview");
+    await wait("#plot");
+    await select("month",6);
+    await wait("#plot");
+    assert.equal(await text(".stat:nth-child(3) strong"),"1,74");
+    await select("month",5);
+    await wait("#plot");
+    assert.equal(await page.locator("#model").count(),0);
+    assert.equal(await text(".modelLabel"),"Random Forest V2 – F1");
+    const scopeResponse=await (await page.request.get(base+"/api/green/5")).json();
+    assert.deepEqual(Object.keys(scopeResponse.predictions),["rf"]);
+    assert.equal(scopeResponse.baseline.length,scopeResponse.actual.length);
+    await click("records");
+    await wait(".report");
+    await select("recFilter","under");
+    assert.ok((await page.locator("tbody tr").count())>0);
+    await select("recFilter","all");
+    await click("next");
+    assert.match(await text(".pager"),/2 \/ 310/);
+    await select("sort","error");
+    assert.equal(await page.locator("tbody tr").count(),24);
+    const csv=await exportRows();
+    assert.equal(csv.length,7441);
+    assert.ok(csv.some(r=>r.includes("assumed_zero_source_complete")));
+    const diff=csv.slice(1).map(r=>Number(r.split(",").at(-1)));
+    assert.ok(diff.every((n,i)=>!i || diff[i-1]>=n));
+    await page.reload();
+    await wait(".report");
+    assert.equal(await page.inputValue("#sort"),"error");
+    await click("overview");
+    await wait("#plot");
+    await click("reset");
+    await wait("#plot");
+    await click("plan");
+    await wait("#summaryPlan");
+    assert.equal(await page.locator(".shiftBars .hourBar").count(),24);
+    assert.match(await text("#summaryPlan"),/Thiếu 47 xe/);
+    await page.fill("#buffer","10");
+    assert.match(await text("#summaryPlan"),/\+10%/);
+    await page.fill("#buffer","0");
+    assert.match(await text("#summaryPlan"),/Thiếu 47 xe/);
+    assert.equal(await page.locator(".allocation tbody tr").count(),10);
+    const initial=await exportRows();
+    assert.equal(initial.length,11);
+    await click("reveal");
+    assert.match(await text("#checkPlan"),/3\.785/);
+    assert.deepEqual(await exportRows(),initial);
+    await page.fill("#cars-161","25");
+    assert.match(await text("#move-161"),/8/);
+    assert.ok((await page.locator(".transferList li").count())>0);
+    await page.fill("#available","24");
+    assert.equal(await page.isDisabled("#export"),true);
+    assert.match(await text("#planError"),/vượt/);
+    await click("clearCars");
+    await page.fill("#capacity","0");
+    assert.equal(await page.isDisabled("#export"),true);
+    await page.fill("#capacity","2");
+    for(const available of [0,1,49,166,167,200]){
+      await page.fill("#available",String(available));
+      const csvPlan=(await exportRows()).slice(1).map(row=>row.split(","));
+      assert.equal(csvPlan.reduce((sum,row)=>sum+Number(row[14]),0)+Number(csvPlan[0][10]),available);
+      assert.ok(csvPlan.every(r=>Number.isInteger(+r[14]) && +r[14]>=0 && +r[14]<=+r[12]));
+    }
+    await select("hour",12);
+    assert.match(await text("#planTitle"),/12:00/);
+    await click("upload");
+    assert.equal(await page.isDisabled("#export"),true);
+    await click("useSample");
+    await wait("#planTitle");
+    assert.match(await text("#planTitle"),/18:00 ngày 29\/06\/2023/);
+    assert.match(await text("#importStatus"),/CSV mẫu/);
+    const example=await exportRows();
+    const june=await (await page.request.get(base+"/api/yellow/6")).json();
+    assert.equal(example.length,11);
+    for(const line of example.slice(1)){
+      const row=line.split(",");
+      assert.equal(row[3],"Random Forest V2 – F1");
+      const index=(28*24+18)*10+june.zones.indexOf(+row[4]);
+      assert.equal(+row[6],june.predictions.rf[index]);
+    }
+    await page.click(".whatIf summary");
+    await page.fill("#wi-132","600");
+    await click("rerunWhatIf");
+    await wait("#resetWhatIf");
+    assert.match(await text("#importStatus"),/kịch bản giờ gần nhất/);
+    await click("resetWhatIf");
+    await wait("#planTitle");
+    const [sample]=await Promise.all([page.waitForEvent("download"),click("sample")]);
+    const file=await readFile(await sample.path());
+    const upload=async buffer=>{
+      await page.setInputFiles("#historyFile",{name:"input.csv",mimeType:"text/csv",buffer});
+      assert.equal(await page.isDisabled("#export"),true);
+      await click("predict");
+    };
+    await upload(file);
+    await wait("#planTitle");
+    assert.deepEqual(await exportRows(),example);
+    await upload(file.subarray(0,500));
+    await wait("#importStatus.warning");
+    assert.equal(await page.isVisible("#planTitle"),false);
+    await select("service","green");
+    await upload(file);
+    await wait("#importStatus.warning");
+    await click("useSample");
+    await wait("#planTitle");
+    assert.match((await exportRows())[1],/green,Random Forest V2 – F1/);
+    await click("archive");
+    await wait("#available");
+    await click("reset");
+    await wait("#available");
+    await click("overview");
+    await wait("#plot");
+    for(const width of [1920,1440,1280,1024,768,390,320]){
+      await page.setViewportSize({width,height:860});
+      const failures=await page.evaluate(()=>{
+        const failed=[];
+        for(const e of document.querySelectorAll("button,select,a")){
+          if(!e.getAttribute("aria-label") && !e.innerText.trim())failed.push(e.id);
+        }
+        if(document.documentElement.scrollWidth>innerWidth)failed.push("overflow");
+        const scroll=document.querySelector(".scroll");
+        scroll.scrollLeft=scroll.scrollWidth;
+        const last=document.querySelector(".matrix td:last-child").getBoundingClientRect();
+        if(last.right>scroll.getBoundingClientRect().right+1)failed.push("hour 23");
+        return failed;
+      });
+      assert.deepEqual(failures,[],String(width)+": "+failures.join(","));
+    }
+    await page.setViewportSize({width:1280,height:800});
+    await click("compare");
+    await wait(".scores");
+    for(const mode of ["missing","empty","network","partial"]){
+      await page.route("**/api/**",async route=>{
+        if(mode==="network")return route.abort();
+        if(mode==="empty")return route.fulfill({json:{actual:[]}});
+        if(mode==="missing")return route.fulfill({status:422,json:{error:"Thiếu tệp"}});
+        const json=await (await route.fetch()).json();
+        delete json.predictions.rf;
+        return route.fulfill({json});
+      });
+      await page.reload();
+      await wait(".empty");
+      assert.equal(await page.isDisabled("#export"),true);
+      await page.unroute("**/api/**");
+      await click("retry");
+      await wait(".scores");
+    }
+    assert.deepEqual(errors,[]);
+    console.log("PASS: RF comparison, routes, filters, plots, keyboard, dialogs, CSV, history, 7 widths and 4 failures");
+  } finally {
+    await browser.close();
+  }
+}
+main().catch(error=>{console.error(error); process.exitCode=1;});
