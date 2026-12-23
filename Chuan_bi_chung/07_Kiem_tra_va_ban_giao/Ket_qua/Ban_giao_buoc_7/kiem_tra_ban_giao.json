@@ -1,0 +1,151 @@
+{
+  "status": "passed",
+  "started_utc": "2026-12-20T07:15:14.101033+00:00",
+  "models": [
+    {
+      "folder": "02_Ridge_Regression",
+      "status": "passed",
+      "mode": "temporary CV",
+      "services": [
+        "yellow",
+        "green"
+      ],
+      "groups": [
+        "F1",
+        "F2"
+      ],
+      "representations": [
+        "base",
+        "interaction"
+      ]
+    },
+    {
+      "folder": "01_Linear_Regression",
+      "status": "passed",
+      "services": [
+        {
+          "service": "green",
+          "feature_group": "F0",
+          "manifest": "Mo_hinh\\01_Linear_Regression\\Thu_chay\\Green\\20261220T071534Z_649cbaa4\\run_manifest.json"
+        },
+        {
+          "service": "green",
+          "feature_group": "F_lag",
+          "manifest": "Mo_hinh\\01_Linear_Regression\\Thu_chay\\Green\\20261220T071542Z_4a097c4d\\run_manifest.json"
+        },
+        {
+          "service": "green",
+          "feature_group": "F1",
+          "manifest": "Mo_hinh\\01_Linear_Regression\\Thu_chay\\Green\\20261220T071551Z_638cefe4\\run_manifest.json"
+        },
+        {
+          "service": "yellow",
+          "feature_group": "F0",
+          "manifest": "Mo_hinh\\01_Linear_Regression\\Thu_chay\\Yellow\\20261220T071534Z_649cbaa4\\run_manifest.json"
+        },
+        {
+          "service": "yellow",
+          "feature_group": "F_lag",
+          "manifest": "Mo_hinh\\01_Linear_Regression\\Thu_chay\\Yellow\\20261220T071542Z_4a097c4d\\run_manifest.json"
+        },
+        {
+          "service": "yellow",
+          "feature_group": "F1",
+          "manifest": "Mo_hinh\\01_Linear_Regression\\Thu_chay\\Yellow\\20261220T071551Z_638cefe4\\run_manifest.json"
+        }
+      ]
+    },
+    {
+      "folder": "03_Decision_Tree",
+      "status": "passed",
+      "services": [
+        {
+          "service": "green",
+          "feature_group": "F0",
+          "manifest": "Mo_hinh\\03_Decision_Tree\\Thu_chay\\Green\\20261220T071602Z_c76ffdcc\\run_manifest.json"
+        },
+        {
+          "service": "green",
+          "feature_group": "F_lag",
+          "manifest": "Mo_hinh\\03_Decision_Tree\\Thu_chay\\Green\\20261220T071607Z_4980236d\\run_manifest.json"
+        },
+        {
+          "service": "green",
+          "feature_group": "F1",
+          "manifest": "Mo_hinh\\03_Decision_Tree\\Thu_chay\\Green\\20261220T071612Z_28fce8b3\\run_manifest.json"
+        },
+        {
+          "service": "yellow",
+          "feature_group": "F0",
+          "manifest": "Mo_hinh\\03_Decision_Tree\\Thu_chay\\Yellow\\20261220T071602Z_c76ffdcc\\run_manifest.json"
+        },
+        {
+          "service": "yellow",
+          "feature_group": "F_lag",
+          "manifest": "Mo_hinh\\03_Decision_Tree\\Thu_chay\\Yellow\\20261220T071607Z_4980236d\\run_manifest.json"
+        },
+        {
+          "service": "yellow",
+          "feature_group": "F1",
+          "manifest": "Mo_hinh\\03_Decision_Tree\\Thu_chay\\Yellow\\20261220T071612Z_28fce8b3\\run_manifest.json"
+        }
+      ]
+    },
+    {
+      "folder": "04_Random_Forest",
+      "status": "passed",
+      "services": [
+        {
+          "service": "green",
+          "feature_group": "F0",
+          "manifest": "Mo_hinh\\04_Random_Forest\\Thu_chay\\Green\\20261220T071619Z_47d75307\\run_manifest.json"
+        },
+        {
+          "service": "green",
+          "feature_group": "F_lag",
+          "manifest": "Mo_hinh\\04_Random_Forest\\Thu_chay\\Green\\20261220T071625Z_235382ea\\run_manifest.json"
+        },
+        {
+          "service": "green",
+          "feature_group": "F1",
+          "manifest": "Mo_hinh\\04_Random_Forest\\Thu_chay\\Green\\20261220T071631Z_ec8195a3\\run_manifest.json"
+        },
+        {
+          "service": "yellow",
+          "feature_group": "F0",
+          "manifest": "Mo_hinh\\04_Random_Forest\\Thu_chay\\Yellow\\20261220T071619Z_47d75307\\run_manifest.json"
+        },
+        {
+          "service": "yellow",
+          "feature_group": "F_lag",
+          "manifest": "Mo_hinh\\04_Random_Forest\\Thu_chay\\Yellow\\20261220T071625Z_235382ea\\run_manifest.json"
+        },
+        {
+          "service": "yellow",
+          "feature_group": "F1",
+          "manifest": "Mo_hinh\\04_Random_Forest\\Thu_chay\\Yellow\\20261220T071631Z_ec8195a3\\run_manifest.json"
+        }
+      ]
+    },
+    {
+      "folder": "04_Random_Forest/rf_v2",
+      "status": "passed",
+      "services": [
+        {
+          "service": "green",
+          "feature_group": "F1",
+          "manifest": "Mo_hinh\\04_Random_Forest\\rf_v2\\Thu_chay\\Green\\20261220T071638Z_bdd6d228\\run_manifest.json"
+        },
+        {
+          "service": "yellow",
+          "feature_group": "F1",
+          "manifest": "Mo_hinh\\04_Random_Forest\\rf_v2\\Thu_chay\\Yellow\\20261220T071638Z_bdd6d228\\run_manifest.json"
+        }
+      ]
+    }
+  ],
+  "finished_utc": "2026-12-20T07:16:44.196375+00:00",
+  "pipelines_checked": 20,
+  "test_opened": false,
+  "mode": "smoke only; not final model results"
+}

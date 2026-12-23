@@ -1,0 +1,11 @@
+test_features_ignore_unobserved_future (__main__.CausalityTests.test_features_ignore_unobserved_future) ... ok
+test_graph_ignores_validation_and_test_counts (__main__.CausalityTests.test_graph_ignores_validation_and_test_counts) ... ok
+test_horizon_boundaries (__main__.CausalityTests.test_horizon_boundaries) ... ok
+test_interval_radius_cannot_see_current_or_future_error (__main__.CausalityTests.test_interval_radius_cannot_see_current_or_future_error) ... ok
+test_meta_recent_errors_use_only_finished_hours (__main__.CausalityTests.test_meta_recent_errors_use_only_finished_hours) ... ok
+test_seasonal_baseline_alignment (__main__.CausalityTests.test_seasonal_baseline_alignment) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 9.601s
+
+OK

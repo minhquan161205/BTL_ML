@@ -1,0 +1,6 @@
+2026-12-03 21:49:57,660 | INFO | Fit AdaptiveLinearRegressor(n=5760, d_in=48, d_expanded=492, mode=basic, basis=none, p=1.00, irls=0, intercept=True) in 0.29s
+2026-12-03 21:49:58,217 | INFO | Fit AdaptiveLinearRegressor(n=12480, d_in=48, d_expanded=492, mode=basic, basis=none, p=1.00, irls=0, intercept=True) in 0.50s
+2026-12-03 21:49:59,010 | INFO | Fit AdaptiveLinearRegressor(n=19910, d_in=48, d_expanded=492, mode=basic, basis=none, p=1.00, irls=0, intercept=True) in 0.73s
+2026-12-03 21:50:00,055 | INFO | Fit AdaptiveLinearRegressor(n=27110, d_in=48, d_expanded=492, mode=basic, basis=none, p=1.00, irls=0, intercept=True) in 0.98s
+PASS linear_regression green: D:\Ki I 2025-2026\Ki I 2025-2026\Học máy\BTL\outputs\taxi-model-package-9b1eovfo\Mo_hinh\01_Linear_Regression\Thu_chay\Green\20261203T144956Z_19c38e57
+

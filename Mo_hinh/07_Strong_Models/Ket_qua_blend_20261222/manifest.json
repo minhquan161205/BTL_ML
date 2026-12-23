@@ -1,0 +1,35 @@
+{
+  "status": "completed",
+  "protocol": {
+    "candidates": 18,
+    "alternatives": [
+      "catboost",
+      "lightgbm",
+      "tabm_official",
+      "xgboost",
+      "Chronos-3 Mini",
+      "Custom_BatchEnsemble"
+    ],
+    "alternative_weights": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "fixed_member": "Random Forest V2",
+    "selection_split": "May only",
+    "same_weights_both_services": true,
+    "no_new_fit": true,
+    "selection_metric": "mean normalized MAE across both services",
+    "not_a_new_2026_architecture": true,
+    "production_replaced": false
+  },
+  "selection": {
+    "candidate": "RF_plus_Chronos-3 Mini_w0.5",
+    "alternative": "Chronos-3 Mini",
+    "alternative_weight": 0.5,
+    "forest_weight": 0.5,
+    "selected_on": "May only",
+    "normalized_MAE": 0.6665808090211284
+  },
+  "note": "June has been viewed in previous research rounds; do not claim a pristine holdout. No weights selected using June."
+}

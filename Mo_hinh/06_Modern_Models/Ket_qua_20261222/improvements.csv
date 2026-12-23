@@ -1,0 +1,9 @@
+service,split,reference,candidate,MAE_reduction_pct,RMSE_reduction_pct
+yellow,validation,lag_168,Seasonal_BatchEnsemble_MLP,37.462912965853526,38.8413018321905
+yellow,validation,Random Forest V2,Seasonal_BatchEnsemble_MLP,1.0449862063244164,1.668727292924732
+yellow,test,lag_168,Seasonal_BatchEnsemble_MLP,41.437239169285114,42.951216093104726
+yellow,test,Random Forest V2,Seasonal_BatchEnsemble_MLP,-0.8947549454465076,-0.5180657640734498
+green,validation,lag_168,Seasonal_BatchEnsemble_MLP,26.64296204504074,28.994550781414464
+green,validation,Random Forest V2,Seasonal_BatchEnsemble_MLP,-0.05486109981405196,1.1536933006569439
+green,test,lag_168,Seasonal_BatchEnsemble_MLP,29.666444408831328,35.36994379046502
+green,test,Random Forest V2,Seasonal_BatchEnsemble_MLP,-0.697545624358753,-0.6874009568968775

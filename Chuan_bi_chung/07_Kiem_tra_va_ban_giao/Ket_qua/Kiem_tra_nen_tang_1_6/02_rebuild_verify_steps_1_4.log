@@ -1,0 +1,10 @@
+Running: 02_steps_1_2
+PASS: 02_steps_1_2
+Running: 03_step_3
+PASS: 03_step_3
+Running: 04_step_4
+PASS: 04_step_4
+Running: 05_step_4_samples
+PASS: 05_step_4_samples
+PASS: full chain, raw hashes, counts, schemas, selected zones and all 86,860 feature rows.
+

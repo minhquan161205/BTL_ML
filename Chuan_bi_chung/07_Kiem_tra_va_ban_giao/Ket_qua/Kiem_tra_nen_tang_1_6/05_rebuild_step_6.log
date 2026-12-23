@@ -1,0 +1,11 @@
+service_type model_name        MAE       RMSE
+      yellow       zero 184.231720 229.385638
+      yellow      lag_1  41.357258  59.298910
+      yellow     lag_24  43.412903  67.052860
+      yellow    lag_168  30.768817  48.503046
+       green       zero   6.134140  10.517331
+       green      lag_1   2.663038   4.342881
+       green     lag_24   2.864919   5.110276
+       green    lag_168   2.436828   3.999227
+Test evaluated: False ; prediction files: 40
+

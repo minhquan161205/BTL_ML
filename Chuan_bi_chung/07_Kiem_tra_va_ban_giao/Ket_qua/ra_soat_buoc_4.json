@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "created_utc": "2026-12-02T12:38:52.366091+00:00",
+  "unit_tests_passed": 10,
+  "services": {
+    "yellow": {
+      "features_all_unchanged": true,
+      "features_ready_unchanged": true,
+      "ready_rows": 41750,
+      "excluded_rows": 1680,
+      "reason_counts": {
+        "missing_history": 1680
+      },
+      "step3_source_sha256": "581a3702a596db14e80cfc1bbb010e3095c436fc94c9259676cee7188c95d877"
+    },
+    "green": {
+      "features_all_unchanged": true,
+      "features_ready_unchanged": true,
+      "ready_rows": 41750,
+      "excluded_rows": 1680,
+      "reason_counts": {
+        "missing_history": 1680
+      },
+      "step3_source_sha256": "96a329735efa9d0d8ab030b39157882c07d2cba0c1dfd18cb0c381d1c32e87b0"
+    }
+  },
+  "feature_groups_unchanged": true,
+  "baseline": "original step 4 delivery ZIP before review"
+}

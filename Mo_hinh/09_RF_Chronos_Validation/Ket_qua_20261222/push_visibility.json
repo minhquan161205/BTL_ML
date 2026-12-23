@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "result_candidates_checked": 1170,
+  "git_eligible_files": 1175,
+  "unexpectedly_ignored": [],
+  "tracked_raw_cache_backup_paths": [],
+  "large_files": [],
+  "note": "Only current files under the repository project directories are checked. Put final results there; outputs/ and raw directories stay excluded. No files were staged or pushed."
+}

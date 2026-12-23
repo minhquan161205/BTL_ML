@@ -1,0 +1,8 @@
+test_missing_raw_observation_is_not_imputed_as_zero (__main__.RequestContractTests.test_missing_raw_observation_is_not_imputed_as_zero) ... ok
+test_repeated_requests_do_not_erase_auxiliary_history (__main__.RequestContractTests.test_repeated_requests_do_not_erase_auxiliary_history) ... ok
+test_utc_and_new_york_origin_use_same_month_ledger (__main__.RequestContractTests.test_utc_and_new_york_origin_use_same_month_ledger) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.885s
+
+OK

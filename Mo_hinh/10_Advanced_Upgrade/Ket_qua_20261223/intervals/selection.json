@@ -1,0 +1,11 @@
+{
+  "window_hours": 336,
+  "coverages": [
+    0.8,
+    0.9
+  ],
+  "criterion": "May mean proper interval score, normalized by prior168h mean, across services and coverages",
+  "June_used": false,
+  "method": "Finite-rank normalized absolute residual, per zone, strictly preceding origins; first warm-up uses OOF Feb-Apr",
+  "guarantee": "Empirical coverage only: temporal dependence and pretrained overlap preclude claiming iid finite-sample coverage guarantee."
+}

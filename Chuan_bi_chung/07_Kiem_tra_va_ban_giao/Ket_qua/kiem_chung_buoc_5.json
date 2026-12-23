@@ -1,0 +1,76 @@
+{
+  "status": "passed",
+  "created_utc": "2026-12-23T08:16:20.397103+00:00",
+  "sklearn_version": "1.8.0",
+  "separate_dataset_files": 18,
+  "services": {
+    "yellow": {
+      "train_rows": 27110,
+      "validation_rows": 7440,
+      "test_rows": 7200,
+      "main_partitions_exact_step4": true,
+      "input_hash_unchanged": true,
+      "cv": [
+        {
+          "fold": "Fold_1",
+          "train_rows": 5760,
+          "validation_rows": 6720,
+          "encoded_F1_columns": 48,
+          "encoded_F0_columns": 43,
+          "scaler_fit_on_fold_train_only": true
+        },
+        {
+          "fold": "Fold_2",
+          "train_rows": 12480,
+          "validation_rows": 7430,
+          "encoded_F1_columns": 48,
+          "encoded_F0_columns": 43,
+          "scaler_fit_on_fold_train_only": true
+        },
+        {
+          "fold": "Fold_3",
+          "train_rows": 19910,
+          "validation_rows": 7200,
+          "encoded_F1_columns": 48,
+          "encoded_F0_columns": 43,
+          "scaler_fit_on_fold_train_only": true
+        }
+      ]
+    },
+    "green": {
+      "train_rows": 27110,
+      "validation_rows": 7440,
+      "test_rows": 7200,
+      "main_partitions_exact_step4": true,
+      "input_hash_unchanged": true,
+      "cv": [
+        {
+          "fold": "Fold_1",
+          "train_rows": 5760,
+          "validation_rows": 6720,
+          "encoded_F1_columns": 48,
+          "encoded_F0_columns": 43,
+          "scaler_fit_on_fold_train_only": true
+        },
+        {
+          "fold": "Fold_2",
+          "train_rows": 12480,
+          "validation_rows": 7430,
+          "encoded_F1_columns": 48,
+          "encoded_F0_columns": 43,
+          "scaler_fit_on_fold_train_only": true
+        },
+        {
+          "fold": "Fold_3",
+          "train_rows": 19910,
+          "validation_rows": 7200,
+          "encoded_F1_columns": 48,
+          "encoded_F0_columns": 43,
+          "scaler_fit_on_fold_train_only": true
+        }
+      ]
+    }
+  },
+  "project_models_trained": false,
+  "preprocessors_saved_fitted": false
+}

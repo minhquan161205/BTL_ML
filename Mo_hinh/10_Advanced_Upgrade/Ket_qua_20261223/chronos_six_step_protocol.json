@@ -1,0 +1,15 @@
+{
+  "created_utc": "2026-12-23T07:29:59.503263+00:00",
+  "models": [
+    "Chronos_direct6",
+    "RF_Chronos50_direct6"
+  ],
+  "context": 672,
+  "weights": [
+    0.5,
+    0.5
+  ],
+  "selection": "Joint May normalized MAE on horizons1/3/6 including six original declared families; no June tuning",
+  "note": "Direct six-step RF is the new MIMO RF_F1, not the original RF V2 one-hour model; frozen one-hour 50/50 remains unchanged.",
+  "June_forecast_cache_may_precede_selection_without_scoring": true
+}

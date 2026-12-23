@@ -1,0 +1,18 @@
+PASS Python syntax
+RAW COUNT yellow 1 3066766
+RAW COUNT yellow 2 2913955
+RAW COUNT yellow 3 3403766
+RAW COUNT yellow 4 3288250
+RAW COUNT yellow 5 3513649
+RAW COUNT yellow 6 3307234
+RAW COUNT green 1 68211
+RAW COUNT green 2 64809
+RAW COUNT green 3 72044
+RAW COUNT green 4 65392
+RAW COUNT green 5 69174
+RAW COUNT green 6 65550
+PASS Raw pickups independently aggregated and January-only zones
+PASS F1 F2 labels history splits CV
+PASS Four Ridge checkpoints and six forecasts
+PASS Web values core basic multi intervals figures
+PASS_WITH_LIMITATIONS

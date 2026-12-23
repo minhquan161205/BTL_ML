@@ -1,0 +1,12 @@
+{
+  "selected": "CatBoost_spatial",
+  "settings": {
+    "kind": "cat",
+    "spatial": true,
+    "f1": false
+  },
+  "primary_seed": 42,
+  "robustness_seed": 73,
+  "objective": "mean normalized MAE of horizons1/3/6 across services; mean both seeds for graph candidates",
+  "June_used": false
+}

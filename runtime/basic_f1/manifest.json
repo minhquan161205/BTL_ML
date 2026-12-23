@@ -1,0 +1,79 @@
+{
+  "status": "PASS",
+  "kind": "reproduced_equivalent_baselines_not_original_bytes",
+  "sklearn": "1.8.0",
+  "train_scope": "January-April2023 only",
+  "validation_role": "Per-sample tolerance6e-7 against fixed published round6 reference, metrics tolerance1e-7; no parameter selection",
+  "test_used": false,
+  "hyperparameter_search": false,
+  "original_artifacts_modified": false,
+  "models_fitted_this_run": 0,
+  "checks": [
+    {
+      "service": "yellow",
+      "model": "linear",
+      "rows": 7440,
+      "MAE": 24.78766522792406,
+      "RMSE": 36.39951243371238,
+      "max_difference_vs_published_round6": 4.999629368285241e-07,
+      "recipe": {
+        "fit_intercept": true
+      },
+      "train_sha256": "a92dcd003a6aee28c0223b5130d695968e5b8102515c70e1b1564ae29cc754fc",
+      "validation_sha256": "ac39eb6c8eb42bd4f2a4320795c518f2a9b416ed7da7338792757356706ac927"
+    },
+    {
+      "service": "yellow",
+      "model": "forest",
+      "rows": 7440,
+      "MAE": 23.21541510645064,
+      "RMSE": 35.05221876506772,
+      "max_difference_vs_published_round6": 4.999422706930545e-07,
+      "recipe": {
+        "n_estimators": 200,
+        "min_samples_leaf": 5,
+        "max_depth": null,
+        "random_state": 42,
+        "n_jobs": 1
+      },
+      "train_sha256": "a92dcd003a6aee28c0223b5130d695968e5b8102515c70e1b1564ae29cc754fc",
+      "validation_sha256": "ac39eb6c8eb42bd4f2a4320795c518f2a9b416ed7da7338792757356706ac927"
+    },
+    {
+      "service": "green",
+      "model": "linear",
+      "rows": 7440,
+      "MAE": 2.0587734331839,
+      "RMSE": 3.193720886083753,
+      "max_difference_vs_published_round6": 4.999981939590725e-07,
+      "recipe": {
+        "fit_intercept": true
+      },
+      "train_sha256": "99d0949d5a576e1baba5118b7bc2c23dc02ea4b24bb14830c04cd84daf3ba5eb",
+      "validation_sha256": "b650f5b2bfec100539d65efba2bdeb5498ed80205717ccf36d52e32d54b13d78"
+    },
+    {
+      "service": "green",
+      "model": "forest",
+      "rows": 7440,
+      "MAE": 1.9320415227109387,
+      "RMSE": 2.979877124411864,
+      "max_difference_vs_published_round6": 5.000000000000122e-07,
+      "recipe": {
+        "n_estimators": 200,
+        "min_samples_leaf": 5,
+        "max_depth": null,
+        "random_state": 42,
+        "n_jobs": 1
+      },
+      "train_sha256": "99d0949d5a576e1baba5118b7bc2c23dc02ea4b24bb14830c04cd84daf3ba5eb",
+      "validation_sha256": "b650f5b2bfec100539d65efba2bdeb5498ed80205717ccf36d52e32d54b13d78"
+    }
+  ],
+  "artifacts": {
+    "green_forest.joblib": "7d34c737dc7e93ed9911dea3a11799e8f23c5f1f4f876eda191e3b51941534ab",
+    "green_linear.joblib": "023ca9bcbd4598916abc0509fe8f752830de0a416e5d8a741701baee443f6e8a",
+    "yellow_forest.joblib": "dd7b22384e4e253720a3b8e5dedf49ae409dde7ba6cab991536569aea93e2407",
+    "yellow_linear.joblib": "5ecb625593e99fca2604c8f6fc1693d951db02baee57e7314be49662835f9690"
+  }
+}

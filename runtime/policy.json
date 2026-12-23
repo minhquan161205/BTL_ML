@@ -1,0 +1,10 @@
+{
+  "one_hour_model": "RF_Chronos50_original",
+  "farther_hours_model": "Chronos_direct6",
+  "linear_inference_export": "linear_1_8",
+  "weather_F2": "User-confirmed historical aggregated weather and rainfall at target hour. Keep F2 unchanged for retrospective conditional evaluation with realized weather, not weather forecasts. Not used by default map models.",
+  "demo_period": "2023-05 through2023-06",
+  "live_taxi_feed": false,
+  "new_holdout_verification": "deferred_by_user",
+  "map_UI_implementation": "not_started"
+}

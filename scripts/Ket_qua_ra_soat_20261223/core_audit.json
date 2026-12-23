@@ -1,0 +1,238 @@
+{
+  "status": "PASS_WITH_LIMITATIONS",
+  "checks": [
+    {
+      "check": "Python syntax",
+      "status": "PASS",
+      "detail": {
+        "python_files": 240
+      }
+    },
+    {
+      "check": "Raw pickups independently aggregated and January-only zones",
+      "status": "PASS",
+      "detail": [
+        {
+          "service": "yellow",
+          "month": 1,
+          "raw_rows": 3066766,
+          "kept": 3024957,
+          "sha256": "32df6f67578fa86c484a6b5ef23a5281992ff085521082340b0f9e5889e9a572"
+        },
+        {
+          "service": "yellow",
+          "month": 2,
+          "raw_rows": 2913955,
+          "kept": 2876346,
+          "sha256": "4809e6aaac64f05a62d16a25d55713be1537ad64fc261e895eaf2d2120fe750a"
+        },
+        {
+          "service": "yellow",
+          "month": 3,
+          "raw_rows": 3403766,
+          "kept": 3369121,
+          "sha256": "e7d44943111b007bf0e7084863511886e0db29f862f9a96239383a1f86c6c26e"
+        },
+        {
+          "service": "yellow",
+          "month": 4,
+          "raw_rows": 3288250,
+          "kept": 3252010,
+          "sha256": "95c01c53c865e06489179bdecce3a59603697a1557c4d5d183c20ae13a144dc6"
+        },
+        {
+          "service": "yellow",
+          "month": 5,
+          "raw_rows": 3513649,
+          "kept": 3475106,
+          "sha256": "9bd7d1c557bb9d0413619ba296b4828b884852a70bd07f2230b83f080d9a8591"
+        },
+        {
+          "service": "yellow",
+          "month": 6,
+          "raw_rows": 3307234,
+          "kept": 3271849,
+          "sha256": "3e60e29b5df45683948b68acbfb503aa459d14162c610622585c6580fdbfc73a"
+        },
+        {
+          "service": "green",
+          "month": 1,
+          "raw_rows": 68211,
+          "kept": 68006,
+          "sha256": "9f0e03dd7f8f94ecc15949cdbfd2a4e1fc9ebb41a11882215158c9fc95012e31"
+        },
+        {
+          "service": "green",
+          "month": 2,
+          "raw_rows": 64809,
+          "kept": 64581,
+          "sha256": "bcc2821d639197cbb09aeb8994121a7004f2a6568a64bf4839015db802f62743"
+        },
+        {
+          "service": "green",
+          "month": 3,
+          "raw_rows": 72044,
+          "kept": 71848,
+          "sha256": "69ab2c3b515ad1dd686a8ac3375370b8a44b003d95d340655d94828db0681d9d"
+        },
+        {
+          "service": "green",
+          "month": 4,
+          "raw_rows": 65392,
+          "kept": 65232,
+          "sha256": "d28bf0485ac095e923c736180cf1b4fb247fdbcee1ae6d77eb78e7a185b7aacf"
+        },
+        {
+          "service": "green",
+          "month": 5,
+          "raw_rows": 69174,
+          "kept": 68977,
+          "sha256": "8545a8510b2f33e4bec7a2e12f9ff1f83752bb6a976dfbbc347b4fb7ae28eb2d"
+        },
+        {
+          "service": "green",
+          "month": 6,
+          "raw_rows": 65550,
+          "kept": 65329,
+          "sha256": "8f24ad7786b81240d39c87fb3d13a90a5d62e417a3a1dbbe6f55f933b181c02f"
+        }
+      ]
+    },
+    {
+      "check": "F1 F2 labels history splits CV",
+      "status": "PASS",
+      "detail": [
+        {
+          "service": "yellow",
+          "features": "F1",
+          "main_rows": [
+            27110,
+            7440,
+            7200
+          ],
+          "cv_folds": 3
+        },
+        {
+          "service": "yellow",
+          "features": "F2",
+          "main_rows": [
+            27110,
+            7440,
+            7200
+          ],
+          "cv_folds": 3
+        },
+        {
+          "service": "green",
+          "features": "F1",
+          "main_rows": [
+            27110,
+            7440,
+            7200
+          ],
+          "cv_folds": 3
+        },
+        {
+          "service": "green",
+          "features": "F2",
+          "main_rows": [
+            27110,
+            7440,
+            7200
+          ],
+          "cv_folds": 3
+        }
+      ]
+    },
+    {
+      "check": "Four Ridge checkpoints and six forecasts",
+      "status": "PASS",
+      "detail": [
+        {
+          "service": "yellow",
+          "features": "F1",
+          "split": "validation",
+          "MAE": 20.91114794653828,
+          "RMSE": 31.459896508097543,
+          "max_difference": 0.0
+        },
+        {
+          "service": "yellow",
+          "features": "F2",
+          "split": "validation",
+          "MAE": 20.62557823341314,
+          "RMSE": 30.951435187803366,
+          "max_difference": 0.0
+        },
+        {
+          "service": "yellow",
+          "features": "F2",
+          "split": "test",
+          "MAE": 21.306288515795686,
+          "RMSE": 31.494186606852995,
+          "max_difference": 0.0
+        },
+        {
+          "service": "green",
+          "features": "F1",
+          "split": "validation",
+          "MAE": 1.854851569193501,
+          "RMSE": 2.896479455706171,
+          "max_difference": 0.0
+        },
+        {
+          "service": "green",
+          "features": "F2",
+          "split": "validation",
+          "MAE": 1.8090966267961106,
+          "RMSE": 2.8105700217092418,
+          "max_difference": 0.0
+        },
+        {
+          "service": "green",
+          "features": "F2",
+          "split": "test",
+          "MAE": 1.8239716674913602,
+          "RMSE": 2.778130818564486,
+          "max_difference": 0.0
+        }
+      ]
+    },
+    {
+      "check": "Web values core basic multi intervals figures",
+      "status": "PASS",
+      "detail": {
+        "metric_rows_recomputed": 168,
+        "core_figures": 28,
+        "advanced_figures": 7
+      }
+    }
+  ],
+  "limitations": [
+    {
+      "issue": "Linear replay runtime incomplete",
+      "detail": "Requires sklearn1.7.0; isolated profile is not verified. Stored predictions remain independently testable."
+    },
+    {
+      "issue": "F2 weather information availability",
+      "detail": "Linear/Ridge use same-hour stored weather with an assumed nowcast. No archived issue_time forecast proves availability at origin."
+    },
+    {
+      "issue": "Missing original F2 external CSVs",
+      "files": [
+        "nyc_taxi_zone_coordinates.csv",
+        "nyc_zone_weather_2023.csv"
+      ]
+    },
+    {
+      "issue": "Retrospective evaluation",
+      "detail": "June has been viewed repeatedly; Chronos pretraining overlap is unresolved."
+    },
+    {
+      "issue": "Browser visual QA unavailable",
+      "detail": "Functional Node/HTTP checks do not establish real browser layout correctness."
+    }
+  ],
+  "models_fitted": false,
+  "raw_or_checkpoints_modified": false
+}

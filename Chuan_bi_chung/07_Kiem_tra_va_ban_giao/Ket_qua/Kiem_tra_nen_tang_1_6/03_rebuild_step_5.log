@@ -1,0 +1,20 @@
+service kind             split  rows                                                 file
+ yellow main             train 27110                 Yellow/01_Train/yellow_train.parquet
+ yellow main        validation  7440       Yellow/02_Validation/yellow_validation.parquet
+ yellow main              test  7200                   Yellow/03_Test/yellow_test.parquet
+ yellow   cv      Fold_1_train  5760      Yellow/04_CV/Fold_1/yellow_fold_1_train.parquet
+ yellow   cv Fold_1_validation  6720 Yellow/04_CV/Fold_1/yellow_fold_1_validation.parquet
+ yellow   cv      Fold_2_train 12480      Yellow/04_CV/Fold_2/yellow_fold_2_train.parquet
+ yellow   cv Fold_2_validation  7430 Yellow/04_CV/Fold_2/yellow_fold_2_validation.parquet
+ yellow   cv      Fold_3_train 19910      Yellow/04_CV/Fold_3/yellow_fold_3_train.parquet
+ yellow   cv Fold_3_validation  7200 Yellow/04_CV/Fold_3/yellow_fold_3_validation.parquet
+  green main             train 27110                   Green/01_Train/green_train.parquet
+  green main        validation  7440         Green/02_Validation/green_validation.parquet
+  green main              test  7200                     Green/03_Test/green_test.parquet
+  green   cv      Fold_1_train  5760        Green/04_CV/Fold_1/green_fold_1_train.parquet
+  green   cv Fold_1_validation  6720   Green/04_CV/Fold_1/green_fold_1_validation.parquet
+  green   cv      Fold_2_train 12480        Green/04_CV/Fold_2/green_fold_2_train.parquet
+  green   cv Fold_2_validation  7430   Green/04_CV/Fold_2/green_fold_2_validation.parquet
+  green   cv      Fold_3_train 19910        Green/04_CV/Fold_3/green_fold_3_train.parquet
+  green   cv Fold_3_validation  7200   Green/04_CV/Fold_3/green_fold_3_validation.parquet
+

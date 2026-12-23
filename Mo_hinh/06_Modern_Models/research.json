@@ -1,0 +1,47 @@
+{
+  "as_of": "2026-12-22",
+  "scope": "Modern candidates suitable for hourly panel regression. This is not an exhaustive ranking of all current ML models.",
+  "latest_pretrained_candidates": [
+    {
+      "name": "Chronos-3 Mini",
+      "family": "time-series foundation model",
+      "source": "https://github.com/amazon-science/chronos-forecasting",
+      "status": "not_run_missing_package_and_checkpoint_DNS_failure",
+      "pretraining_overlap": "NYC TLC/Taxi appear in training sources; exact overlap unverified"
+    },
+    {
+      "name": "TabPFN-3.5",
+      "family": "tabular foundation model",
+      "source": "https://github.com/PriorLabs/TabPFN/releases",
+      "status": "not_run_missing_package_and_checkpoint_DNS_failure"
+    },
+    {
+      "name": "Mitra-v2",
+      "family": "tabular foundation model",
+      "source": "https://www.amazon.science/blog/mitra-v2-scaling-synthetic-pretraining-for-tabular-foundation-models",
+      "status": "not_run_missing_package_and_checkpoint_DNS_failure"
+    }
+  ],
+  "executed_families": [
+    {
+      "name": "Histogram GBDT",
+      "source": "https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.HistGradientBoostingRegressor.html",
+      "note": "Established boosting approach, not a newly released 2026 model"
+    },
+    {
+      "name": "BatchEnsemble-MLP",
+      "source": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/c1ba41c694834aeef91ae161711d4939-Abstract-Conference.html",
+      "note": "Custom implementation inspired by the efficient-ensemble idea discussed in TabM (ICLR 2025); not an official TabM reproduction"
+    }
+  ],
+  "other_unavailable_packages": [
+    "catboost",
+    "lightgbm",
+    "xgboost"
+  ],
+  "network_evidence": {
+    "pypi.org": "gaierror [Errno 11001] getaddrinfo failed",
+    "huggingface.co": "gaierror [Errno 11001] getaddrinfo failed",
+    "github.com": "gaierror [Errno 11001] getaddrinfo failed"
+  }
+}

@@ -1,0 +1,79 @@
+service_type model_name  MAE  RMSE
+      yellow       zero 10.0  10.0
+      yellow      lag_1  2.0   2.0
+      yellow     lag_24  3.0   3.0
+      yellow    lag_168  1.0   1.0
+       green       zero 10.0  10.0
+       green      lag_1  2.0   2.0
+       green     lag_24  3.0   3.0
+       green    lag_168  1.0   1.0
+Test evaluated: False ; prediction files: 40
+service_type model_name  MAE  RMSE
+      yellow       zero 10.0  10.0
+      yellow      lag_1  2.0   2.0
+      yellow     lag_24  3.0   3.0
+      yellow    lag_168  1.0   1.0
+       green       zero 10.0  10.0
+       green      lag_1  2.0   2.0
+       green     lag_24  3.0   3.0
+       green    lag_168  1.0   1.0
+Test evaluated: False ; prediction files: 40
+service_type model_name  MAE  RMSE
+      yellow       zero 10.0  10.0
+      yellow      lag_1  2.0   2.0
+      yellow     lag_24  3.0   3.0
+      yellow    lag_168  1.0   1.0
+       green       zero 10.0  10.0
+       green      lag_1  2.0   2.0
+       green     lag_24  3.0   3.0
+       green    lag_168  1.0   1.0
+Test evaluated: False ; prediction files: 40
+service_type model_name  MAE  RMSE
+       green       zero 10.0  10.0
+       green      lag_1  2.0   2.0
+       green     lag_24  3.0   3.0
+       green    lag_168  1.0   1.0
+      yellow       zero 10.0  10.0
+      yellow      lag_1  2.0   2.0
+      yellow     lag_24  3.0   3.0
+      yellow    lag_168  1.0   1.0
+Test evaluated: True ; prediction files: 48
+service_type model_name  MAE  RMSE
+      yellow       zero 10.0  10.0
+      yellow      lag_1  2.0   2.0
+      yellow     lag_24  3.0   3.0
+      yellow    lag_168  1.0   1.0
+       green       zero 10.0  10.0
+       green      lag_1  2.0   2.0
+       green     lag_24  3.0   3.0
+       green    lag_168  1.0   1.0
+Test evaluated: False ; prediction files: 40
+service_type model_name  MAE  RMSE
+      yellow       zero 10.0  10.0
+      yellow      lag_1  2.0   2.0
+      yellow     lag_24  3.0   3.0
+      yellow    lag_168  1.0   1.0
+       green       zero 10.0  10.0
+       green      lag_1  2.0   2.0
+       green     lag_24  3.0   3.0
+       green    lag_168  1.0   1.0
+Test evaluated: True ; prediction files: 48
+
+test_baselines_do_not_read_target (__main__.BaselineTests.test_baselines_do_not_read_target) ... ok
+test_changed_development_or_frozen_choice_blocks_test_before_read (__main__.BaselineTests.test_changed_development_or_frozen_choice_blocks_test_before_read) ... ok
+test_corrupt_error_run_or_reference_labels_rejected (__main__.BaselineTests.test_corrupt_error_run_or_reference_labels_rejected) ... ok
+test_duplicate_or_mislabelled_catalog_rejected (__main__.BaselineTests.test_duplicate_or_mislabelled_catalog_rejected) ... ok
+test_gridsearch_scorers_use_same_clipping_and_negative_sign (__main__.BaselineTests.test_gridsearch_scorers_use_same_clipping_and_negative_sign) ... ok
+test_large_finite_errors_do_not_overflow_metrics (__main__.BaselineTests.test_large_finite_errors_do_not_overflow_metrics) ... ok
+test_metrics_manual_and_clipping (__main__.BaselineTests.test_metrics_manual_and_clipping) ... ok
+test_metrics_reject_invalid_or_misaligned_vectors (__main__.BaselineTests.test_metrics_reject_invalid_or_misaligned_vectors) ... ok
+test_nonnumeric_vectors_rejected_and_nullable_numeric_allowed (__main__.BaselineTests.test_nonnumeric_vectors_rejected_and_nullable_numeric_allowed) ... ok
+test_prediction_keys_raw_values_and_reference (__main__.BaselineTests.test_prediction_keys_raw_values_and_reference) ... ok
+test_reversed_catalog_still_processes_development_before_test (__main__.BaselineTests.test_reversed_catalog_still_processes_development_before_test) ... ok
+test_runner_protects_test_and_freezes_selection (__main__.BaselineTests.test_runner_protects_test_and_freezes_selection) ... ok
+test_selection_refuses_test_scores (__main__.BaselineTests.test_selection_refuses_test_scores) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 19.878s
+
+OK

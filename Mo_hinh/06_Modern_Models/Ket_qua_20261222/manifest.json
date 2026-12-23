@@ -1,0 +1,104 @@
+{
+  "status": "completed",
+  "started_utc": "2026-12-22T13:53:41.346065+00:00",
+  "model_scope": "Nine local offline configurations; NOT a ranking of all newest models.",
+  "unavailable_models": [
+    "Chronos-3 Mini",
+    "TabPFN-3.5",
+    "Mitra-v2",
+    "CatBoost",
+    "LightGBM",
+    "XGBoost"
+  ],
+  "unavailable_reason": "Packages absent; DNS resolution fails for PyPI/Hugging Face/GitHub.",
+  "protocol": {
+    "train_months": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "cv_folds": 3,
+    "selection_month": 5,
+    "test_month": 6,
+    "selection": "minimum mean(validation_MAE / lag_168_validation_MAE) across both services; tie by CV",
+    "same_configuration_both_services": true,
+    "no_May_refit": true,
+    "test_used_for_selection": false,
+    "early_stopping": false,
+    "feature_group": "F1",
+    "seasonal_features": "RF V2 causal features reused unchanged, pool=.5 days=112 smooth=.1 for both services",
+    "neural_implementation": "Custom BatchEnsemble-MLP inspired by TabM; not the official TabM package."
+  },
+  "configurations": {
+    "HGB_F1_sqrt": {
+      "style": "raw",
+      "loss": "squared_error",
+      "power": 0.5
+    },
+    "HGB_F1_MAE": {
+      "style": "raw",
+      "loss": "absolute_error",
+      "power": 1.0
+    },
+    "HGB_F1_Poisson": {
+      "style": "raw",
+      "loss": "poisson",
+      "power": 1.0
+    },
+    "SeasonalHGB_sqrt_shallow": {
+      "max_leaf_nodes": 15,
+      "loss": "squared_error"
+    },
+    "SeasonalHGB_sqrt_deep": {
+      "max_leaf_nodes": 31,
+      "max_iter": 600,
+      "l2_regularization": 20.0,
+      "loss": "squared_error"
+    },
+    "SeasonalHGB_sqrt_MAE": {
+      "loss": "absolute_error"
+    },
+    "SeasonalHGB_weighted_MAE": {
+      "loss": "absolute_error",
+      "weighted": true
+    },
+    "SeasonalHGB_count_MAE": {
+      "loss": "absolute_error",
+      "power": 1.0
+    },
+    "Seasonal_BatchEnsemble_MLP": {
+      "kind": "batch_ensemble",
+      "width": 64,
+      "members": 4,
+      "epochs": 40
+    }
+  },
+  "packages": {
+    "numpy": "2.4.2",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.8.0",
+    "joblib": "1.5.3",
+    "torch": "2.14.0"
+  },
+  "source_sha256": {
+    "Mo_hinh/06_Modern_Models/modern_models.py": "9b76c9ddcecbcd6b74e7d2ade9455be3217442e4597e4665cedecb79a8592585",
+    "Mo_hinh/06_Modern_Models/run_benchmark.py": "6d297fb2ab0f48f588c389fca6a745178cdb55a35294840a178f3c323b91ce24",
+    "Mo_hinh/04_Random_Forest/rf_v2/train_random_forest.py": "7337f524a9c7670176359b684ce9ef5a2b291ca39b0203c7944301b0e8762a07"
+  },
+  "selected_new_model": {
+    "candidate": "Seasonal_BatchEnsemble_MLP",
+    "settings": {
+      "kind": "batch_ensemble",
+      "width": 64,
+      "members": 4,
+      "epochs": 40
+    },
+    "selected_on": "May only",
+    "normalized_MAE": 0.6794706249455287
+  },
+  "recommendation_by_May": "Seasonal_BatchEnsemble_MLP",
+  "incumbent_normalized_MAE": 0.682571538265182,
+  "finished_utc": "2026-12-22T13:55:53.465198+00:00",
+  "production_models_replaced": false
+}

@@ -1,0 +1,137 @@
+{
+  "status": "passed",
+  "CV_checkpoint_reloads": 9,
+  "CV_Chronos_fresh_origins_checked": 18,
+  "CV_prediction_rows": 42700,
+  "error_identity_tables": 10,
+  "operational_replay": {
+    "status": "passed",
+    "fresh_forecast_requests": 72,
+    "forecast_rows": 720,
+    "exact_average": true,
+    "checks": [
+      {
+        "service": "yellow",
+        "test": "repeatability",
+        "status": "passed"
+      },
+      {
+        "service": "yellow",
+        "test": "future_input_rejected",
+        "status": "passed"
+      },
+      {
+        "service": "yellow",
+        "test": "RF_future_prefix_invariance",
+        "status": "passed"
+      },
+      {
+        "service": "yellow",
+        "test": "Chronos_cross_origin_isolation",
+        "status": "passed"
+      },
+      {
+        "service": "yellow",
+        "test": "RF_cold_reload",
+        "status": "passed"
+      },
+      {
+        "service": "green",
+        "test": "repeatability",
+        "status": "passed"
+      },
+      {
+        "service": "green",
+        "test": "future_input_rejected",
+        "status": "passed"
+      },
+      {
+        "service": "green",
+        "test": "RF_future_prefix_invariance",
+        "status": "passed"
+      },
+      {
+        "service": "green",
+        "test": "Chronos_cross_origin_isolation",
+        "status": "passed"
+      },
+      {
+        "service": "green",
+        "test": "RF_cold_reload",
+        "status": "passed"
+      },
+      {
+        "service": "yellow",
+        "test": "full_pretrained_checkpoint_reload",
+        "status": "passed"
+      }
+    ],
+    "Chronos_load_seconds": 9.376095800078474,
+    "RSS_before_MiB": 92.00390625,
+    "steady_RSS_MiB": 866.3671875,
+    "model_reload_extra_memory_excluded": true,
+    "timing_scope": "Warm in-process history validation + feature creation + RF/Chronos inference + combination; excludes file I/O and cold model loading; no GPU."
+  },
+  "CLI_verified": true,
+  "CLI_prediction_rows": 10,
+  "original_average_and_RF_checkpoints_unchanged": true,
+  "RF_source_verified_against_previous_manifest": true,
+  "source_sha256": {
+    "Mo_hinh/09_RF_Chronos_Validation/analyze.py": "46fe140148304184cbb381ac624b53f8d955667b3fe679c3f6a0a34ea2e69eb6",
+    "Mo_hinh/09_RF_Chronos_Validation/ensemble.py": "83c10dae7476bc7e57a0e38a0dec3d804cd78d86668e22f2936ddf0430985a35",
+    "Mo_hinh/09_RF_Chronos_Validation/finalize.py": "2dc782863a1b78ce247cae1812199996cb6eba4947f36a005a7daab75054feb8",
+    "Mo_hinh/09_RF_Chronos_Validation/predict.py": "6e95924fd9ced816bfa41569e3f477512792dd660b0255610aae1ff4a84b963f",
+    "Mo_hinh/09_RF_Chronos_Validation/prepare_model.py": "cd01b31faadea6e4e8ab8d41feea87d53d3dfcd5e1657fd01d05894266631660",
+    "Mo_hinh/09_RF_Chronos_Validation/run_backtest.py": "286eb83e2c74a7fe5039cd06bc0277b48a9c0ec01e8173dd633508d5345b3f12",
+    "Mo_hinh/09_RF_Chronos_Validation/run_replay.py": "823166cf91abebd788d4587f0b736b0947868878fceec1b464ddcf31e796b0f8",
+    "Mo_hinh/09_RF_Chronos_Validation/test_ensemble.py": "c26d773906a7f2b715eb1049f6c611cfc6c806e9cdf2791de9ec0521e6049f2e",
+    "Mo_hinh/09_RF_Chronos_Validation/test_weights.py": "800a6d40194359b279602d6d5d84eccc06792170ad53fdace849f949506aceb0",
+    "Mo_hinh/09_RF_Chronos_Validation/weight_learning.py": "2cd1f8a189430a9af82e3fd360a58d21820d4cd543d30f7274cf981dad7165ab"
+  },
+  "artifact_sha256": {
+    "backtest_metrics.csv": "52f150a4fda38df365a99da203fd4238246bde67fbba2d356694adb585e70a2c",
+    "green_fold1_identities.json": "8551a3aae129f427afe0bb5c92362a8858d7dcaabc03deb4d2a7a88b2934f602",
+    "green_fold2_identities.json": "2ce441dc741701950898e92d732bbd0790caf0fe36a9041cefc093cdbb295b31",
+    "green_fold3_identities.json": "e16df47003009cfc8d4ba7705541112db4e3252ced3d8978688b28a8780c3b2c",
+    "protocol.json": "8e5a007ae05268e84de20b9317098b1ce0e5452b217780ac59df58803a808f6d",
+    "timings.csv": "cdb2520d912eee536d1c4cfeda0b30447484dd40801229d6e9e36d966f66099f",
+    "yellow_fold1_identities.json": "906caeb75bd7ab39eb49e3fc23d07f300131588083a26847ac6c38550cc3712e",
+    "yellow_fold2_identities.json": "8002460926ceef2bebdca9eddb43c36639637cd1ce6dd1da424fe07efa0fafda",
+    "yellow_fold3_identities.json": "d070b9e3f55b41cc5bdf45c92f58480efc67245f9a146932a5fd6a258ce687f9",
+    "analysis/calibrated_weight_metrics.csv": "ef7bede8b75db8ab961c03c35d8a7e491513def93a5387204a37c153dac43636",
+    "analysis/error_decomposition.csv": "aa56fa670b2f7f768547c9776e96db717d482d5086f7515d5f757d1dbc582919",
+    "analysis/grouped_metrics.csv": "7d6f82ad3294f1104cda43cfbac737df2d04dcb3c1de408365ebb6e4a2c67fa2",
+    "analysis/locked_weights.json": "b9a19895e8720e5d850ffe12d2375f06f2678cecb4666cd411a43fae69dee9ee",
+    "analysis/metrics_by_month.csv": "0e5a734bfc2fac4dac906e9de5ec2a185dd247cfdaef118585e5a07d244ab6a8",
+    "analysis/monthly_comparison.png": "5d7b141afa129ee4b7fd9b94725ef4712c226ed73b2330f6d3871a2bde705c38",
+    "analysis/monthly_comparison.svg": "822a9a2bd667d0c8e5158f80f55d0c3a184633e30769dee5ac6a28e5a7c95acb",
+    "analysis/paired_block_intervals.csv": "9461a26fcc63fd7420b8b4baee11c23dbd15abfb211d80e09c4b6a964603f83c",
+    "analysis/past_only_weight_transfer.csv": "ad0c8c22616ec04159862dcbf2cbfd7b2ae00e6e105c49955042f1fb4c218334",
+    "analysis/subgroup_summary.csv": "e72e6c110d595467687a4ac1b5e7b49c8c56f3ce300d1ab115ac635e6a7ac2ac",
+    "analysis/weight_optimum_check.json": "31c356d3c5ecd65296908f460eebf2d505eb68007ebc0793f61086abd0e798ae",
+    "analysis/weight_sensitivity.csv": "78040c3f5ad64ae9504ad2d9c5abdf0dc9073b84e7161c2df2dd8a285b5bf8cc",
+    "analysis/weight_sensitivity.png": "ad9ffa693532d4c70675ea372d9d33113505832bd589f3ab6876ee38ff93e3f7",
+    "analysis/weight_sensitivity.svg": "5e0ff27a06ee719eafea474bc9fb552c9cda9cb062d37bf6c87395fe5805e8fa",
+    "analysis/zone_gains.png": "215b1eaab5293604b4530f31d115ed02e206d806065c949e2f3e693e2997e119",
+    "analysis/zone_gains.svg": "50a7c7fffd01a8941b2b2b431d2001199f9d77367b48ad5024dd22350f33ca48",
+    "models/green_fold1_RF.joblib": "8a0ac66ee26b40f99538398e6b955df6c3699dbccdf15ffd6f45ae22bfedec6a",
+    "models/green_fold1_RF_common.joblib": "d1e4041f037454a964f1e5bf676119698785f043f72b076067e4312e2c49018f",
+    "models/green_fold2_RF.joblib": "8ef489d81ec1f4f1002f827abb29e5218d2b9454465b8094ebd8f9831d08b94a",
+    "models/green_fold2_RF_common.joblib": "48ec24a923dd5835a8c79b6a43f88dfca1abbd4313a0ec1828e0584db851a38e",
+    "models/green_fold3_RF.joblib": "253ba6276d608fe60a35f15276a98e3f47f4f853f9b19d1cd74949086b74133e",
+    "models/green_fold3_RF_common.joblib": "004ba3cc5328d1bd02ffe8219903b30e3312da1e8a3570b016a3e7835827927b",
+    "models/yellow_fold1_RF.joblib": "a3566e18f0ad65eb1db1fdc9898d9c2c18b593765bc23cb9a2f0aafa5be1752e",
+    "models/yellow_fold2_RF.joblib": "e8bf6099f0d0f8f674bc59f2ba52f121d4e71034f959fb8f95795bb2b39a3a43",
+    "models/yellow_fold3_RF.joblib": "38188ff6700115ea52083fc77686857c13643abc7e284275d2a989c15abfbfda",
+    "predictions/green_fold1.parquet": "aadd84e900c97444031b495faf9a6be8a3c5c9ac6dc80287549160a77d5280e4",
+    "predictions/green_fold2.parquet": "d06be06e76b3da8c13bbf3ecf86a967b0694d50105f5240c7219da5bd5149965",
+    "predictions/green_fold3.parquet": "4936b6d57f07e6a20744b38f6b036db1db8307803432ccf39e8ed7e9ff62eb1e",
+    "predictions/yellow_fold1.parquet": "9703dff9c1878dfdbbf8243c9795911e59c7b3a3c0e1fc7654a3cdb5b231c7c3",
+    "predictions/yellow_fold2.parquet": "01b41a22d8dffc2a4003f75267c513fda9c7224852a1483734f064f9de87ffc5",
+    "predictions/yellow_fold3.parquet": "8d6d67a14722db513af32ba0a527b012bd768c4b4f730e7f2c5998a5807a954e",
+    "replay/checks.json": "5631ae021575137ba101a64b3198e8f7b41b7646eeb12327b642be83fab64fb2",
+    "replay/cli_prediction_yellow.parquet": "dd5c3615e6aeb73bfb616b2140991d8f9ea88b467181d2cff6d1ec3953d347d7",
+    "replay/fresh_predictions.parquet": "a19d02376bdf7437239529f729ba9f48cdbfaa090e761bceb471dfdac2a4ccfc",
+    "replay/timings.csv": "6a66c04b237d2f36a62675efac3a80ab54580168813b00bc01d5acc3f8e03df5"
+  }
+}

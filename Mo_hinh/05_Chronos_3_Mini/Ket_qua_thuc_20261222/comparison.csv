@@ -1,0 +1,23 @@
+service,split,model,verification,n_samples,MAE,RMSE,mean_error,context,grouping,normalized_MAE,inference_seconds,interval80_coverage,interval80_mean_width
+yellow,validation,lag_168,computed_from_current_data,7440,30.76881720430108,48.50304557558759,5.454301075268817,,,,,,
+yellow,test,lag_168,computed_from_current_data,7200,34.03194444444444,52.66578585761348,-1.0327777777777778,,,,,,
+green,validation,lag_168,computed_from_current_data,7440,2.4368279569892475,3.9992270758611688,0.2161290322580645,,,,,,
+green,test,lag_168,computed_from_current_data,7200,2.489027777777778,4.20771447594904,0.0329166666666666,,,,,,
+yellow,validation,Ridge F2,published_saved_artifacts,7440,20.62557823341314,30.95143518780337,,,,,,,
+green,validation,Ridge F2,published_saved_artifacts,7440,1.8090966267961108,2.8105700217092413,,,,,,,
+yellow,test,Ridge F2,published_saved_artifacts,7200,21.30628851579569,31.494186606852995,,,,,,,
+green,test,Ridge F2,published_saved_artifacts,7200,1.82397166749136,2.778130818564486,,,,,,,
+yellow,validation,Decision Tree R2,published_saved_artifacts,7440,22.61616727716472,34.171298761886526,,,,,,,
+yellow,test,Decision Tree R2,published_saved_artifacts,7200,22.985156064057307,34.4571039233274,,,,,,,
+green,validation,Decision Tree R2,published_saved_artifacts,7440,1.939492826465888,3.065241894095946,,,,,,,
+green,test,Decision Tree R2,published_saved_artifacts,7200,1.8948221257157376,2.994843671252746,,,,,,,
+yellow,validation,Random Forest V2,published_saved_artifacts,7440,19.445120824854044,30.16724021678841,,,,,,,
+green,validation,Random Forest V2,published_saved_artifacts,7440,1.7866046583407658,2.87281259695806,,,,,,,
+yellow,test,Random Forest V2,published_saved_artifacts,7200,19.753302579324245,29.890338754923288,,,,,,,
+green,test,Random Forest V2,published_saved_artifacts,7200,1.7384949403766676,2.7008823398935182,,,,,,,
+yellow,validation,Linear V2,published_summary_only_no_checkpoint_available,7440,20.13475650777025,31.20989411103012,,,,,,,
+green,validation,Linear V2,published_summary_only_no_checkpoint_available,7440,1.7801253589617887,2.7878423281125104,,,,,,,
+yellow,validation,Chronos-3 Mini,actual_inference,7440,19.46964360719086,29.955423615087657,-2.368447341713854,672.0,joint_zones,0.6327719222326577,255.75617110007443,0.8274193548387097,62.506996916186424
+green,validation,Chronos-3 Mini,actual_inference,7440,1.776606643376171,2.83530962582093,-0.43663963561737407,672.0,joint_zones,0.7290652745018594,131.17185439995956,0.8155913978494623,5.639713253737778
+yellow,test,Chronos-3 Mini,actual_inference,7200,19.81856905725267,29.820608945020165,-1.9922745863596598,672.0,joint_zones,,180.06637400004547,0.8276388888888889,64.66252972602844
+green,test,Chronos-3 Mini,actual_inference,7200,1.7275037128561073,2.686420113930526,-0.42953898653388023,672.0,joint_zones,,82.72105360007845,0.8186111111111111,5.522228588329421

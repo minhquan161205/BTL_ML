@@ -1,0 +1,17 @@
+{
+  "selected_by_May": "RF_plus_Chronos-3 Mini_w0.5",
+  "best_single_by_May": "TabM_official_seasonal",
+  "best_new_temporal_by_May": "TFT_residual48_cov45_long",
+  "new_family_winners": {
+    "DeepAR": "DeepAR_scaled_direct48_long",
+    "TSMixer": "TSMixer_BN_residual168_cov45",
+    "TFT": "TFT_residual48_cov45_long"
+  },
+  "new_configurations": 21,
+  "total_experimental_configurations": 66,
+  "incumbent_RF_extra": true,
+  "primary_seed": 42,
+  "June_used_to_choose": false,
+  "models_replaced": false,
+  "not_a_global_optimum_claim": true
+}

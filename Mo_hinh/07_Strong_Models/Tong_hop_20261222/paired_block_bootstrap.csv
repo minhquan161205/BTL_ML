@@ -1,0 +1,3 @@
+service,candidate,reference,candidate_MAE,reference_MAE,MAE_reduction_pct,exploratory_95pct_low,exploratory_95pct_high,interval_excludes_zero,days,block_days,resamples,interpretation
+yellow,RF_plus_Chronos-3 Mini_w0.5,Random Forest V2,19.228466855244456,19.753302579324245,2.6569517779226115,2.1433458467750346,3.329362096312545,True,30,7,2000,Positive reduction is better. Exploratory percentile bootstrap on a repeatedly examined month; not proof of future generalization.
+green,RF_plus_Chronos-3 Mini_w0.5,Random Forest V2,1.703480169980479,1.738494940376668,2.014085263233656,1.0735340189579197,3.255830343145452,True,30,7,2000,Positive reduction is better. Exploratory percentile bootstrap on a repeatedly examined month; not proof of future generalization.

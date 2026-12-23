@@ -1,0 +1,63 @@
+{
+  "status": "ready",
+  "runtime_sklearn": "1.8.0",
+  "source_sklearn": "1.7.0",
+  "fit_calls": 0,
+  "original_checkpoints_unchanged": true,
+  "scope": "Functional migration against stored29,280 predictions; not new holdout or generalization validation",
+  "method": "Fresh native1.8 SplineTransformer with preserved fitted B-splines/knots/dimensions; retained preprocessing and linear coefficients; separate serialized inference copies",
+  "source_sha256": {
+    "Mo_hinh/01_Linear_Regression/Ket_qua_v2/Yellow/20261223T053030Z_bb00e2ab/pipeline.joblib": "2132823764a1f5fd5381326c19a76603dba13c6b4f4d1c9b92527ab2f4153db6",
+    "Mo_hinh/01_Linear_Regression/Ket_qua_v2/Green/20261223T053030Z_bb00e2ab/pipeline.joblib": "b59c6022515c7415eaa36db2bab7b701fc434268df0d38b2cb7d62fc83b47ef3"
+  },
+  "output_sha256": {
+    "green.joblib": "e447ac0a6d7e8ea216ec0ad687a2fa50031ad9c6b7f67488c2865d91c7c3cf0b",
+    "yellow.joblib": "59b9c17f13f75bb1eb724c5bb51c2e73bf380cc204299bce027690e588c25f4e"
+  },
+  "recorded_import_warnings": [
+    "Trying to unpickle estimator ColumnTransformer from version 1.7.0 when using version 1.8.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+    "Trying to unpickle estimator LinearRegression from version 1.7.0 when using version 1.8.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+    "Trying to unpickle estimator OneHotEncoder from version 1.7.0 when using version 1.8.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+    "Trying to unpickle estimator Pipeline from version 1.7.0 when using version 1.8.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+    "Trying to unpickle estimator PolynomialFeatures from version 1.7.0 when using version 1.8.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+    "Trying to unpickle estimator SplineTransformer from version 1.7.0 when using version 1.8.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+    "Trying to unpickle estimator StandardScaler from version 1.7.0 when using version 1.8.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations"
+  ],
+  "checks": [
+    {
+      "service": "yellow",
+      "split": "validation",
+      "n": 7440,
+      "MAE": 20.134756507770245,
+      "RMSE": 31.20989411103012,
+      "max_difference": 1.1368683772161603e-13
+    },
+    {
+      "service": "yellow",
+      "split": "test",
+      "n": 7200,
+      "MAE": 21.084027456204648,
+      "RMSE": 32.01622823591236,
+      "max_difference": 1.1368683772161603e-13
+    },
+    {
+      "service": "green",
+      "split": "validation",
+      "n": 7440,
+      "MAE": 1.780125358961789,
+      "RMSE": 2.787842328112511,
+      "max_difference": 1.8041124150158794e-16
+    },
+    {
+      "service": "green",
+      "split": "test",
+      "n": 7200,
+      "MAE": 1.800340173244968,
+      "RMSE": 2.7821030437269987,
+      "max_difference": 3.552713678800501e-15
+    }
+  ],
+  "source_code_sha256": {
+    "Mo_hinh/01_Linear_Regression/linear_basis_v2.py": "83bc3be2bfa4882a0b5a5ff30fc7021d639cd3a6b1efb26f826e5b59ca49e1bf"
+  }
+}

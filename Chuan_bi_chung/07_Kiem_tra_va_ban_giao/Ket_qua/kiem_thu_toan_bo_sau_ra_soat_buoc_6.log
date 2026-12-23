@@ -1,0 +1,132 @@
+yellow: 1 selected from 1 eligible zones; ids=[1]; hourly rows=4,343
+yellow: 4,343 rows -> 4,175 usable; 168 excluded
+yellow: 4,343 rows -> 4,175 usable; 168 excluded
+green: 4,343 rows -> 4,175 usable; 168 excluded
+service kind             split  rows                                                 file
+ yellow main             train  5422                 Yellow/01_Train/yellow_train.parquet
+ yellow main        validation  1488       Yellow/02_Validation/yellow_validation.parquet
+ yellow main              test  1440                   Yellow/03_Test/yellow_test.parquet
+ yellow   cv      Fold_1_train  1152      Yellow/04_CV/Fold_1/yellow_fold_1_train.parquet
+ yellow   cv Fold_1_validation  1344 Yellow/04_CV/Fold_1/yellow_fold_1_validation.parquet
+ yellow   cv      Fold_2_train  2496      Yellow/04_CV/Fold_2/yellow_fold_2_train.parquet
+ yellow   cv Fold_2_validation  1486 Yellow/04_CV/Fold_2/yellow_fold_2_validation.parquet
+ yellow   cv      Fold_3_train  3982      Yellow/04_CV/Fold_3/yellow_fold_3_train.parquet
+ yellow   cv Fold_3_validation  1440 Yellow/04_CV/Fold_3/yellow_fold_3_validation.parquet
+  green main             train  5422                   Green/01_Train/green_train.parquet
+  green main        validation  1488         Green/02_Validation/green_validation.parquet
+  green main              test  1440                     Green/03_Test/green_test.parquet
+  green   cv      Fold_1_train  1152        Green/04_CV/Fold_1/green_fold_1_train.parquet
+  green   cv Fold_1_validation  1344   Green/04_CV/Fold_1/green_fold_1_validation.parquet
+  green   cv      Fold_2_train  2496        Green/04_CV/Fold_2/green_fold_2_train.parquet
+  green   cv Fold_2_validation  1486   Green/04_CV/Fold_2/green_fold_2_validation.parquet
+  green   cv      Fold_3_train  3982        Green/04_CV/Fold_3/green_fold_3_train.parquet
+  green   cv Fold_3_validation  1440   Green/04_CV/Fold_3/green_fold_3_validation.parquet
+service_type model_name  MAE  RMSE
+      yellow       zero 10.0  10.0
+      yellow      lag_1  2.0   2.0
+      yellow     lag_24  3.0   3.0
+      yellow    lag_168  1.0   1.0
+       green       zero 10.0  10.0
+       green      lag_1  2.0   2.0
+       green     lag_24  3.0   3.0
+       green    lag_168  1.0   1.0
+Test evaluated: False ; prediction files: 40
+service_type model_name  MAE  RMSE
+      yellow       zero 10.0  10.0
+      yellow      lag_1  2.0   2.0
+      yellow     lag_24  3.0   3.0
+      yellow    lag_168  1.0   1.0
+       green       zero 10.0  10.0
+       green      lag_1  2.0   2.0
+       green     lag_24  3.0   3.0
+       green    lag_168  1.0   1.0
+Test evaluated: False ; prediction files: 40
+service_type model_name  MAE  RMSE
+      yellow       zero 10.0  10.0
+      yellow      lag_1  2.0   2.0
+      yellow     lag_24  3.0   3.0
+      yellow    lag_168  1.0   1.0
+       green       zero 10.0  10.0
+       green      lag_1  2.0   2.0
+       green     lag_24  3.0   3.0
+       green    lag_168  1.0   1.0
+Test evaluated: False ; prediction files: 40
+service_type model_name  MAE  RMSE
+       green       zero 10.0  10.0
+       green      lag_1  2.0   2.0
+       green     lag_24  3.0   3.0
+       green    lag_168  1.0   1.0
+      yellow       zero 10.0  10.0
+      yellow      lag_1  2.0   2.0
+      yellow     lag_24  3.0   3.0
+      yellow    lag_168  1.0   1.0
+Test evaluated: True ; prediction files: 48
+service_type model_name  MAE  RMSE
+      yellow       zero 10.0  10.0
+      yellow      lag_1  2.0   2.0
+      yellow     lag_24  3.0   3.0
+      yellow    lag_168  1.0   1.0
+       green       zero 10.0  10.0
+       green      lag_1  2.0   2.0
+       green     lag_24  3.0   3.0
+       green    lag_168  1.0   1.0
+Test evaluated: False ; prediction files: 40
+service_type model_name  MAE  RMSE
+      yellow       zero 10.0  10.0
+      yellow      lag_1  2.0   2.0
+      yellow     lag_24  3.0   3.0
+      yellow    lag_168  1.0   1.0
+       green       zero 10.0  10.0
+       green      lag_1  2.0   2.0
+       green     lag_24  3.0   3.0
+       green    lag_168  1.0   1.0
+Test evaluated: True ; prediction files: 48
+
+test_edge_cases_and_reconciliation (test_buoc_1_2.ReviewTests.test_edge_cases_and_reconciliation) ... ok
+test_missing_file_and_output_guards (test_buoc_1_2.ReviewTests.test_missing_file_and_output_guards) ... ok
+test_bad_rules_and_counts (test_buoc_3.ZoneTests.test_bad_rules_and_counts) ... ok
+test_duplicate_and_missing_source (test_buoc_3.ZoneTests.test_duplicate_and_missing_source) ... ok
+test_incomplete_and_sparse_zones (test_buoc_3.ZoneTests.test_incomplete_and_sparse_zones) ... ok
+test_missing_green_writes_no_yellow (test_buoc_3.ZoneTests.test_missing_green_writes_no_yellow) ... ok
+test_only_january_and_tie_break (test_buoc_3.ZoneTests.test_only_january_and_tie_break) ... ok
+test_real_hour_boundaries_and_zone_codes (test_buoc_3.ZoneTests.test_real_hour_boundaries_and_zone_codes) ... ok
+test_timezone_units_and_exact_thresholds (test_buoc_3.ZoneTests.test_timezone_units_and_exact_thresholds) ... ok
+test_bad_metadata_and_missing_green_write_nothing (test_buoc_4.FeatureTests.test_bad_metadata_and_missing_green_write_nothing) ... ok
+test_current_and_future_labels_do_not_change_current_features (test_buoc_4.FeatureTests.test_current_and_future_labels_do_not_change_current_features) ... ok
+test_dst_lag_means_elapsed_hours (test_buoc_4.FeatureTests.test_dst_lag_means_elapsed_hours) ... ok
+test_exclusion_reasons_and_nullable_labels (test_buoc_4.FeatureTests.test_exclusion_reasons_and_nullable_labels) ... ok
+test_invalid_values_and_schema (test_buoc_4.FeatureTests.test_invalid_values_and_schema) ... ok
+test_manual_lags_and_groups (test_buoc_4.FeatureTests.test_manual_lags_and_groups) ... ok
+test_missing_history_stays_missing_and_grid_gaps_fail (test_buoc_4.FeatureTests.test_missing_history_stays_missing_and_grid_gaps_fail) ... ok
+test_timezone_units_and_input_not_modified (test_buoc_4.FeatureTests.test_timezone_units_and_input_not_modified) ... ok
+test_unknown_target_can_be_predicted (test_buoc_4.FeatureTests.test_unknown_target_can_be_predicted) ... ok
+test_zero_counts_are_real_history_not_missing (test_buoc_4.FeatureTests.test_zero_counts_are_real_history_not_missing) ... ok
+test_calendar_quality_target_and_service_are_checked (test_buoc_5.SplitTests.test_calendar_quality_target_and_service_are_checked) ... ok
+test_cv_refuses_future_and_schema_refuses_target (test_buoc_5.SplitTests.test_cv_refuses_future_and_schema_refuses_target) ... ok
+test_cv_rejects_duplicate_or_incomplete_zone_grid (test_buoc_5.SplitTests.test_cv_rejects_duplicate_or_incomplete_zone_grid) ... ok
+test_factory_pipeline_is_fresh_and_F0_has_no_scaler (test_buoc_5.SplitTests.test_factory_pipeline_is_fresh_and_F0_has_no_scaler) ... ok
+test_load_split_keeps_labels_out_of_X (test_buoc_5.SplitTests.test_load_split_keeps_labels_out_of_X) ... ok
+test_main_splits_and_cv_boundaries (test_buoc_5.SplitTests.test_main_splits_and_cv_boundaries) ... ok
+test_ready_flags_null_or_wrong_type_are_rejected (test_buoc_5.SplitTests.test_ready_flags_null_or_wrong_type_are_rejected) ... ok
+test_scaler_learns_train_only_and_tree_keeps_values (test_buoc_5.SplitTests.test_scaler_learns_train_only_and_tree_keeps_values) ... ok
+test_schema_contract_shared_by_both_modules (test_buoc_5.SplitTests.test_schema_contract_shared_by_both_modules) ... ok
+test_sklearn_cv_really_refits_preprocessing_each_fold (test_buoc_5.SplitTests.test_sklearn_cv_really_refits_preprocessing_each_fold) ... ok
+test_split_files_is_reproducible_and_updates_readmes (test_buoc_5.SplitTests.test_split_files_is_reproducible_and_updates_readmes) ... ok
+test_baselines_do_not_read_target (test_buoc_6.BaselineTests.test_baselines_do_not_read_target) ... ok
+test_changed_development_or_frozen_choice_blocks_test_before_read (test_buoc_6.BaselineTests.test_changed_development_or_frozen_choice_blocks_test_before_read) ... ok
+test_corrupt_error_run_or_reference_labels_rejected (test_buoc_6.BaselineTests.test_corrupt_error_run_or_reference_labels_rejected) ... ok
+test_duplicate_or_mislabelled_catalog_rejected (test_buoc_6.BaselineTests.test_duplicate_or_mislabelled_catalog_rejected) ... ok
+test_gridsearch_scorers_use_same_clipping_and_negative_sign (test_buoc_6.BaselineTests.test_gridsearch_scorers_use_same_clipping_and_negative_sign) ... ok
+test_large_finite_errors_do_not_overflow_metrics (test_buoc_6.BaselineTests.test_large_finite_errors_do_not_overflow_metrics) ... ok
+test_metrics_manual_and_clipping (test_buoc_6.BaselineTests.test_metrics_manual_and_clipping) ... ok
+test_metrics_reject_invalid_or_misaligned_vectors (test_buoc_6.BaselineTests.test_metrics_reject_invalid_or_misaligned_vectors) ... ok
+test_nonnumeric_vectors_rejected_and_nullable_numeric_allowed (test_buoc_6.BaselineTests.test_nonnumeric_vectors_rejected_and_nullable_numeric_allowed) ... ok
+test_prediction_keys_raw_values_and_reference (test_buoc_6.BaselineTests.test_prediction_keys_raw_values_and_reference) ... ok
+test_reversed_catalog_still_processes_development_before_test (test_buoc_6.BaselineTests.test_reversed_catalog_still_processes_development_before_test) ... ok
+test_runner_protects_test_and_freezes_selection (test_buoc_6.BaselineTests.test_runner_protects_test_and_freezes_selection) ... ok
+test_selection_refuses_test_scores (test_buoc_6.BaselineTests.test_selection_refuses_test_scores) ... ok
+
+----------------------------------------------------------------------
+Ran 43 tests in 27.991s
+
+OK

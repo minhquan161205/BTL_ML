@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "created_utc": "2026-12-23T08:16:23.057094+00:00",
+  "prediction_files": 40,
+  "prediction_rows": 447200,
+  "metrics_match_sklearn": true,
+  "cv_mean_std_verified": true,
+  "reference_chosen_only_on_validation": true,
+  "grouped_error_rows_verified": 1360,
+  "test_scores_generated": false
+}

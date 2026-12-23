@@ -1,0 +1,11 @@
+{
+  "candidate": "Seasonal_BatchEnsemble_MLP",
+  "settings": {
+    "kind": "batch_ensemble",
+    "width": 64,
+    "members": 4,
+    "epochs": 40
+  },
+  "selected_on": "May only",
+  "normalized_MAE": 0.6794706249455287
+}

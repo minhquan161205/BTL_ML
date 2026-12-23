@@ -1,0 +1,10 @@
+{
+  "selected": "TSMixer_BN_residual168_cov45",
+  "family_winners": {
+    "tsmixer": "TSMixer_BN_residual168_cov45"
+  },
+  "primary_seed": 42,
+  "robustness_seed": 73,
+  "selection_split": "May only",
+  "selection_aggregates_both_seeds": true
+}

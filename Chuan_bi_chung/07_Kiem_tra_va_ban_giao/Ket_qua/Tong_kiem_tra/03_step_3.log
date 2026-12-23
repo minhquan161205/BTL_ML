@@ -1,0 +1,4 @@
+yellow: 10 selected from 75 eligible zones; ids=[132, 237, 236, 161, 186, 162, 142, 230, 138, 170]; hourly rows=43,430
+green: 10 selected from 16 eligible zones; ids=[74, 75, 41, 166, 95, 82, 43, 97, 7, 244]; hourly rows=43,430
+PASSED: selection, CSV/JSON/Parquet consistency, exact step-2 subset, original input hashes and statistics unchanged.
+

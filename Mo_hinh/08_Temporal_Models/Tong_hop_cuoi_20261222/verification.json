@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "rounds": {
+    "Ket_qua_20261222": {
+      "prediction_tables": 48,
+      "cv_fits": 54,
+      "train_refits": 36
+    },
+    "Ket_qua_revision_20261222": {
+      "prediction_tables": 44,
+      "cv_fits": 48,
+      "train_refits": 32
+    },
+    "Ket_qua_normalization_20261222": {
+      "prediction_tables": 20,
+      "cv_fits": 24,
+      "train_refits": 16
+    }
+  },
+  "preserved_old_blend": true,
+  "main_four_models_unchanged": true,
+  "new_prediction_tables": 112,
+  "new_cv_fits": 126,
+  "new_train_refits": 84,
+  "fit_calls": 0
+}

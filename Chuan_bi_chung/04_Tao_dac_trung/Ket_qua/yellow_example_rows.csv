@@ -1,0 +1,6 @@
+﻿service_type,zone_id,target_hour,pickup_count,quality_flag,hour,day_of_week,is_weekend,lag_1,lag_2,lag_24,lag_168,rolling_mean_24,history_ready,sample_usable
+yellow,132,2023-01-08 00:00:00-05:00,194,observed_pickups,0,6,1,297.0,414.0,113.0,258.0,214.91666666666666,True,True
+yellow,132,2023-01-08 01:00:00-05:00,43,observed_pickups,1,6,1,194.0,297.0,64.0,117.0,218.29166666666666,True,True
+yellow,132,2023-01-08 02:00:00-05:00,1,observed_pickups,2,6,1,43.0,194.0,20.0,14.0,217.41666666666666,True,True
+yellow,132,2023-01-08 03:00:00-05:00,6,observed_pickups,3,6,1,1.0,43.0,31.0,13.0,216.625,True,True
+yellow,132,2023-01-08 04:00:00-05:00,7,observed_pickups,4,6,1,6.0,1.0,10.0,10.0,215.58333333333334,True,True

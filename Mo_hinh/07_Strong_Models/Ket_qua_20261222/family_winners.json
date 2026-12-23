@@ -1,0 +1,9 @@
+{
+  "selection_split": "May only",
+  "models": {
+    "catboost": "CatBoost_seasonal_sqrt",
+    "lightgbm": "LightGBM_seasonal_MAE",
+    "tabm_official": "TabM_official_seasonal",
+    "xgboost": "XGBoost_seasonal_sqrt"
+  }
+}

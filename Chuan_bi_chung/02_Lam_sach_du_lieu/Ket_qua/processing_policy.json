@@ -1,0 +1,43 @@
+{
+  "created_utc": "2026-12-03T14:45:08.633938+00:00",
+  "timezone": "America/New_York",
+  "source_start": "2023-01-01",
+  "source_end_exclusive": "2023-07-01",
+  "preserve_raw": true,
+  "keep_rule": "within filename month AND integer zone 1..263 AND valid local pickup time",
+  "outside_month_policy": "quarantine; do not reassign to neighboring files",
+  "null_unused_fields_policy": "retain trips with valid pickup time and zone",
+  "duplicate_policy": "no deduplication without unique trip identity",
+  "zero_policy": "Assume complete monthly source for a globally observed hour; flag inferred zeros explicitly. Global presence cannot prove completeness.",
+  "time_policy": "timezone-aware America/New_York; spring-forward hour absent; no ambiguous fall-back hours in this period",
+  "future_features_note": "shift(24/168) means elapsed hours on this grid; local same-clock-time day/week lags require calendar-aware lookup across DST",
+  "zone_selection": "none; full 1..263 grid; six-month zone statistics are descriptive only, not for selecting zones",
+  "services": [
+    {
+      "service_type": "yellow",
+      "raw_rows": 19493620,
+      "kept_trips": 19269389,
+      "quarantined_trips": 224231,
+      "hourly_rows": 1142209,
+      "zones": 263,
+      "hours": 4343,
+      "observed_pickup_hours": 427252,
+      "assumed_zero_hours": 714957,
+      "missing_source_hours": 0,
+      "output_bytes": 2519545
+    },
+    {
+      "service_type": "green",
+      "raw_rows": 405180,
+      "kept_trips": 403973,
+      "quarantined_trips": 1207,
+      "hourly_rows": 1142209,
+      "zones": 263,
+      "hours": 4343,
+      "observed_pickup_hours": 113880,
+      "assumed_zero_hours": 1028329,
+      "missing_source_hours": 0,
+      "output_bytes": 2119071
+    }
+  ]
+}

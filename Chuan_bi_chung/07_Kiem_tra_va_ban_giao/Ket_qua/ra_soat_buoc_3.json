@@ -1,0 +1,44 @@
+{
+  "created_utc": "2026-12-20T07:16:24.300281+00:00",
+  "status": "passed",
+  "services": {
+    "yellow": {
+      "ids": [
+        132,
+        237,
+        236,
+        161,
+        186,
+        162,
+        142,
+        230,
+        138,
+        170
+      ],
+      "rows": 43430,
+      "january_statistics_unchanged": true,
+      "selected_table_unchanged": true,
+      "exact_step_2_subset": true,
+      "input_sha256": "404ff395a7b5acc73b6e8a48dc02107969ecb3d64a87ee46158f5957be2474d5"
+    },
+    "green": {
+      "ids": [
+        74,
+        75,
+        41,
+        166,
+        95,
+        82,
+        43,
+        97,
+        7,
+        244
+      ],
+      "rows": 43430,
+      "january_statistics_unchanged": true,
+      "selected_table_unchanged": true,
+      "exact_step_2_subset": true,
+      "input_sha256": "5fa11a793f4a3bd4c223a53e0fdba6a84dd9e0638911d35a05384eb9a7aec07b"
+    }
+  }
+}

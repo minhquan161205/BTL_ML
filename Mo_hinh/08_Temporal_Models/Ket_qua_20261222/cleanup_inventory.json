@@ -1,0 +1,261 @@
+{
+  "status": "archived_pruned",
+  "policy": "Retain every checkpoint selected by May for June family comparisons, both services/seeds. Retain all CV/validation/test tables, figures, source and configuration. Unselected weights can be retrained; old verification receipts describe pre-cleanup state.",
+  "deleted": [
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/models/green_DeepAR_NB_residual_168_seed42.pt",
+      "bytes": 4239889,
+      "sha256": "fd960a22530dc11873d3b5c7f79f33ec989c30ede1cd7b4bccc4233f4f7e10f6"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/models/green_DeepAR_NB_residual_168_seed42_training.json",
+      "bytes": 665,
+      "sha256": "5645e61c2ff3fd7f22172815539f57e32f0253f6f0b310d8aa307147ce142412"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/models/green_DeepAR_NB_residual_168_seed73.pt",
+      "bytes": 4239889,
+      "sha256": "2cd458c0d7944e1c9796e8e290014eb64475b20d41da53e3fed80fd30df757a8"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/models/green_DeepAR_NB_residual_168_seed73_training.json",
+      "bytes": 663,
+      "sha256": "a81d2abfb4ae5fd65cffeb1dc381f187f81e8482e3833b6ee0a0687d24e7344a"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/models/green_DeepAR_NB_residual_48_seed42.pt",
+      "bytes": 4239889,
+      "sha256": "50a61b51cffb2b048682ddc566f12651b9a1570a370e40c841796a4b35d24285"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/models/green_DeepAR_NB_residual_48_seed42_training.json",
+      "bytes": 667,
+      "sha256": "2803a8aac23332cfde40f492ae5b5c6d55fd1d2a8891846657244b8485b26bdb"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/models/green_DeepAR_NB_residual_48_seed73.pt",
+      "bytes": 4239889,
+      "sha256": "e71b5be8066609a5ff2a7bf4d04f577ec93277afeb616f0f24b5b77ff6855e53"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/models/green_DeepAR_NB_residual_48_seed73_training.json",
+      "bytes": 669,
+      "sha256": "6d5c5d4629f50230c4b5cfe571f3019297d1b5a95913de6c6ecfe00e2a1d8b9b"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/models/green_TFT_compact_residual_168_seed42.pt",
+      "bytes": 4612555,
+      "sha256": "756d20fa16510b0121858dd7a6caea0d8fef47ead51ddf252972243a804e64cf"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/models/green_TFT_compact_residual_168_seed42_training.json",
+      "bytes": 676,
+      "sha256": "5dad8e8c17ece63ea881828017263c6c2f6573c54e06288acafd577fb262ed71"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/models/green_TFT_compact_residual_168_seed73.pt",
+      "bytes": 4612555,
+      "sha256": "40c71b2ee614776785c43e7adaf7c2de5d8f0a60bcdc913018a10d0173168b40"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/models/green_TFT_compact_residual_168_seed73_training.json",
+      "bytes": 680,
+      "sha256": "c0e69262795f224d62db28184df6f2cfbfd81fa44c6bfc4b063d8eb9b23da138"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/models/green_TFT_compact_residual_48_seed42.pt",
+      "bytes": 4612555,
+      "sha256": "6fae5606419ce99515a618d29e56d6db563c0fa3ea04870323850f8690628d57"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/models/green_TFT_compact_residual_48_seed42_training.json",
+      "bytes": 678,
+      "sha256": "778f0b116d8d7d405320d73c163b90404efbb633eb386726fb149a659f5a3bad"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/models/green_TFT_compact_residual_48_seed73.pt",
+      "bytes": 4612555,
+      "sha256": "2251c9f914f49b8ee2761afdd8faa362fc0a8693b5b827f297f2501df09a62ba"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/models/green_TFT_compact_residual_48_seed73_training.json",
+      "bytes": 679,
+      "sha256": "0dc979fefab8b1598cbc49d1f033b4050410547c03a252d97b9648c670aacf09"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/models/green_TSMixer_direct_168_seed42.pt",
+      "bytes": 4567689,
+      "sha256": "67b564b6d64563b4db9ab43a3c0f490897e9a3becb65f9cf94d2310350658e2b"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/models/green_TSMixer_direct_168_seed42_training.json",
+      "bytes": 676,
+      "sha256": "645120e43404f46d2fc931a68c4686d1b1ce93de2bc2794b11e9a00f14fc9fda"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/models/green_TSMixer_direct_168_seed73.pt",
+      "bytes": 4567689,
+      "sha256": "09dc8a5a87ecabd674fc1c42f3ef3be2379aeb861a104ab34082458bec58e835"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/models/green_TSMixer_direct_168_seed73_training.json",
+      "bytes": 677,
+      "sha256": "828357882958f23a83fc9d7c006d5aaa5585cfebbccc58e613517acc62bef6b1"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/models/green_TSMixer_residual_336_seed42.pt",
+      "bytes": 4595337,
+      "sha256": "5883e9fc5020e84b262882b372da7fb4c8e5aef807db47ac7ac49d0cbd9df27a"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/models/green_TSMixer_residual_336_seed42_training.json",
+      "bytes": 676,
+      "sha256": "7e44b259af099349ee2255bb687345de9d3620ffa7a0ebe39ec1a03d95096002"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/models/green_TSMixer_residual_336_seed73.pt",
+      "bytes": 4595337,
+      "sha256": "eb464e6fd7a3e4a25dd43bb7fba6e7e6780388248854eb1486273b0721ffbc96"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/models/green_TSMixer_residual_336_seed73_training.json",
+      "bytes": 675,
+      "sha256": "9ff3b6534d82690f7f61e9227ccecb7f84cb1fc4fb03888b8468276f574bc3ad"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/models/yellow_DeepAR_NB_residual_168_seed42.pt",
+      "bytes": 4357713,
+      "sha256": "0c516c4222962b25b9e8cfd2182fab33109b6461e5ce761d0f6e802dbb5c4507"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/models/yellow_DeepAR_NB_residual_168_seed42_training.json",
+      "bytes": 659,
+      "sha256": "83390295375b98b6fc790056bf646919e57bf925d3ecff5bf6a272278d0739a7"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/models/yellow_DeepAR_NB_residual_168_seed73.pt",
+      "bytes": 4357713,
+      "sha256": "0382f41925ed8071ff6ffd097f0255b2c1c878367f55cab19a3474b58ff642af"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/models/yellow_DeepAR_NB_residual_168_seed73_training.json",
+      "bytes": 660,
+      "sha256": "b3df16665ab3f4dfe085cab0b551e1db4df32c81790ad29486fc2783661ae9cb"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/models/yellow_DeepAR_NB_residual_48_seed42.pt",
+      "bytes": 4357713,
+      "sha256": "24f60a2357cad271e88c04fa7105e23b247812fbf7937a73a04c5ed69399f16e"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/models/yellow_DeepAR_NB_residual_48_seed42_training.json",
+      "bytes": 661,
+      "sha256": "02783e6296e28e90ff8879f6c4869b086e39d82c22edb980f0e692aafd1f654a"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/models/yellow_DeepAR_NB_residual_48_seed73.pt",
+      "bytes": 4357713,
+      "sha256": "8db3bb38e1378641ef18d3a2909d7a224ab03e83152fd537cbc053f0b6faa14f"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/models/yellow_DeepAR_NB_residual_48_seed73_training.json",
+      "bytes": 659,
+      "sha256": "dc39059c8df98b463be2f30ccc8bb5a55369b8a933506d541acfad6f64b14192"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/models/yellow_TFT_compact_residual_168_seed42.pt",
+      "bytes": 4730379,
+      "sha256": "ee599e14c1a70ff490a47f9ee8627a57fe5ca791fa78284d3ae1fed28281a140"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/models/yellow_TFT_compact_residual_168_seed42_training.json",
+      "bytes": 674,
+      "sha256": "1db6da94520e30d6ba0b7e7329f95bccc9934212750186477761be7d83c72925"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/models/yellow_TFT_compact_residual_168_seed73.pt",
+      "bytes": 4730379,
+      "sha256": "311956c20575a4962091c3e6cdd40b00b008805e6fbce41b581991e088457df2"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/models/yellow_TFT_compact_residual_168_seed73_training.json",
+      "bytes": 679,
+      "sha256": "e9b4bc7e6e570a4675f6949671cd0318ef89d6461ebbbdef765a5202ea7b9d67"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/models/yellow_TFT_compact_residual_48_seed42.pt",
+      "bytes": 4730379,
+      "sha256": "079a18d00f21f3453dc582488bf99c96efb7fa41d3d170eaadc16a237b7a43f3"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/models/yellow_TFT_compact_residual_48_seed42_training.json",
+      "bytes": 677,
+      "sha256": "e8aee438c451f51536a1eb2349ce7bc1a2e90745134081e072196fbcfe885f02"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/models/yellow_TFT_compact_residual_48_seed73.pt",
+      "bytes": 4730379,
+      "sha256": "8bfa2bc612f981251879a4cc0ba79853e56773b500bb8b68f9f9b5d695a85ba7"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/models/yellow_TFT_compact_residual_48_seed73_training.json",
+      "bytes": 677,
+      "sha256": "05ae59d2d144479fa7d62cdb48452152fd849c6c7569a544511f6cfe941c9651"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/models/yellow_TSMixer_direct_168_seed42.pt",
+      "bytes": 4666569,
+      "sha256": "9b59f9ddf334974c27afee2683ba885cbe9b09f31ee6104144e13cc6813cec04"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/models/yellow_TSMixer_direct_168_seed42_training.json",
+      "bytes": 683,
+      "sha256": "5b372d44c268edbde2f19922b190e19730dbd6b346f6773e338dc3ec096d815a"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/models/yellow_TSMixer_direct_168_seed73.pt",
+      "bytes": 4666569,
+      "sha256": "22f36c69c339aa959d5817b9f2012934b19c886f56b351189ffe84b76f7a1e16"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/models/yellow_TSMixer_direct_168_seed73_training.json",
+      "bytes": 685,
+      "sha256": "1b3c33581c208063b41859db9619fc8b64bacc9da3aed1612e47b931a6701d3d"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/models/yellow_TSMixer_residual_336_seed42.pt",
+      "bytes": 4713161,
+      "sha256": "71be2092ed3ce564ef6c7b1184734dc3f13a40fe23106d97b6a3bd1770850292"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/models/yellow_TSMixer_residual_336_seed42_training.json",
+      "bytes": 678,
+      "sha256": "25f897a1647fc32400bc0a8285bc4be728cde50c8feb77e107c9440dbe3a3605"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/models/yellow_TSMixer_residual_336_seed73.pt",
+      "bytes": 4713161,
+      "sha256": "8c7829f068b93a104e3883e3ea57c96b760dacdacd37129ec93374533618a0fb"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/models/yellow_TSMixer_residual_336_seed73_training.json",
+      "bytes": 681,
+      "sha256": "dcce202a8fb2156c0999ae8e83acdbea42a8777c9b278b11dcc94f2d15c1a9c1"
+    }
+  ],
+  "retained_pt_files": [
+    "green_DeepAR_NB_direct_48_seed42.pt",
+    "green_DeepAR_NB_direct_48_seed73.pt",
+    "green_TFT_compact_direct_48_seed42.pt",
+    "green_TFT_compact_direct_48_seed73.pt",
+    "green_TSMixer_residual_168_seed42.pt",
+    "green_TSMixer_residual_168_seed73.pt",
+    "yellow_DeepAR_NB_direct_48_seed42.pt",
+    "yellow_DeepAR_NB_direct_48_seed73.pt",
+    "yellow_TFT_compact_direct_48_seed42.pt",
+    "yellow_TFT_compact_direct_48_seed73.pt",
+    "yellow_TSMixer_residual_168_seed42.pt",
+    "yellow_TSMixer_residual_168_seed73.pt"
+  ],
+  "full_checkpoint_replay_available": false
+}

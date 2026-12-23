@@ -1,0 +1,95 @@
+{
+  "status": "completed",
+  "started_utc": "2026-12-22T16:47:40.405719+00:00",
+  "fixed_recipe": {
+    "chronos_weight": 0.5,
+    "context": 672,
+    "grouping": "joint_zones",
+    "cross_learning": false,
+    "horizon_hours": 1
+  },
+  "months": [
+    2,
+    3,
+    4
+  ],
+  "training": "RF cloned and refit on expanding prefixes from Jan8; no fit using validation labels; Chronos no fine-tune",
+  "context_history": "Observed January1 onward, always strictly earlier than origin. Ten zones per service.",
+  "model_selection_limitation": "Retrospective audit of a recipe informed by May in earlier rounds. These backtests are not independent untouched hyperparameter-selection holdouts.",
+  "existing_RF_hyperparameters_shared_between_services": false,
+  "shared_ensemble_parameters": true,
+  "common_RF_control": "Yellow checkpoint hyperparameters also fit on Green; secondary predeclared diagnostic only",
+  "original_RF_parameters": {
+    "yellow": {
+      "days": 112,
+      "max_features": 0.3,
+      "min_samples_leaf": 15,
+      "n_estimators": 240,
+      "n_jobs": 6,
+      "pool": 0.25,
+      "power": 0.5,
+      "random_state": 42,
+      "smooth": 0.1
+    },
+    "green": {
+      "days": 112,
+      "max_features": 0.3,
+      "min_samples_leaf": 25,
+      "n_estimators": 240,
+      "n_jobs": 6,
+      "pool": 0.8,
+      "power": 0.4,
+      "random_state": 42,
+      "smooth": 0.1
+    }
+  },
+  "weight_sensitivity": [
+    0,
+    0.1,
+    0.25,
+    0.4,
+    0.5,
+    0.6,
+    0.75,
+    0.9,
+    1.0
+  ],
+  "no_weight_change_based_on_June": true,
+  "bootstrap": {
+    "repetitions": 5000,
+    "seed": 20261222,
+    "block_days": [
+      1,
+      3,
+      7
+    ],
+    "paired_across_zones": true
+  },
+  "operational_replay": {
+    "contiguous_hours": 24,
+    "May_start": "2023-05-01",
+    "June_origins": 12,
+    "seed": 20261222
+  },
+  "protected_sha256": {
+    "Mo_hinh/07_Strong_Models/Ket_qua_blend_20261222/comparison.csv": "f3d4560f953638302a4acbf1aa6e63656bcfb8692ee143984da2a1648ed42317",
+    "Mo_hinh/07_Strong_Models/Ket_qua_blend_20261222/manifest.json": "3b5071310271e3976c52c9bde743b5831cedde511aa8b48bdbbb028d3b4fd999",
+    "Mo_hinh/07_Strong_Models/Ket_qua_blend_20261222/protocol.json": "36a64d314e41b519aec3d6753ce585a16b9bc975b4a349bb7fed0a13d5011675",
+    "Mo_hinh/07_Strong_Models/Ket_qua_blend_20261222/selected_configuration.json": "648ad3f574e30e308f754869047ac2d094f3a4e00f93ec653171428762c060bb",
+    "Mo_hinh/07_Strong_Models/Ket_qua_blend_20261222/validation_search.csv": "b8fc81e403fe0f25cc9c3dd336968846333b3031be4a84e6b5f5ae584ddf7266",
+    "Mo_hinh/07_Strong_Models/Ket_qua_blend_20261222/predictions/green_test.parquet": "318631b757e73e1ced31c1d7051d0cdad23a4b37a420dad18a626aa618c2f2b9",
+    "Mo_hinh/07_Strong_Models/Ket_qua_blend_20261222/predictions/green_validation.parquet": "d9e7a95f63a88c57fd48bc52f8783cb281518517b23390e88b4a6119e91597db",
+    "Mo_hinh/07_Strong_Models/Ket_qua_blend_20261222/predictions/yellow_test.parquet": "7c59fca8d1bf5d7c836f609a22a97c488c64ccc505d57b383c43090533323eb9",
+    "Mo_hinh/07_Strong_Models/Ket_qua_blend_20261222/predictions/yellow_validation.parquet": "34b84240d8db703379ee7e78c8bdab165063b975de130e9bbd9e6733169b035a",
+    "Mo_hinh/04_Random_Forest/rf_v2/Ket_qua/Yellow/20261214T104804Z_3d7f77ea/pipeline.joblib": "bb95d8716ae9e07416cd376ba2123f439adde458de7625c67fda779ba8a5fcf3",
+    "Mo_hinh/04_Random_Forest/rf_v2/Ket_qua/Green/20261214T104804Z_3d7f77ea/pipeline.joblib": "b77213e3ec95620a252875931b473f5e6a58e9a4cbc64ab0ac4ffa7aba9f34b8"
+  },
+  "source_sha256": {
+    "Mo_hinh/09_RF_Chronos_Validation/ensemble.py": "83c10dae7476bc7e57a0e38a0dec3d804cd78d86668e22f2936ddf0430985a35",
+    "Mo_hinh/09_RF_Chronos_Validation/run_backtest.py": "286eb83e2c74a7fe5039cd06bc0277b48a9c0ec01e8173dd633508d5345b3f12"
+  },
+  "pretraining_overlap": "Chronos source list includes NYC TLC; published cutoff2025-01-15. Exact overlap with project2023 not established.",
+  "June_reused": true,
+  "finished_utc": "2026-12-22T17:05:57.704893+00:00",
+  "protected_unchanged": true
+}

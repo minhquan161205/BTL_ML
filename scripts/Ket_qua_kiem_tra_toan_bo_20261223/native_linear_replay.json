@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "service": "yellow",
+      "split": "validation",
+      "rows": 7440,
+      "max_difference": 1.1368683772161603e-13
+    },
+    {
+      "service": "yellow",
+      "split": "test",
+      "rows": 7200,
+      "max_difference": 1.1368683772161603e-13
+    },
+    {
+      "service": "green",
+      "split": "validation",
+      "rows": 7440,
+      "max_difference": 1.8041124150158794e-16
+    },
+    {
+      "service": "green",
+      "split": "test",
+      "rows": 7200,
+      "max_difference": 3.552713678800501e-15
+    }
+  ],
+  "no_fit": true,
+  "rows": 29280
+}

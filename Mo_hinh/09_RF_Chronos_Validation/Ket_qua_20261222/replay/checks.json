@@ -1,0 +1,68 @@
+{
+  "status": "passed",
+  "fresh_forecast_requests": 72,
+  "forecast_rows": 720,
+  "exact_average": true,
+  "checks": [
+    {
+      "service": "yellow",
+      "test": "repeatability",
+      "status": "passed"
+    },
+    {
+      "service": "yellow",
+      "test": "future_input_rejected",
+      "status": "passed"
+    },
+    {
+      "service": "yellow",
+      "test": "RF_future_prefix_invariance",
+      "status": "passed"
+    },
+    {
+      "service": "yellow",
+      "test": "Chronos_cross_origin_isolation",
+      "status": "passed"
+    },
+    {
+      "service": "yellow",
+      "test": "RF_cold_reload",
+      "status": "passed"
+    },
+    {
+      "service": "green",
+      "test": "repeatability",
+      "status": "passed"
+    },
+    {
+      "service": "green",
+      "test": "future_input_rejected",
+      "status": "passed"
+    },
+    {
+      "service": "green",
+      "test": "RF_future_prefix_invariance",
+      "status": "passed"
+    },
+    {
+      "service": "green",
+      "test": "Chronos_cross_origin_isolation",
+      "status": "passed"
+    },
+    {
+      "service": "green",
+      "test": "RF_cold_reload",
+      "status": "passed"
+    },
+    {
+      "service": "yellow",
+      "test": "full_pretrained_checkpoint_reload",
+      "status": "passed"
+    }
+  ],
+  "Chronos_load_seconds": 9.376095800078474,
+  "RSS_before_MiB": 92.00390625,
+  "steady_RSS_MiB": 866.3671875,
+  "model_reload_extra_memory_excluded": true,
+  "timing_scope": "Warm in-process history validation + feature creation + RF/Chronos inference + combination; excludes file I/O and cold model loading; no GPU."
+}

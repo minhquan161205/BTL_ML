@@ -311,7 +311,7 @@ code {display:block; margin:8px 0; font-size:.825rem; color:var(--soft)}
   .month {order:-1}
   #reset {width:100%}
   .field select {font-size:.9rem}
-  nav {gap:12px; overflow:auto}
+  nav {gap:12px; overflow-x:auto; overflow-y:hidden}
   nav .icon,.separator {display:none}
   nav a,#source {font-size:.85rem}
   .bar .brand {font-size:1.1rem}

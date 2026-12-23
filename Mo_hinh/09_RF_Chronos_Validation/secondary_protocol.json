@@ -1,0 +1,13 @@
+{
+  "recorded_utc": "2026-12-22T16:53:14.362843+00:00",
+  "variants": [
+    "fixed50_50",
+    "shared_weight_from_Feb_Apr_OOF",
+    "shared_weight_from_May"
+  ],
+  "weight_estimator": "weighted median of residual-crossing roots; minimize service-balanced normalized MAE",
+  "weight_constraints": "one common number in[0,1], both services",
+  "June_used_for_weight_estimation": false,
+  "replaces_original": false,
+  "limitation": "Registered during retrospective backtest execution. June and May have been examined in earlier research; not an independent preregistered trial."
+}

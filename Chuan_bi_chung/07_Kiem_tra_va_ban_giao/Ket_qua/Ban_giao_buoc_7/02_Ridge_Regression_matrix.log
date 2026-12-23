@@ -1,0 +1,9 @@
+PASS yellow_F1_base: alpha=1; CV MAE=23.432455
+PASS green_F1_base: alpha=1; CV MAE=2.086637
+PASS yellow_F1_interaction: alpha=1; CV MAE=20.111951
+PASS green_F1_interaction: alpha=1; CV MAE=1.889335
+PASS yellow_F2_base: alpha=1; CV MAE=23.461242
+PASS green_F2_base: alpha=1; CV MAE=2.089855
+PASS yellow_F2_interaction: alpha=1; CV MAE=20.352360
+PASS green_F2_interaction: alpha=1; CV MAE=1.890198
+

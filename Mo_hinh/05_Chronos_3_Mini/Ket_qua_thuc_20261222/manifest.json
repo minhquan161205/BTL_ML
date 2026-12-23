@@ -1,0 +1,61 @@
+{
+  "status": "completed",
+  "model_id": "amazon/chronos-3-mini",
+  "protocol": {
+    "horizon_hours": 1,
+    "selection_split": "validation",
+    "selection_month": 5,
+    "test_month": 6,
+    "no_finetuning": true,
+    "point_forecast": "median q0.5, clipped at zero, not rounded",
+    "context_lengths": [
+      168,
+      336,
+      672
+    ],
+    "grouping": [
+      "independent",
+      "joint_zones"
+    ],
+    "shared_configuration": true,
+    "selection": "mean(MAE / lag_168_MAE) across Yellow and Green",
+    "rolling_history": "Only target hours strictly before the forecast origin are passed to the model.",
+    "cross_learning": false,
+    "snap_integers": false,
+    "pretraining_overlap": "NYC TLC and Taxi appear in the published training sources; exact overlap with 2023 is unverified. This is not certified uncontaminated zero-shot evaluation.",
+    "main_models_unchanged": true
+  },
+  "sources": {
+    "model": "https://huggingface.co/amazon/chronos-3-mini",
+    "api": "https://amazon-science.github.io/chronos-forecasting/latest/chronos-3/api-pipeline/",
+    "training_data": "https://huggingface.co/amazon/chronos-3-mini/blob/main/TRAINING_DATA.md"
+  },
+  "predictions_created": true,
+  "started_utc": "2026-12-22T14:17:45.514024+00:00",
+  "input_sha256": {
+    "green_test.parquet": "baae64b78ee047b93b9dcbb93ac9fd27b8052091dcecc1dd39c946c715156777",
+    "green_train.parquet": "f48caf647338111718d766a4cecadf074bda8bda1fef3e7b9a9ccf49a7afbd5d",
+    "green_validation.parquet": "7c6b6c4d4a21733d1ba75b2d2da4f6584c11bb9a672fe9d8b03905f9ddb95d58",
+    "input_manifest.json": "317d1e0415c6df699bc894940e55ac6a1ccc9e0ec8637b7df9fd30f622ea4d15",
+    "references.csv": "f81119f2374dfa29acce31b326427d18a8907d6928f5893b155cd33db1aa3b4d",
+    "yellow_test.parquet": "8df94935f98e3e2a705d19b9242d9d1f5582bd6eef2fcfae7e0c698bd42a01cc",
+    "yellow_train.parquet": "4f226cdbebed7e72fb3a8110b690cf84213ede1755ecd42e312970a5d2cebf34",
+    "yellow_validation.parquet": "74c0902983150ecaa3a0298d07ae11f673f634242f60ecc6d6ed3244031ec3fe"
+  },
+  "device": "cpu",
+  "packages": {
+    "chronos-forecasting": "3.0.0",
+    "torch": "2.14.0",
+    "numpy": "2.4.2",
+    "pandas": "2.3.3",
+    "transformers": "5.17.0"
+  },
+  "model_revision": null,
+  "selected_configuration": {
+    "context": 672,
+    "grouping": "joint_zones",
+    "normalized_MAE": 0.6809185983672585,
+    "selected_on": "May only"
+  },
+  "finished_utc": "2026-12-22T14:43:25.998998+00:00"
+}

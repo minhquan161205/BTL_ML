@@ -1,0 +1,1325 @@
+{
+  "status": "PASS",
+  "prediction_tables": 188,
+  "checks": "Unique zone-hour keys, canonical labels, January-June scope, finite nonnegative forecasts, recomputed errors",
+  "results": [
+    {
+      "file": "Mo_hinh/05_Chronos_3_Mini/Ket_qua_thuc_20261222/green_test.parquet",
+      "service": "green",
+      "n": 7200,
+      "MAE": 1.7275037128561073,
+      "RMSE": 2.686420113930526
+    },
+    {
+      "file": "Mo_hinh/05_Chronos_3_Mini/Ket_qua_thuc_20261222/green_validation_168_independent.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.8555311727427668,
+      "RMSE": 2.9256665782353526
+    },
+    {
+      "file": "Mo_hinh/05_Chronos_3_Mini/Ket_qua_thuc_20261222/green_validation_168_joint_zones.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.8337441994137662,
+      "RMSE": 2.9079763122277362
+    },
+    {
+      "file": "Mo_hinh/05_Chronos_3_Mini/Ket_qua_thuc_20261222/green_validation_336_independent.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.8026864107578031,
+      "RMSE": 2.86395567291791
+    },
+    {
+      "file": "Mo_hinh/05_Chronos_3_Mini/Ket_qua_thuc_20261222/green_validation_336_joint_zones.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.7980504393737804,
+      "RMSE": 2.866980071569625
+    },
+    {
+      "file": "Mo_hinh/05_Chronos_3_Mini/Ket_qua_thuc_20261222/green_validation_672_independent.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.782210083161631,
+      "RMSE": 2.8356613413427207
+    },
+    {
+      "file": "Mo_hinh/05_Chronos_3_Mini/Ket_qua_thuc_20261222/green_validation_672_joint_zones.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.776606643376171,
+      "RMSE": 2.83530962582093
+    },
+    {
+      "file": "Mo_hinh/05_Chronos_3_Mini/Ket_qua_thuc_20261222/yellow_test.parquet",
+      "service": "yellow",
+      "n": 7200,
+      "MAE": 19.81856905725267,
+      "RMSE": 29.820608945020165
+    },
+    {
+      "file": "Mo_hinh/05_Chronos_3_Mini/Ket_qua_thuc_20261222/yellow_validation_168_independent.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 22.330750707400743,
+      "RMSE": 33.57823982304777
+    },
+    {
+      "file": "Mo_hinh/05_Chronos_3_Mini/Ket_qua_thuc_20261222/yellow_validation_168_joint_zones.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 21.759219299336916,
+      "RMSE": 32.75345234131909
+    },
+    {
+      "file": "Mo_hinh/05_Chronos_3_Mini/Ket_qua_thuc_20261222/yellow_validation_336_independent.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 20.390656527139807,
+      "RMSE": 30.884265576286
+    },
+    {
+      "file": "Mo_hinh/05_Chronos_3_Mini/Ket_qua_thuc_20261222/yellow_validation_336_joint_zones.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 20.127414195255568,
+      "RMSE": 30.547318843854733
+    },
+    {
+      "file": "Mo_hinh/05_Chronos_3_Mini/Ket_qua_thuc_20261222/yellow_validation_672_independent.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 19.47993896597175,
+      "RMSE": 29.87515955659733
+    },
+    {
+      "file": "Mo_hinh/05_Chronos_3_Mini/Ket_qua_thuc_20261222/yellow_validation_672_joint_zones.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 19.46964360719086,
+      "RMSE": 29.955423615087657
+    },
+    {
+      "file": "Mo_hinh/06_Modern_Models/Ket_qua_20261222/predictions/green_HGB_F1_MAE_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.893524322870718,
+      "RMSE": 2.9934149795856264
+    },
+    {
+      "file": "Mo_hinh/06_Modern_Models/Ket_qua_20261222/predictions/green_HGB_F1_Poisson_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.8613521412643879,
+      "RMSE": 2.881303193808542
+    },
+    {
+      "file": "Mo_hinh/06_Modern_Models/Ket_qua_20261222/predictions/green_HGB_F1_sqrt_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.850261724608903,
+      "RMSE": 2.8860342366421525
+    },
+    {
+      "file": "Mo_hinh/06_Modern_Models/Ket_qua_20261222/predictions/green_SeasonalHGB_count_MAE_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.7869978472106731,
+      "RMSE": 2.8996830527069886
+    },
+    {
+      "file": "Mo_hinh/06_Modern_Models/Ket_qua_20261222/predictions/green_SeasonalHGB_sqrt_deep_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.7968499575852415,
+      "RMSE": 2.8361081854190413
+    },
+    {
+      "file": "Mo_hinh/06_Modern_Models/Ket_qua_20261222/predictions/green_SeasonalHGB_sqrt_MAE_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.7790961608349112,
+      "RMSE": 2.855525371439661
+    },
+    {
+      "file": "Mo_hinh/06_Modern_Models/Ket_qua_20261222/predictions/green_SeasonalHGB_sqrt_shallow_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.7803456678859295,
+      "RMSE": 2.8217934435042595
+    },
+    {
+      "file": "Mo_hinh/06_Modern_Models/Ket_qua_20261222/predictions/green_SeasonalHGB_weighted_MAE_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.8665443045439007,
+      "RMSE": 2.9086416512277675
+    },
+    {
+      "file": "Mo_hinh/06_Modern_Models/Ket_qua_20261222/predictions/green_Seasonal_BatchEnsemble_MLP_test.parquet",
+      "service": "green",
+      "n": 7200,
+      "MAE": 1.7506217357629632,
+      "RMSE": 2.719448230942605
+    },
+    {
+      "file": "Mo_hinh/06_Modern_Models/Ket_qua_20261222/predictions/green_Seasonal_BatchEnsemble_MLP_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.7875848093056605,
+      "RMSE": 2.8396691504865257
+    },
+    {
+      "file": "Mo_hinh/06_Modern_Models/Ket_qua_20261222/predictions/yellow_HGB_F1_MAE_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 21.79101424036835,
+      "RMSE": 33.119182563652735
+    },
+    {
+      "file": "Mo_hinh/06_Modern_Models/Ket_qua_20261222/predictions/yellow_HGB_F1_Poisson_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 21.388587464217334,
+      "RMSE": 32.50262608312415
+    },
+    {
+      "file": "Mo_hinh/06_Modern_Models/Ket_qua_20261222/predictions/yellow_HGB_F1_sqrt_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 21.41228150921167,
+      "RMSE": 32.50539096093369
+    },
+    {
+      "file": "Mo_hinh/06_Modern_Models/Ket_qua_20261222/predictions/yellow_SeasonalHGB_count_MAE_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 19.60546854769356,
+      "RMSE": 30.524493391992337
+    },
+    {
+      "file": "Mo_hinh/06_Modern_Models/Ket_qua_20261222/predictions/yellow_SeasonalHGB_sqrt_deep_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 19.580486762597726,
+      "RMSE": 30.264247779735136
+    },
+    {
+      "file": "Mo_hinh/06_Modern_Models/Ket_qua_20261222/predictions/yellow_SeasonalHGB_sqrt_MAE_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 19.5531109770815,
+      "RMSE": 30.335729940541974
+    },
+    {
+      "file": "Mo_hinh/06_Modern_Models/Ket_qua_20261222/predictions/yellow_SeasonalHGB_sqrt_shallow_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 19.49208406575772,
+      "RMSE": 30.11804513359681
+    },
+    {
+      "file": "Mo_hinh/06_Modern_Models/Ket_qua_20261222/predictions/yellow_SeasonalHGB_weighted_MAE_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 19.728783099703772,
+      "RMSE": 30.271053242426152
+    },
+    {
+      "file": "Mo_hinh/06_Modern_Models/Ket_qua_20261222/predictions/yellow_Seasonal_BatchEnsemble_MLP_test.parquet",
+      "service": "yellow",
+      "n": 7200,
+      "MAE": 19.930046231041764,
+      "RMSE": 30.04519036677813
+    },
+    {
+      "file": "Mo_hinh/06_Modern_Models/Ket_qua_20261222/predictions/yellow_Seasonal_BatchEnsemble_MLP_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 19.241921994431205,
+      "RMSE": 29.6638312457687
+    },
+    {
+      "file": "Mo_hinh/07_Strong_Models/Ket_qua_blend_20261222/predictions/green_test.parquet",
+      "service": "green",
+      "n": 7200,
+      "MAE": 1.703480169980479,
+      "RMSE": 2.6403066892341442
+    },
+    {
+      "file": "Mo_hinh/07_Strong_Models/Ket_qua_blend_20261222/predictions/green_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.7567065679953184,
+      "RMSE": 2.806410582918972
+    },
+    {
+      "file": "Mo_hinh/07_Strong_Models/Ket_qua_blend_20261222/predictions/yellow_test.parquet",
+      "service": "yellow",
+      "n": 7200,
+      "MAE": 19.228466855244452,
+      "RMSE": 29.110659766568368
+    },
+    {
+      "file": "Mo_hinh/07_Strong_Models/Ket_qua_blend_20261222/predictions/yellow_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 18.838599976795866,
+      "RMSE": 29.276673338407193
+    },
+    {
+      "file": "Mo_hinh/07_Strong_Models/Ket_qua_20261222/predictions/green_CatBoost_F1_native_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.8107016275438552,
+      "RMSE": 2.851610165445057
+    },
+    {
+      "file": "Mo_hinh/07_Strong_Models/Ket_qua_20261222/predictions/green_CatBoost_seasonal_count_MAE_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.7731161895826992,
+      "RMSE": 2.8182586808263506
+    },
+    {
+      "file": "Mo_hinh/07_Strong_Models/Ket_qua_20261222/predictions/green_CatBoost_seasonal_sqrt_test.parquet",
+      "service": "green",
+      "n": 7200,
+      "MAE": 1.7327371473766842,
+      "RMSE": 2.670870275865879
+    },
+    {
+      "file": "Mo_hinh/07_Strong_Models/Ket_qua_20261222/predictions/green_CatBoost_seasonal_sqrt_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.7765224745097397,
+      "RMSE": 2.8058104849000287
+    },
+    {
+      "file": "Mo_hinh/07_Strong_Models/Ket_qua_20261222/predictions/green_LightGBM_F1_Poisson_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.8647500648247832,
+      "RMSE": 2.8829503751101195
+    },
+    {
+      "file": "Mo_hinh/07_Strong_Models/Ket_qua_20261222/predictions/green_LightGBM_seasonal_count_MAE_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.7857431766299343,
+      "RMSE": 2.8883958952235744
+    },
+    {
+      "file": "Mo_hinh/07_Strong_Models/Ket_qua_20261222/predictions/green_LightGBM_seasonal_MAE_test.parquet",
+      "service": "green",
+      "n": 7200,
+      "MAE": 1.7463665798484818,
+      "RMSE": 2.7197920572128225
+    },
+    {
+      "file": "Mo_hinh/07_Strong_Models/Ket_qua_20261222/predictions/green_LightGBM_seasonal_MAE_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.7787616609210815,
+      "RMSE": 2.8522878015585564
+    },
+    {
+      "file": "Mo_hinh/07_Strong_Models/Ket_qua_20261222/predictions/green_LightGBM_seasonal_sqrt_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.786245755892396,
+      "RMSE": 2.8197519733734198
+    },
+    {
+      "file": "Mo_hinh/07_Strong_Models/Ket_qua_20261222/predictions/green_TabM_official_F1_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.793872274746677,
+      "RMSE": 2.8325705588666295
+    },
+    {
+      "file": "Mo_hinh/07_Strong_Models/Ket_qua_20261222/predictions/green_TabM_official_seasonal_test.parquet",
+      "service": "green",
+      "n": 7200,
+      "MAE": 1.741070681019006,
+      "RMSE": 2.683993097252636
+    },
+    {
+      "file": "Mo_hinh/07_Strong_Models/Ket_qua_20261222/predictions/green_TabM_official_seasonal_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.7616397653202922,
+      "RMSE": 2.7596550010585865
+    },
+    {
+      "file": "Mo_hinh/07_Strong_Models/Ket_qua_20261222/predictions/green_XGBoost_F1_Poisson_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.8621615710197597,
+      "RMSE": 2.889883195887756
+    },
+    {
+      "file": "Mo_hinh/07_Strong_Models/Ket_qua_20261222/predictions/green_XGBoost_seasonal_count_MAE_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.7938023442828126,
+      "RMSE": 2.856073068423963
+    },
+    {
+      "file": "Mo_hinh/07_Strong_Models/Ket_qua_20261222/predictions/green_XGBoost_seasonal_sqrt_test.parquet",
+      "service": "green",
+      "n": 7200,
+      "MAE": 1.7486287980569422,
+      "RMSE": 2.711110425619162
+    },
+    {
+      "file": "Mo_hinh/07_Strong_Models/Ket_qua_20261222/predictions/green_XGBoost_seasonal_sqrt_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.7890335592879685,
+      "RMSE": 2.829962313821806
+    },
+    {
+      "file": "Mo_hinh/07_Strong_Models/Ket_qua_20261222/predictions/yellow_CatBoost_F1_native_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 21.641610079858914,
+      "RMSE": 32.80056498918308
+    },
+    {
+      "file": "Mo_hinh/07_Strong_Models/Ket_qua_20261222/predictions/yellow_CatBoost_seasonal_count_MAE_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 19.483994022821367,
+      "RMSE": 30.275176905842315
+    },
+    {
+      "file": "Mo_hinh/07_Strong_Models/Ket_qua_20261222/predictions/yellow_CatBoost_seasonal_sqrt_test.parquet",
+      "service": "yellow",
+      "n": 7200,
+      "MAE": 19.70504652980338,
+      "RMSE": 29.924421501794907
+    },
+    {
+      "file": "Mo_hinh/07_Strong_Models/Ket_qua_20261222/predictions/yellow_CatBoost_seasonal_sqrt_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 19.335148312334997,
+      "RMSE": 29.906159758410126
+    },
+    {
+      "file": "Mo_hinh/07_Strong_Models/Ket_qua_20261222/predictions/yellow_LightGBM_F1_Poisson_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 21.69772967098446,
+      "RMSE": 32.838815880778675
+    },
+    {
+      "file": "Mo_hinh/07_Strong_Models/Ket_qua_20261222/predictions/yellow_LightGBM_seasonal_count_MAE_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 19.58667463823297,
+      "RMSE": 30.418565820798328
+    },
+    {
+      "file": "Mo_hinh/07_Strong_Models/Ket_qua_20261222/predictions/yellow_LightGBM_seasonal_MAE_test.parquet",
+      "service": "yellow",
+      "n": 7200,
+      "MAE": 19.87006971390421,
+      "RMSE": 30.195115603975093
+    },
+    {
+      "file": "Mo_hinh/07_Strong_Models/Ket_qua_20261222/predictions/yellow_LightGBM_seasonal_MAE_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 19.518901114449264,
+      "RMSE": 30.2943219862064
+    },
+    {
+      "file": "Mo_hinh/07_Strong_Models/Ket_qua_20261222/predictions/yellow_LightGBM_seasonal_sqrt_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 19.561895128574378,
+      "RMSE": 30.229933146111925
+    },
+    {
+      "file": "Mo_hinh/07_Strong_Models/Ket_qua_20261222/predictions/yellow_TabM_official_F1_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 20.738547850807624,
+      "RMSE": 31.581978094684
+    },
+    {
+      "file": "Mo_hinh/07_Strong_Models/Ket_qua_20261222/predictions/yellow_TabM_official_seasonal_test.parquet",
+      "service": "yellow",
+      "n": 7200,
+      "MAE": 19.818860495085158,
+      "RMSE": 29.990005079694853
+    },
+    {
+      "file": "Mo_hinh/07_Strong_Models/Ket_qua_20261222/predictions/yellow_TabM_official_seasonal_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 19.114793347209435,
+      "RMSE": 29.483927741655023
+    },
+    {
+      "file": "Mo_hinh/07_Strong_Models/Ket_qua_20261222/predictions/yellow_XGBoost_F1_Poisson_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 21.448110760684294,
+      "RMSE": 32.428930600480996
+    },
+    {
+      "file": "Mo_hinh/07_Strong_Models/Ket_qua_20261222/predictions/yellow_XGBoost_seasonal_count_MAE_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 19.586892813399736,
+      "RMSE": 30.395867694472607
+    },
+    {
+      "file": "Mo_hinh/07_Strong_Models/Ket_qua_20261222/predictions/yellow_XGBoost_seasonal_sqrt_test.parquet",
+      "service": "yellow",
+      "n": 7200,
+      "MAE": 19.94624796521618,
+      "RMSE": 30.231168214915876
+    },
+    {
+      "file": "Mo_hinh/07_Strong_Models/Ket_qua_20261222/predictions/yellow_XGBoost_seasonal_sqrt_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 19.525171122876092,
+      "RMSE": 30.19522747506121
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_revision_20261222/predictions/green_DeepAR_scaled_direct48_long_seed42_test.parquet",
+      "service": "green",
+      "n": 7200,
+      "MAE": 1.8041666666666667,
+      "RMSE": 2.8208056374809742
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_revision_20261222/predictions/green_DeepAR_scaled_direct48_long_seed42_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.7923387096774193,
+      "RMSE": 2.8711346151817096
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_revision_20261222/predictions/green_DeepAR_scaled_direct48_long_seed73_test.parquet",
+      "service": "green",
+      "n": 7200,
+      "MAE": 1.794861111111111,
+      "RMSE": 2.7938175793467024
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_revision_20261222/predictions/green_DeepAR_scaled_direct48_long_seed73_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.7830645161290322,
+      "RMSE": 2.896002064396579
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_revision_20261222/predictions/green_DeepAR_scaled_direct48_seed42_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.8196236559139785,
+      "RMSE": 2.9604925483831668
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_revision_20261222/predictions/green_DeepAR_scaled_direct48_seed73_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.819220430107527,
+      "RMSE": 2.9781236425151203
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_revision_20261222/predictions/green_DeepAR_scaled_residual48_long_seed42_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.8043010752688171,
+      "RMSE": 2.9486191410064606
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_revision_20261222/predictions/green_DeepAR_scaled_residual48_long_seed73_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.8149193548387097,
+      "RMSE": 2.9438974605214283
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_revision_20261222/predictions/green_DeepAR_scaled_residual48_seed42_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.8364247311827957,
+      "RMSE": 3.084146942931124
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_revision_20261222/predictions/green_DeepAR_scaled_residual48_seed73_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.8393817204301075,
+      "RMSE": 3.082359625386865
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_revision_20261222/predictions/green_TFT_residual48_cov45_long_seed42_test.parquet",
+      "service": "green",
+      "n": 7200,
+      "MAE": 1.7716264448521866,
+      "RMSE": 2.765561235346519
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_revision_20261222/predictions/green_TFT_residual48_cov45_long_seed42_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.8051038621894775,
+      "RMSE": 2.935026949931946
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_revision_20261222/predictions/green_TFT_residual48_cov45_long_seed73_test.parquet",
+      "service": "green",
+      "n": 7200,
+      "MAE": 1.7560665977042582,
+      "RMSE": 2.760931168759374
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_revision_20261222/predictions/green_TFT_residual48_cov45_long_seed73_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.7952861877018085,
+      "RMSE": 2.9313558627537932
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_revision_20261222/predictions/green_TFT_residual48_cov45_seed42_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.8109724262268634,
+      "RMSE": 2.978831009842423
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_revision_20261222/predictions/green_TFT_residual48_cov45_seed73_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.810504269411647,
+      "RMSE": 2.970343227777697
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_revision_20261222/predictions/green_TSMixer_residual168_cov45_long_seed42_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 2.039668363404851,
+      "RMSE": 3.2758162420478976
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_revision_20261222/predictions/green_TSMixer_residual168_cov45_long_seed73_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 2.016093294859253,
+      "RMSE": 3.22281139925813
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_revision_20261222/predictions/green_TSMixer_residual168_cov45_seed42_test.parquet",
+      "service": "green",
+      "n": 7200,
+      "MAE": 1.8620903576372398,
+      "RMSE": 2.947739902656872
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_revision_20261222/predictions/green_TSMixer_residual168_cov45_seed42_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.915061190748407,
+      "RMSE": 3.0761401180806343
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_revision_20261222/predictions/green_TSMixer_residual168_cov45_seed73_test.parquet",
+      "service": "green",
+      "n": 7200,
+      "MAE": 1.8520460369479326,
+      "RMSE": 2.913122182938504
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_revision_20261222/predictions/green_TSMixer_residual168_cov45_seed73_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.907859624994378,
+      "RMSE": 3.1026302655386027
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_revision_20261222/predictions/yellow_DeepAR_scaled_direct48_long_seed42_test.parquet",
+      "service": "yellow",
+      "n": 7200,
+      "MAE": 21.38722222222222,
+      "RMSE": 32.2599295652603
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_revision_20261222/predictions/yellow_DeepAR_scaled_direct48_long_seed42_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 20.731048387096774,
+      "RMSE": 32.11437264072781
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_revision_20261222/predictions/yellow_DeepAR_scaled_direct48_long_seed73_test.parquet",
+      "service": "yellow",
+      "n": 7200,
+      "MAE": 21.375833333333333,
+      "RMSE": 32.19600130450985
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_revision_20261222/predictions/yellow_DeepAR_scaled_direct48_long_seed73_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 20.866129032258065,
+      "RMSE": 32.323981576319404
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_revision_20261222/predictions/yellow_DeepAR_scaled_direct48_seed42_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 21.715725806451612,
+      "RMSE": 33.27782811551892
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_revision_20261222/predictions/yellow_DeepAR_scaled_direct48_seed73_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 21.7505376344086,
+      "RMSE": 33.33547708160279
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_revision_20261222/predictions/yellow_DeepAR_scaled_residual48_long_seed42_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 21.48736559139785,
+      "RMSE": 32.745992121174154
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_revision_20261222/predictions/yellow_DeepAR_scaled_residual48_long_seed73_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 21.60510752688172,
+      "RMSE": 32.93719585768864
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_revision_20261222/predictions/yellow_DeepAR_scaled_residual48_seed42_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 23.61814516129032,
+      "RMSE": 35.82631526673372
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_revision_20261222/predictions/yellow_DeepAR_scaled_residual48_seed73_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 22.899193548387096,
+      "RMSE": 34.998540676181996
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_revision_20261222/predictions/yellow_TFT_residual48_cov45_long_seed42_test.parquet",
+      "service": "yellow",
+      "n": 7200,
+      "MAE": 20.08820308962216,
+      "RMSE": 30.425738134342513
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_revision_20261222/predictions/yellow_TFT_residual48_cov45_long_seed42_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 19.849033813482972,
+      "RMSE": 30.759318476635162
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_revision_20261222/predictions/yellow_TFT_residual48_cov45_long_seed73_test.parquet",
+      "service": "yellow",
+      "n": 7200,
+      "MAE": 20.036143054875236,
+      "RMSE": 30.63422562364964
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_revision_20261222/predictions/yellow_TFT_residual48_cov45_long_seed73_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 19.78365285940949,
+      "RMSE": 30.798741688448192
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_revision_20261222/predictions/yellow_TFT_residual48_cov45_seed42_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 20.129917082154464,
+      "RMSE": 31.22551001600686
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_revision_20261222/predictions/yellow_TFT_residual48_cov45_seed73_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 20.234705862170586,
+      "RMSE": 31.566079958365357
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_revision_20261222/predictions/yellow_TSMixer_residual168_cov45_long_seed42_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 21.407699103901784,
+      "RMSE": 32.90376967404769
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_revision_20261222/predictions/yellow_TSMixer_residual168_cov45_long_seed73_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 21.362787744495016,
+      "RMSE": 32.96534073366148
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_revision_20261222/predictions/yellow_TSMixer_residual168_cov45_seed42_test.parquet",
+      "service": "yellow",
+      "n": 7200,
+      "MAE": 20.412828238954148,
+      "RMSE": 30.83447721854322
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_revision_20261222/predictions/yellow_TSMixer_residual168_cov45_seed42_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 20.044629645615977,
+      "RMSE": 31.009252851619657
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_revision_20261222/predictions/yellow_TSMixer_residual168_cov45_seed73_test.parquet",
+      "service": "yellow",
+      "n": 7200,
+      "MAE": 20.58167959317565,
+      "RMSE": 31.232386456246676
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_revision_20261222/predictions/yellow_TSMixer_residual168_cov45_seed73_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 20.254193168702304,
+      "RMSE": 31.321913216881953
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_normalization_20261222/predictions/green_TSMixer_BN_residual168_cov45_seed42_test.parquet",
+      "service": "green",
+      "n": 7200,
+      "MAE": 1.8499002595618368,
+      "RMSE": 2.9006276126139614
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_normalization_20261222/predictions/green_TSMixer_BN_residual168_cov45_seed42_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.8899690456448062,
+      "RMSE": 3.1096177181758984
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_normalization_20261222/predictions/green_TSMixer_BN_residual168_cov45_seed73_test.parquet",
+      "service": "green",
+      "n": 7200,
+      "MAE": 1.837555268253717,
+      "RMSE": 2.8577158207161504
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_normalization_20261222/predictions/green_TSMixer_BN_residual168_cov45_seed73_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.8741259958394754,
+      "RMSE": 3.04005946821054
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_normalization_20261222/predictions/green_TSMixer_reference_direct168_seed42_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.851579334879274,
+      "RMSE": 2.9406494445883373
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_normalization_20261222/predictions/green_TSMixer_reference_direct168_seed73_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.8207039691788214,
+      "RMSE": 2.904211485291242
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_normalization_20261222/predictions/green_TSMixer_reference_residual168_cov45_long_seed42_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 2.006884860095157,
+      "RMSE": 3.19190440059267
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_normalization_20261222/predictions/green_TSMixer_reference_residual168_cov45_long_seed73_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 2.002026228810991,
+      "RMSE": 3.203066440238487
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_normalization_20261222/predictions/green_TSMixer_reference_residual168_cov45_seed42_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.8776024914516878,
+      "RMSE": 3.0177346843899584
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_normalization_20261222/predictions/green_TSMixer_reference_residual168_cov45_seed73_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.9173709279426965,
+      "RMSE": 3.1042943685004114
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_normalization_20261222/predictions/yellow_TSMixer_BN_residual168_cov45_seed42_test.parquet",
+      "service": "yellow",
+      "n": 7200,
+      "MAE": 20.435198862175973,
+      "RMSE": 30.76478603622998
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_normalization_20261222/predictions/yellow_TSMixer_BN_residual168_cov45_seed42_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 19.70415308353321,
+      "RMSE": 30.59736488271073
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_normalization_20261222/predictions/yellow_TSMixer_BN_residual168_cov45_seed73_test.parquet",
+      "service": "yellow",
+      "n": 7200,
+      "MAE": 19.969547898620366,
+      "RMSE": 30.245519095917835
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_normalization_20261222/predictions/yellow_TSMixer_BN_residual168_cov45_seed73_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 19.440510438951435,
+      "RMSE": 30.32582162033076
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_normalization_20261222/predictions/yellow_TSMixer_reference_direct168_seed42_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 21.457470280248472,
+      "RMSE": 32.47941958834298
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_normalization_20261222/predictions/yellow_TSMixer_reference_direct168_seed73_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 22.038806882660875,
+      "RMSE": 33.97040373643654
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_normalization_20261222/predictions/yellow_TSMixer_reference_residual168_cov45_long_seed42_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 21.21954300217731,
+      "RMSE": 32.72975924074815
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_normalization_20261222/predictions/yellow_TSMixer_reference_residual168_cov45_long_seed73_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 21.228250270641297,
+      "RMSE": 32.70615600535851
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_normalization_20261222/predictions/yellow_TSMixer_reference_residual168_cov45_seed42_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 19.60098505719134,
+      "RMSE": 30.581256038403673
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_normalization_20261222/predictions/yellow_TSMixer_reference_residual168_cov45_seed73_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 19.64848632725176,
+      "RMSE": 30.61746904247482
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/predictions/green_DeepAR_NB_direct_48_seed42_test.parquet",
+      "service": "green",
+      "n": 7200,
+      "MAE": 1.8390277777777777,
+      "RMSE": 2.9522825444428964
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/predictions/green_DeepAR_NB_direct_48_seed42_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.852956989247312,
+      "RMSE": 3.054478467705644
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/predictions/green_DeepAR_NB_direct_48_seed73_test.parquet",
+      "service": "green",
+      "n": 7200,
+      "MAE": 1.8209722222222222,
+      "RMSE": 2.9546338370618974
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/predictions/green_DeepAR_NB_direct_48_seed73_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.844489247311828,
+      "RMSE": 3.0477164022948733
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/predictions/green_DeepAR_NB_residual_168_seed42_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.8611559139784946,
+      "RMSE": 3.194901011474108
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/predictions/green_DeepAR_NB_residual_168_seed73_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.8779569892473118,
+      "RMSE": 3.237797605369016
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/predictions/green_DeepAR_NB_residual_48_seed42_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.8666666666666667,
+      "RMSE": 3.2109104996183153
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/predictions/green_DeepAR_NB_residual_48_seed73_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.8809139784946236,
+      "RMSE": 3.2406192160181067
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/predictions/green_TFT_compact_direct_48_seed42_test.parquet",
+      "service": "green",
+      "n": 7200,
+      "MAE": 1.9469448183766669,
+      "RMSE": 3.1835477254704343
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/predictions/green_TFT_compact_direct_48_seed42_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.9450238306996643,
+      "RMSE": 3.17124794074241
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/predictions/green_TFT_compact_direct_48_seed73_test.parquet",
+      "service": "green",
+      "n": 7200,
+      "MAE": 1.979972368694014,
+      "RMSE": 3.1895013423451357
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/predictions/green_TFT_compact_direct_48_seed73_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.930248766088037,
+      "RMSE": 3.1122728025925133
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/predictions/green_TFT_compact_residual_168_seed42_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.8768728826795855,
+      "RMSE": 3.177418690120876
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/predictions/green_TFT_compact_residual_168_seed73_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.8799432869039236,
+      "RMSE": 3.1642514059807474
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/predictions/green_TFT_compact_residual_48_seed42_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.8709928589041835,
+      "RMSE": 3.159948961431372
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/predictions/green_TFT_compact_residual_48_seed73_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.8862680252921837,
+      "RMSE": 3.172624150304128
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/predictions/green_TSMixer_direct_168_seed42_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.9767659165846405,
+      "RMSE": 3.156569626638223
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/predictions/green_TSMixer_direct_168_seed73_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.9175007695392254,
+      "RMSE": 3.0718331147335913
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/predictions/green_TSMixer_residual_168_seed42_test.parquet",
+      "service": "green",
+      "n": 7200,
+      "MAE": 1.9011960696222054,
+      "RMSE": 2.9705038975219926
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/predictions/green_TSMixer_residual_168_seed42_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.937849706936107,
+      "RMSE": 3.1583056621113093
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/predictions/green_TSMixer_residual_168_seed73_test.parquet",
+      "service": "green",
+      "n": 7200,
+      "MAE": 1.9087630782566136,
+      "RMSE": 3.0448128457078076
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/predictions/green_TSMixer_residual_168_seed73_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 1.9605680226758924,
+      "RMSE": 3.22619319685873
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/predictions/green_TSMixer_residual_336_seed42_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 2.011947361107475,
+      "RMSE": 3.284244012644265
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/predictions/green_TSMixer_residual_336_seed73_validation.parquet",
+      "service": "green",
+      "n": 7440,
+      "MAE": 2.004083355504178,
+      "RMSE": 3.26382449181655
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/predictions/yellow_DeepAR_NB_direct_48_seed42_test.parquet",
+      "service": "yellow",
+      "n": 7200,
+      "MAE": 26.613194444444446,
+      "RMSE": 40.71790999602564
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/predictions/yellow_DeepAR_NB_direct_48_seed42_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 26.479032258064517,
+      "RMSE": 40.16033390492214
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/predictions/yellow_DeepAR_NB_direct_48_seed73_test.parquet",
+      "service": "yellow",
+      "n": 7200,
+      "MAE": 24.95375,
+      "RMSE": 38.093395825990044
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/predictions/yellow_DeepAR_NB_direct_48_seed73_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 24.70725806451613,
+      "RMSE": 37.45327555050914
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/predictions/yellow_DeepAR_NB_residual_168_seed42_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 29.21760752688172,
+      "RMSE": 45.155649273267265
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/predictions/yellow_DeepAR_NB_residual_168_seed73_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 28.271236559139783,
+      "RMSE": 44.514103117372656
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/predictions/yellow_DeepAR_NB_residual_48_seed42_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 28.71733870967742,
+      "RMSE": 44.607124593680425
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/predictions/yellow_DeepAR_NB_residual_48_seed73_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 28.024327956989247,
+      "RMSE": 44.29422490816442
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/predictions/yellow_TFT_compact_direct_48_seed42_test.parquet",
+      "service": "yellow",
+      "n": 7200,
+      "MAE": 24.69685847968277,
+      "RMSE": 37.08844085745145
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/predictions/yellow_TFT_compact_direct_48_seed42_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 23.44837284374141,
+      "RMSE": 35.501334168992244
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/predictions/yellow_TFT_compact_direct_48_seed73_test.parquet",
+      "service": "yellow",
+      "n": 7200,
+      "MAE": 24.224527682546114,
+      "RMSE": 36.769216272651555
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/predictions/yellow_TFT_compact_direct_48_seed73_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 23.2117482363697,
+      "RMSE": 35.471055365067826
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/predictions/yellow_TFT_compact_residual_168_seed42_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 25.782018885280817,
+      "RMSE": 40.18856149092801
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/predictions/yellow_TFT_compact_residual_168_seed73_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 25.402226885352082,
+      "RMSE": 39.765959821856384
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/predictions/yellow_TFT_compact_residual_48_seed42_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 24.64948618271819,
+      "RMSE": 38.5981187755831
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/predictions/yellow_TFT_compact_residual_48_seed73_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 24.756054954743515,
+      "RMSE": 38.53155117879573
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/predictions/yellow_TSMixer_direct_168_seed42_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 23.991761215323564,
+      "RMSE": 36.50174335211131
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/predictions/yellow_TSMixer_direct_168_seed73_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 24.433030732104214,
+      "RMSE": 36.990785545405046
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/predictions/yellow_TSMixer_residual_168_seed42_test.parquet",
+      "service": "yellow",
+      "n": 7200,
+      "MAE": 22.097849211990834,
+      "RMSE": 33.32896622951671
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/predictions/yellow_TSMixer_residual_168_seed42_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 21.437425325710766,
+      "RMSE": 32.959668569542295
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/predictions/yellow_TSMixer_residual_168_seed73_test.parquet",
+      "service": "yellow",
+      "n": 7200,
+      "MAE": 22.213264232575895,
+      "RMSE": 33.47494273541322
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/predictions/yellow_TSMixer_residual_168_seed73_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 21.41457099841247,
+      "RMSE": 32.965506275822584
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/predictions/yellow_TSMixer_residual_336_seed42_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 22.577698015982424,
+      "RMSE": 34.46982816756553
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_20261222/predictions/yellow_TSMixer_residual_336_seed73_validation.parquet",
+      "service": "yellow",
+      "n": 7440,
+      "MAE": 22.653517342735363,
+      "RMSE": 34.87037170070583
+    },
+    {
+      "file": "Mo_hinh/09_RF_Chronos_Validation/Ket_qua_20261222/predictions/green_fold1.parquet",
+      "service": "green",
+      "n": 6720,
+      "MAE": 1.8105666776395513,
+      "RMSE": 2.813646512829167
+    },
+    {
+      "file": "Mo_hinh/09_RF_Chronos_Validation/Ket_qua_20261222/predictions/green_fold2.parquet",
+      "service": "green",
+      "n": 7430,
+      "MAE": 1.790799887779926,
+      "RMSE": 2.742537118112584
+    },
+    {
+      "file": "Mo_hinh/09_RF_Chronos_Validation/Ket_qua_20261222/predictions/green_fold3.parquet",
+      "service": "green",
+      "n": 7200,
+      "MAE": 1.7220827466575839,
+      "RMSE": 2.6674428974754125
+    },
+    {
+      "file": "Mo_hinh/09_RF_Chronos_Validation/Ket_qua_20261222/predictions/yellow_fold1.parquet",
+      "service": "yellow",
+      "n": 6720,
+      "MAE": 17.51037826290041,
+      "RMSE": 26.504763650275343
+    },
+    {
+      "file": "Mo_hinh/09_RF_Chronos_Validation/Ket_qua_20261222/predictions/yellow_fold2.parquet",
+      "service": "yellow",
+      "n": 7430,
+      "MAE": 18.86327559192376,
+      "RMSE": 28.408526105086974
+    },
+    {
+      "file": "Mo_hinh/09_RF_Chronos_Validation/Ket_qua_20261222/predictions/yellow_fold3.parquet",
+      "service": "yellow",
+      "n": 7200,
+      "MAE": 18.158925569378642,
+      "RMSE": 27.296168700474038
+    }
+  ],
+  "failures": [],
+  "checkpoint_replayed": false
+}

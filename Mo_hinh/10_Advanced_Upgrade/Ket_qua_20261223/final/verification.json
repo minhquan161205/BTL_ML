@@ -1,0 +1,280 @@
+{
+  "status": "PASS",
+  "multi_prediction_files": [
+    {
+      "file": "green_CatBoost_own_seed42_test.parquet",
+      "keys_labels_finite_nonnegative": "PASS",
+      "rows": 7150
+    },
+    {
+      "file": "green_CatBoost_own_seed42_validation.parquet",
+      "keys_labels_finite_nonnegative": "PASS",
+      "rows": 7390
+    },
+    {
+      "file": "green_CatBoost_spatial_seed42_test.parquet",
+      "keys_labels_finite_nonnegative": "PASS",
+      "rows": 7150
+    },
+    {
+      "file": "green_CatBoost_spatial_seed42_validation.parquet",
+      "keys_labels_finite_nonnegative": "PASS",
+      "rows": 7390
+    },
+    {
+      "file": "green_Chronos_direct6_seed42_test.parquet",
+      "keys_labels_finite_nonnegative": "PASS",
+      "rows": 7150
+    },
+    {
+      "file": "green_Chronos_direct6_seed42_validation.parquet",
+      "keys_labels_finite_nonnegative": "PASS",
+      "rows": 7390
+    },
+    {
+      "file": "green_RF_Chronos50_direct6_seed42_test.parquet",
+      "keys_labels_finite_nonnegative": "PASS",
+      "rows": 7150
+    },
+    {
+      "file": "green_RF_Chronos50_direct6_seed42_validation.parquet",
+      "keys_labels_finite_nonnegative": "PASS",
+      "rows": 7390
+    },
+    {
+      "file": "green_RF_F1_seed42_test.parquet",
+      "keys_labels_finite_nonnegative": "PASS",
+      "rows": 7150
+    },
+    {
+      "file": "green_RF_F1_seed42_validation.parquet",
+      "keys_labels_finite_nonnegative": "PASS",
+      "rows": 7390
+    },
+    {
+      "file": "green_TCN_adaptive_graph_seed42_test.parquet",
+      "keys_labels_finite_nonnegative": "PASS",
+      "rows": 7150
+    },
+    {
+      "file": "green_TCN_adaptive_graph_seed42_validation.parquet",
+      "keys_labels_finite_nonnegative": "PASS",
+      "rows": 7390
+    },
+    {
+      "file": "green_TCN_adaptive_graph_seed73_test.parquet",
+      "keys_labels_finite_nonnegative": "PASS",
+      "rows": 7150
+    },
+    {
+      "file": "green_TCN_adaptive_graph_seed73_validation.parquet",
+      "keys_labels_finite_nonnegative": "PASS",
+      "rows": 7390
+    },
+    {
+      "file": "green_TCN_fixed_graph_seed42_test.parquet",
+      "keys_labels_finite_nonnegative": "PASS",
+      "rows": 7150
+    },
+    {
+      "file": "green_TCN_fixed_graph_seed42_validation.parquet",
+      "keys_labels_finite_nonnegative": "PASS",
+      "rows": 7390
+    },
+    {
+      "file": "green_TCN_fixed_graph_seed73_test.parquet",
+      "keys_labels_finite_nonnegative": "PASS",
+      "rows": 7150
+    },
+    {
+      "file": "green_TCN_fixed_graph_seed73_validation.parquet",
+      "keys_labels_finite_nonnegative": "PASS",
+      "rows": 7390
+    },
+    {
+      "file": "green_TCN_no_graph_seed42_test.parquet",
+      "keys_labels_finite_nonnegative": "PASS",
+      "rows": 7150
+    },
+    {
+      "file": "green_TCN_no_graph_seed42_validation.parquet",
+      "keys_labels_finite_nonnegative": "PASS",
+      "rows": 7390
+    },
+    {
+      "file": "green_TCN_no_graph_seed73_test.parquet",
+      "keys_labels_finite_nonnegative": "PASS",
+      "rows": 7150
+    },
+    {
+      "file": "green_TCN_no_graph_seed73_validation.parquet",
+      "keys_labels_finite_nonnegative": "PASS",
+      "rows": 7390
+    },
+    {
+      "file": "yellow_CatBoost_own_seed42_test.parquet",
+      "keys_labels_finite_nonnegative": "PASS",
+      "rows": 7150
+    },
+    {
+      "file": "yellow_CatBoost_own_seed42_validation.parquet",
+      "keys_labels_finite_nonnegative": "PASS",
+      "rows": 7390
+    },
+    {
+      "file": "yellow_CatBoost_spatial_seed42_test.parquet",
+      "keys_labels_finite_nonnegative": "PASS",
+      "rows": 7150
+    },
+    {
+      "file": "yellow_CatBoost_spatial_seed42_validation.parquet",
+      "keys_labels_finite_nonnegative": "PASS",
+      "rows": 7390
+    },
+    {
+      "file": "yellow_Chronos_direct6_seed42_test.parquet",
+      "keys_labels_finite_nonnegative": "PASS",
+      "rows": 7150
+    },
+    {
+      "file": "yellow_Chronos_direct6_seed42_validation.parquet",
+      "keys_labels_finite_nonnegative": "PASS",
+      "rows": 7390
+    },
+    {
+      "file": "yellow_RF_Chronos50_direct6_seed42_test.parquet",
+      "keys_labels_finite_nonnegative": "PASS",
+      "rows": 7150
+    },
+    {
+      "file": "yellow_RF_Chronos50_direct6_seed42_validation.parquet",
+      "keys_labels_finite_nonnegative": "PASS",
+      "rows": 7390
+    },
+    {
+      "file": "yellow_RF_F1_seed42_test.parquet",
+      "keys_labels_finite_nonnegative": "PASS",
+      "rows": 7150
+    },
+    {
+      "file": "yellow_RF_F1_seed42_validation.parquet",
+      "keys_labels_finite_nonnegative": "PASS",
+      "rows": 7390
+    },
+    {
+      "file": "yellow_TCN_adaptive_graph_seed42_test.parquet",
+      "keys_labels_finite_nonnegative": "PASS",
+      "rows": 7150
+    },
+    {
+      "file": "yellow_TCN_adaptive_graph_seed42_validation.parquet",
+      "keys_labels_finite_nonnegative": "PASS",
+      "rows": 7390
+    },
+    {
+      "file": "yellow_TCN_adaptive_graph_seed73_test.parquet",
+      "keys_labels_finite_nonnegative": "PASS",
+      "rows": 7150
+    },
+    {
+      "file": "yellow_TCN_adaptive_graph_seed73_validation.parquet",
+      "keys_labels_finite_nonnegative": "PASS",
+      "rows": 7390
+    },
+    {
+      "file": "yellow_TCN_fixed_graph_seed42_test.parquet",
+      "keys_labels_finite_nonnegative": "PASS",
+      "rows": 7150
+    },
+    {
+      "file": "yellow_TCN_fixed_graph_seed42_validation.parquet",
+      "keys_labels_finite_nonnegative": "PASS",
+      "rows": 7390
+    },
+    {
+      "file": "yellow_TCN_fixed_graph_seed73_test.parquet",
+      "keys_labels_finite_nonnegative": "PASS",
+      "rows": 7150
+    },
+    {
+      "file": "yellow_TCN_fixed_graph_seed73_validation.parquet",
+      "keys_labels_finite_nonnegative": "PASS",
+      "rows": 7390
+    },
+    {
+      "file": "yellow_TCN_no_graph_seed42_test.parquet",
+      "keys_labels_finite_nonnegative": "PASS",
+      "rows": 7150
+    },
+    {
+      "file": "yellow_TCN_no_graph_seed42_validation.parquet",
+      "keys_labels_finite_nonnegative": "PASS",
+      "rows": 7390
+    },
+    {
+      "file": "yellow_TCN_no_graph_seed73_test.parquet",
+      "keys_labels_finite_nonnegative": "PASS",
+      "rows": 7150
+    },
+    {
+      "file": "yellow_TCN_no_graph_seed73_validation.parquet",
+      "keys_labels_finite_nonnegative": "PASS",
+      "rows": 7390
+    }
+  ],
+  "fresh_inference": [
+    {
+      "service": "yellow",
+      "part": "validation",
+      "origin": "2023-05-02T00:00:00-04:00",
+      "n": 60,
+      "seconds": 0.4339499999769032,
+      "max_absolute_difference": 0.000152587890625
+    },
+    {
+      "service": "yellow",
+      "part": "test",
+      "origin": "2023-06-02T00:00:00-04:00",
+      "n": 60,
+      "seconds": 0.43289960001129657,
+      "max_absolute_difference": 7.62939453125e-05
+    },
+    {
+      "service": "green",
+      "part": "validation",
+      "origin": "2023-05-02T00:00:00-04:00",
+      "n": 60,
+      "seconds": 0.22034359991084784,
+      "max_absolute_difference": 5.7220458984375e-06
+    },
+    {
+      "service": "green",
+      "part": "test",
+      "origin": "2023-06-02T00:00:00-04:00",
+      "n": 60,
+      "seconds": 0.23653290001675487,
+      "max_absolute_difference": 7.62939453125e-06
+    }
+  ],
+  "integrated_policy": [
+    {
+      "service": "yellow",
+      "rows": 60,
+      "h1_frozen_champion": true,
+      "h2_h6_selected": true,
+      "custom_history_requires_new_calibration": true
+    },
+    {
+      "service": "green",
+      "rows": 60,
+      "h1_frozen_champion": true,
+      "h2_h6_selected": true,
+      "custom_history_requires_new_calibration": true
+    }
+  ],
+  "protected_files": 592,
+  "input_digests_checked": 26,
+  "future_actual_rejected": true,
+  "map_implementation": true,
+  "browser_visual_tested": false
+}

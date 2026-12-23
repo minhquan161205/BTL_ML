@@ -1,0 +1,133 @@
+{
+  "status": "archived_pruned",
+  "policy": "Retain every checkpoint selected by May for June family comparisons, both services/seeds. Retain all CV/validation/test tables, figures, source and configuration. Unselected weights can be retrained; old verification receipts describe pre-cleanup state.",
+  "deleted": [
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_normalization_20261222/models/green_TSMixer_reference_direct168_seed42.pt",
+      "bytes": 4584049,
+      "sha256": "19de5efabf176527ca9132196d259bf3fc19b061ce005510a97322b2804675a8"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_normalization_20261222/models/green_TSMixer_reference_direct168_seed42_training.json",
+      "bytes": 676,
+      "sha256": "8659e1d89b127fe75d8b5b3bbde9b48595c1c37c5b89cff0e63fc26c004ccbfa"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_normalization_20261222/models/green_TSMixer_reference_direct168_seed73.pt",
+      "bytes": 4584049,
+      "sha256": "b470413a138a875ec95d5f2d2d0d9f9fccafb92c5536b4d0a7a8e6f03e156d87"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_normalization_20261222/models/green_TSMixer_reference_direct168_seed73_training.json",
+      "bytes": 678,
+      "sha256": "56bb682e109cdcd2d958bbf2092a716c8e2eac857eb84d235b9e9ccdda1939e2"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_normalization_20261222/models/green_TSMixer_reference_residual168_cov45_long_seed42.pt",
+      "bytes": 4593649,
+      "sha256": "e6e92cbed506471bd7fdc5b8f899cf9afe0c328fe44a3ed0885fed29014262b4"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_normalization_20261222/models/green_TSMixer_reference_residual168_cov45_long_seed42_training.json",
+      "bytes": 1914,
+      "sha256": "1d792e940e989ae7aa0a1f646f26b9a2e93f6f5364dd46c2710d52456e98bc08"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_normalization_20261222/models/green_TSMixer_reference_residual168_cov45_long_seed73.pt",
+      "bytes": 4593649,
+      "sha256": "138f68b87d92a4bfb616a6afe8de80fe6c69ab615130d9a43426ab1001fd448e"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_normalization_20261222/models/green_TSMixer_reference_residual168_cov45_long_seed73_training.json",
+      "bytes": 1909,
+      "sha256": "23fb96f1055e5b50505bc80dbbd32dd6e71bd129768d4a2f6ca7141a3d9e3609"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_normalization_20261222/models/green_TSMixer_reference_residual168_cov45_seed42.pt",
+      "bytes": 4593137,
+      "sha256": "b36ac700d221ddb6c28ce1761b72367768b7a00d9f71bf7ecc59bc118f418bd4"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_normalization_20261222/models/green_TSMixer_reference_residual168_cov45_seed42_training.json",
+      "bytes": 678,
+      "sha256": "fd25f5e6560a3df91057d1c3ad19ad0f4c3572a2dcfd7ed2a5198065a7af19bf"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_normalization_20261222/models/green_TSMixer_reference_residual168_cov45_seed73.pt",
+      "bytes": 4593137,
+      "sha256": "9bc1c4ebe13d4c7e935ae2d3e3f95ed68bc9a1342778c4c944f9fc30dbcada58"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_normalization_20261222/models/green_TSMixer_reference_residual168_cov45_seed73_training.json",
+      "bytes": 672,
+      "sha256": "7f909dcb05371ad4351e5ddf310978e2ce73d83bed59077a335430673eac8cfa"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_normalization_20261222/models/yellow_TSMixer_reference_direct168_seed42.pt",
+      "bytes": 4701873,
+      "sha256": "4ec2dde32f7fa5fdbad32fa0ea1038554af7f8572188f578614189dc800b5cf3"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_normalization_20261222/models/yellow_TSMixer_reference_direct168_seed42_training.json",
+      "bytes": 686,
+      "sha256": "c145ed7a77e98437de64c4241170c9bf8d2f3c124dbdce18aa798c9d26f824f0"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_normalization_20261222/models/yellow_TSMixer_reference_direct168_seed73.pt",
+      "bytes": 4701873,
+      "sha256": "b2d5d4197502b5792a29ed17fc4773a640379e5468f5f9e2659d108eebd697e4"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_normalization_20261222/models/yellow_TSMixer_reference_direct168_seed73_training.json",
+      "bytes": 685,
+      "sha256": "e98ba797970748b7498d6704d2de2732794e913ef738eb41230ccb94251ba316"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_normalization_20261222/models/yellow_TSMixer_reference_residual168_cov45_long_seed42.pt",
+      "bytes": 4711473,
+      "sha256": "ae74316a6adbd8473865358917d55492ed79b48da145cc40dfb48cc5f04d6e5a"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_normalization_20261222/models/yellow_TSMixer_reference_residual168_cov45_long_seed42_training.json",
+      "bytes": 1921,
+      "sha256": "c1db11c98d053e82229b7f6bf99f7b6ad9a4c8c6349aadeb6c173758fb754e03"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_normalization_20261222/models/yellow_TSMixer_reference_residual168_cov45_long_seed73.pt",
+      "bytes": 4711473,
+      "sha256": "899672a65c74a5a9a83b402d0db8206182b211e9f5c6bb40dc9dac86a0369cfd"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_normalization_20261222/models/yellow_TSMixer_reference_residual168_cov45_long_seed73_training.json",
+      "bytes": 1918,
+      "sha256": "7ddcfaf56457e84b522d747d8a263b45c1307980dea585f87f93912105f477be"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_normalization_20261222/models/yellow_TSMixer_reference_residual168_cov45_seed42.pt",
+      "bytes": 4710897,
+      "sha256": "5c54c82dd8228bcaf9d72529393043a44f28e9ee7d207a16ff6bfdbf2a155880"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_normalization_20261222/models/yellow_TSMixer_reference_residual168_cov45_seed42_training.json",
+      "bytes": 680,
+      "sha256": "8a6e380efcf974762bb3b5dc10e9f405667d3fe0da5a0c0144daba54c2f1138f"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_normalization_20261222/models/yellow_TSMixer_reference_residual168_cov45_seed73.pt",
+      "bytes": 4710897,
+      "sha256": "edb68da7ee35e84f6084ddd992736824f9e99d09ac8eb1770770c3dc8840774e"
+    },
+    {
+      "file": "Mo_hinh/08_Temporal_Models/Ket_qua_normalization_20261222/models/yellow_TSMixer_reference_residual168_cov45_seed73_training.json",
+      "bytes": 677,
+      "sha256": "15ef0f97524a74e65aef7945b58194d6d99c8eabfcfa58fd1473d2e5a3e25a09"
+    }
+  ],
+  "retained_pt_files": [
+    "green_TSMixer_BN_residual168_cov45_seed42.pt",
+    "green_TSMixer_BN_residual168_cov45_seed73.pt",
+    "yellow_TSMixer_BN_residual168_cov45_seed42.pt",
+    "yellow_TSMixer_BN_residual168_cov45_seed73.pt"
+  ],
+  "full_checkpoint_replay_available": false
+}

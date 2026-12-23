@@ -152,7 +152,22 @@ def load_geo_and_weather(project_root):
     coords_path = Path(project_root) / 'nyc_taxi_zone_coordinates.csv'
     weather_path = Path(project_root) / 'nyc_zone_weather_2023.csv'
     if not coords_path.is_file() or not weather_path.is_file():
-        raise FileNotFoundError('Missing nyc_taxi_zone_coordinates.csv or nyc_zone_weather_2023.csv')
+        # F2 no longer uses coordinates as inputs. A separately identified exact
+        # weather snapshot can reproduce the21 columns without inventing CSVs.
+        packaged = Path(project_root) / 'Chuan_bi_chung/04_Tao_dac_trung/Nguon_F2'
+        snapshot, receipt = packaged / 'weather_snapshot.parquet', packaged / 'manifest.json'
+        if not snapshot.is_file() or not receipt.is_file():
+            raise FileNotFoundError('Missing original F2 CSVs and packaged Nguon_F2 snapshot. Run scripts/recover_f2_snapshot.py when original F2 tables are available.')
+        meta = json.loads(receipt.read_text(encoding='utf8'))
+        if meta['kind'] != 'derived_exact_feature_snapshot' or hashlib.sha256(snapshot.read_bytes()).hexdigest() != meta['sha256']:
+            raise ValueError('F2 snapshot provenance/hash mismatch')
+        weather = pd.read_parquet(snapshot)
+        required = ['zone_id', 'target_hour_utc'] + WEATHER_NUMERIC
+        if not set(required).issubset(weather) or weather[required].isna().any().any() or weather.duplicated(['zone_id','target_hour_utc']).any():
+            raise ValueError('Incomplete F2 weather snapshot')
+        weather['target_hour_utc'] = pd.to_datetime(weather['target_hour_utc'], utc=True)
+        print('F2 uses derived exact weather snapshot; original CSVs remain unavailable; same-hour weather availability is still an assumption.', flush=True)
+        return None, weather, None, snapshot
 
     coords = pd.read_csv(coords_path)
     if not {'LocationID', 'borough', 'latitude', 'longitude'}.issubset(coords.columns):
@@ -225,18 +240,20 @@ def build_features_v2(hourly, coords, weather):
 
     # 4. Ghép thời tiết lõi theo giờ (khớp theo UTC để tránh mơ hồ DST) và kiểm chứng tọa độ vùng.
     frame['target_hour_utc'] = frame['target_hour'].dt.tz_convert('UTC')
-    weather_cols = ['zone_id', 'target_hour_utc', 'latitude', 'longitude'] + WEATHER_NUMERIC
-    frame = frame.merge(coords[['zone_id', 'coord_lat', 'coord_lon']], on='zone_id', how='left', validate='many_to_one')
+    weather_cols = ['zone_id', 'target_hour_utc'] + WEATHER_NUMERIC
+    if coords is not None:
+        weather_cols += ['latitude','longitude']
+        frame = frame.merge(coords[['zone_id', 'coord_lat', 'coord_lon']], on='zone_id', how='left', validate='many_to_one')
     frame = frame.merge(weather[weather_cols], on=['zone_id', 'target_hour_utc'], how='left', validate='one_to_one')
 
-    if frame['coord_lat'].isna().any():
+    if coords is not None and frame['coord_lat'].isna().any():
         raise ValueError('Missing coordinate match for some zone_id')
     if frame[WEATHER_NUMERIC].isna().any().any():
         raise ValueError('Missing weather match for some (zone_id, target_hour)')
-    if not np.allclose(frame['latitude'], frame['coord_lat'], atol=1e-6) or not np.allclose(frame['longitude'], frame['coord_lon'], atol=1e-6):
+    if coords is not None and (not np.allclose(frame['latitude'], frame['coord_lat'], atol=1e-6) or not np.allclose(frame['longitude'], frame['coord_lon'], atol=1e-6)):
         raise ValueError('Coordinate mismatch between coordinates CSV and weather CSV')
 
-    frame = frame.drop(columns=['target_hour_utc', 'coord_lat', 'coord_lon', 'latitude', 'longitude'])
+    frame = frame.drop(columns=['target_hour_utc', 'coord_lat', 'coord_lon', 'latitude', 'longitude'], errors='ignore')
     frame['is_precipitation'] = (frame['precipitation'] > 0).astype('int8')
 
     all_features = CATEGORICAL_V2 + NUMERIC_V2
@@ -315,12 +332,13 @@ def run_build_v2(project_root, output_dir, v1_split_dir=None, step3_dir=None):
         'rush_hours_weekday_non_holiday': sorted(RUSH_HOURS),
         'lag_definition': 'lag_k (k in {1,2,24,168}) = pickup_count k elapsed hours before target_hour',
         'rolling_definition': 'rolling_mean_24 and rolling_std_24 computed on shift(1) series (strictly past <= t-1)',
-        'weather_note': 'Hourly meteorological features aligned by UTC timestamp from nyc_zone_weather_2023.csv; assumes short-term weather nowcast/forecast at start of hour t',
+        'weather_note': 'User-confirmed historical aggregated weather and rainfall at target hour, aligned by UTC. Retrospective conditional evaluation with realized weather; not forecasts issued before the taxi forecast origin.',
         'external_sources': {
-            'coordinates_csv': str(coords_path.name),
-            'coordinates_sha256': hashlib.file_digest(coords_path.open('rb'), 'sha256').hexdigest() if hasattr(hashlib, 'file_digest') else hashlib.sha256(coords_path.read_bytes()).hexdigest(),
+            'coordinates_csv': str(coords_path.name) if coords_path else None,
+            'coordinates_sha256': hashlib.sha256(coords_path.read_bytes()).hexdigest() if coords_path else None,
             'weather_csv': str(weather_path.name),
             'weather_sha256': hashlib.sha256(weather_path.read_bytes()).hexdigest(),
+            'weather_source_kind': 'original_csv' if coords_path else 'derived_exact_feature_snapshot',
         },
         'output_columns': OUTPUT_COLUMNS_V2,
         'services': summaries,

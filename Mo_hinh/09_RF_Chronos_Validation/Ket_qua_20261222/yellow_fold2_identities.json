@@ -1,0 +1,18 @@
+{
+  "RF_MSE": 847.6544846218213,
+  "Chronos_MSE": 930.4822610222775,
+  "ensemble_MSE": 807.044355463408,
+  "RF_MAE": 18.962993313902782,
+  "Chronos_MAE": 20.4274476021809,
+  "ensemble_MAE": 18.86327559192376,
+  "mean_error_product": 725.0203381047668,
+  "disagreement_MSE": 328.09606943456504,
+  "MAE_cancellation": 0.8319448661180817,
+  "opposite_error_fraction": 0.19353970390309555,
+  "error_correlation": 0.8149783686758021,
+  "RF_bias": -2.5153758906038686,
+  "Chronos_bias": -3.799372862742695,
+  "ensemble_bias": -3.157374376673282,
+  "mse_better_than_RF": true,
+  "mae_better_than_both": true
+}

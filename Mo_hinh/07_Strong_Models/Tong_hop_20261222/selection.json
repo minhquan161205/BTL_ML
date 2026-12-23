@@ -1,0 +1,14 @@
+{
+  "selected_by_May": "RF_plus_Chronos-3 Mini_w0.5",
+  "criterion": "mean normalized MAE across services",
+  "ranked_configurations": 45,
+  "incumbent_included": true,
+  "test_not_used_to_revise_selection": true,
+  "scope": "Executed single-model and optional pairwise-blend configurations plus the RF incumbent; not all models worldwide.",
+  "unexecuted": {
+    "TabPFN-3.5": "Requires account/license acceptance and a suitable compute setup for all 27,110 train rows.",
+    "Mitra-v2": "Not executed: complete AutoGluon/TabArena stack and suitable compute not available.",
+    "larger_time_series_foundation_models": "Not executed on the CPU/RAM budget of this machine; no reachable Playwright MCP server for Colab."
+  },
+  "repeated_test_limitation": "June has been examined in previous development rounds. Do not describe it as a pristine never-seen holdout for this overall research sequence."
+}

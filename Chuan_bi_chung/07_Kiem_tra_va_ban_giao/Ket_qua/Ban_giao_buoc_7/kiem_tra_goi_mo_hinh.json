@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "started_utc": "2026-12-03T14:49:53.440065+00:00",
+  "copied_package_runs": true,
+  "no_raw_required": true,
+  "different_cwd_works": true,
+  "stale_baseline_rejected_before_fit": true,
+  "final_test_scored": false,
+  "finished_utc": "2026-12-03T14:50:03.569722+00:00"
+}

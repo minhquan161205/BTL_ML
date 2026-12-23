@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "created_utc": "2026-12-02T14:26:09.444795+00:00",
+  "all_18_tables_unchanged": true,
+  "stage4_input_hashes_unchanged": true,
+  "unit_tests_step5": 11,
+  "zone_metadata_copy_matches_step3": true,
+  "partition_rows_and_boundaries_unchanged": true,
+  "full_regression_tests_passed": 30
+}

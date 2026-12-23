@@ -1,0 +1,2 @@
+PASS: 40 prediction files, exact split keys/history, sklearn scores, CV summary and validation-only selection; no test scores.
+

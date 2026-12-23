@@ -1,0 +1,85 @@
+{
+  "status": "passed",
+  "created_utc": "2026-12-12T02:15:15.961198+00:00",
+  "method": "numpy.add.at on raw trips, no groupby reuse",
+  "services": {
+    "yellow": {
+      "raw_rows": 19493620,
+      "kept_rows": 19269389,
+      "quarantined_rows": 224231,
+      "verified_hourly_cells": 1142209,
+      "source_hours_observed": 4343,
+      "per_file": [
+        {
+          "file": "yellow_tripdata_2023-01.parquet",
+          "raw_rows": 3066766,
+          "kept_rows": 3024957
+        },
+        {
+          "file": "yellow_tripdata_2023-02.parquet",
+          "raw_rows": 2913955,
+          "kept_rows": 2876346
+        },
+        {
+          "file": "yellow_tripdata_2023-03.parquet",
+          "raw_rows": 3403766,
+          "kept_rows": 3369121
+        },
+        {
+          "file": "yellow_tripdata_2023-04.parquet",
+          "raw_rows": 3288250,
+          "kept_rows": 3252010
+        },
+        {
+          "file": "yellow_tripdata_2023-05.parquet",
+          "raw_rows": 3513649,
+          "kept_rows": 3475106
+        },
+        {
+          "file": "yellow_tripdata_2023-06.parquet",
+          "raw_rows": 3307234,
+          "kept_rows": 3271849
+        }
+      ]
+    },
+    "green": {
+      "raw_rows": 405180,
+      "kept_rows": 403973,
+      "quarantined_rows": 1207,
+      "verified_hourly_cells": 1142209,
+      "source_hours_observed": 4343,
+      "per_file": [
+        {
+          "file": "green_tripdata_2023-01.parquet",
+          "raw_rows": 68211,
+          "kept_rows": 68006
+        },
+        {
+          "file": "green_tripdata_2023-02.parquet",
+          "raw_rows": 64809,
+          "kept_rows": 64581
+        },
+        {
+          "file": "green_tripdata_2023-03.parquet",
+          "raw_rows": 72044,
+          "kept_rows": 71848
+        },
+        {
+          "file": "green_tripdata_2023-04.parquet",
+          "raw_rows": 65392,
+          "kept_rows": 65232
+        },
+        {
+          "file": "green_tripdata_2023-05.parquet",
+          "raw_rows": 69174,
+          "kept_rows": 68977
+        },
+        {
+          "file": "green_tripdata_2023-06.parquet",
+          "raw_rows": 65550,
+          "kept_rows": 65329
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,9 @@
+contrast,before,after,yellow_May_MAE_reduction_pct,green_May_MAE_reduction_pct
+NB dispersion scaling,DeepAR_NB_direct_48,DeepAR_scaled_direct48,15.08221602516635,1.5849358391798796
+NB training budget,DeepAR_scaled_direct48,DeepAR_scaled_direct48_long,4.300084418455807,1.743434418054901
+TSMixer seasonal residual,TSMixer_direct_168,TSMixer_residual_168,11.508145722865738,-0.10659371385439709
+TSMixer causal covariates,TSMixer_residual_168,TSMixer_residual168_cov45,5.9581203416832595,1.9366040046387978
+TSMixer normalization,TSMixer_residual168_cov45,TSMixer_BN_residual168_cov45,2.8640024974217693,1.5387651770410238
+TSMixer longer training,TSMixer_residual168_cov45,TSMixer_residual168_cov45_long,-6.133340533213594,-6.090653030595883
+TFT causal covariates,TFT_compact_residual_48,TFT_residual48_cov45,18.299401210852007,3.6139143046730493
+TFT longer training,TFT_residual48_cov45,TFT_residual48_cov45_long,1.813311305898102,0.582266503954576

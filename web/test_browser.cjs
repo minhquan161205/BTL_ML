@@ -22,8 +22,12 @@ async function main() {
       assert.equal((await page.request.get(base+path)).status(),404);
     }
     await page.goto(base);
+    await wait(".model-comparison");
+    assert.equal(await page.locator("nav a").count(),3);
+    assert.equal(await page.locator("#records").count(),0);
+    await page.goto(base+"?view=overview&overviewModel=forest&day=2");
     await wait("#plot");
-    assert.equal(await text(".stat:first-child strong"),"44.264");
+    assert.equal(await page.locator(".ov-card").count(),5);
     assert.equal(await page.locator(".matrix td").count(),240);
     await page.keyboard.press("Tab");
     assert.equal(await page.evaluate(()=>document.activeElement.className),"skip");
@@ -41,7 +45,7 @@ async function main() {
     assert.equal(await page.locator(".graph polyline.baseline").count(),1);
     await click("toggleBase");
     await click("source");
-    assert.match(await text("#details"),/Test_thang_6/);
+    assert.match(await text("#mc-body"),/Bốn mô hình/);
     await page.keyboard.press("Escape");
     assert.equal(await page.evaluate(()=>document.activeElement.id),"source");
     await select("heat","bias");
@@ -55,84 +59,58 @@ async function main() {
     await click("rank-10-132");
     assert.equal(await page.inputValue("#zone"),"132");
     assert.equal(await page.locator(".matrix td").count(),24);
-    await click("fullMonth");
+    await select("day",0);
     assert.equal((await exportRows()).length,721);
     await select("zone",0);
-    assert.equal(await text(".stat:nth-child(3) strong"),"19,75");
-    assert.match(await text(".stat:nth-child(3) .meta"),/41,96%/);
-    assert.match(await text(".stat:nth-child(3) .meta"),/11,07%/);
+    assert.equal(await text(".ov-card[aria-pressed=true] .ov-card-score strong"),"19,75");
+
     await click("compare");
-    await wait(".scores");
+    await wait(".model-comparison");
+    assert.equal(await page.locator(".model-comparison tbody tr").count(),6);
+    assert.equal(await page.locator("#mc-period,#mc-zones").count(),0);
+    assert.match(await text(".mc-scope"),/Cả tháng/);
     const scores=async()=> {
       const [header,...rows]=await exportRows();
-      const keys=header.split(",");
-      return rows.map(line=>Object.fromEntries(line.split(",").map((v,i)=>[keys[i],v])));
+      const fields=line=>line.replace(/^\uFEFF/,"").split(",").map(x=>x.replace(/^"|"$/g,""));
+      const keys=fields(header);
+      return rows.map(line=>Object.fromEntries(fields(line).map((v,i)=>[keys[i],v])));
     };
-    assert.equal(await page.locator(".scores tbody tr").count(),1);
-    assert.equal(await text(".scores tbody th"),"Random Forest V2 – F1");
-    assert.equal(await page.locator(".breakdown tbody tr").count(),10);
-    await click("info-score");
-    assert.match(await text("#details"),/WAPE/);
-    await page.keyboard.press("Escape");
     const yellowScores=await scores();
-    assert.equal(yellowScores.length,11);
-    assert.equal(yellowScores[0].samples,"7200");
-    assert.ok(Math.abs(+yellowScores[0].R2-.9470655103914214)<1e-10);
-    assert.ok(Math.abs(+yellowScores[0].WAPE_pct-11.070083126249035)<1e-10);
-    assert.equal(yellowScores[1].zone_id,"132");
-    assert.ok(Math.abs(+yellowScores[1].MAE-30.907544293229442)<1e-10);
-    await page.focus("#drill-132");
-    await page.keyboard.press("Enter");
-    await wait("#back-zones");
-    assert.equal(await page.locator(".breakdown tbody tr").count(),24);
-    await select("day",2);
-    const hourly=await scores();
-    assert.equal(hourly.length,25);
-    assert.equal(hourly[19].hour_ny,"18");
-    assert.equal(hourly[19].actual,"206");
-    assert.equal(hourly[19].R2,"");
-    await click("back-zones");
-    assert.equal(await page.inputValue("#zone"),"0");
-    await select("day",0);
+    assert.equal(yellowScores.length,6);
+    assert.ok(Math.abs(+yellowScores.find(r=>r.model==="RF–Chronos 50/50").MAE-19.228466855244456)<1e-10);
+    await page.locator('[data-mc-model="tree"]').click();
+    await wait("#mc-dialog[open]");
+    assert.equal(await page.locator("#mc-body .line-chart").count(),1);
+    await page.keyboard.press("Escape");
     await select("service","green");
-    await wait(".scores");
-    assert.ok(Math.abs(+(await scores())[0].R2-.889667687206907)<1e-10);
+    assert.ok(Math.abs(+(await scores()).find(r=>r.model==="RF–Chronos 50/50").MAE-1.703480169980479)<1e-10);
+    await page.locator('[data-mc-variant="basic"]').click();
+    assert.equal(await page.inputValue("#month"),"5");
+    assert.equal(await page.isDisabled("#month"),true);
+    assert.equal(await page.locator(".model-comparison tbody tr").count(),5);
+    await page.locator('[data-mc-variant="optimized"]').click();
     await select("month",5);
-    await wait(".scores");
-    assert.equal((await scores())[0].samples,"7440");
     await click("overview");
     await wait("#plot");
     await select("month",6);
     await wait("#plot");
-    assert.equal(await text(".stat:nth-child(3) strong"),"1,74");
+    assert.equal(await text(".ov-card[aria-pressed=true] .ov-card-score strong"),"1,74");
     await select("month",5);
     await wait("#plot");
     assert.equal(await page.locator("#model").count(),0);
-    assert.equal(await text(".modelLabel"),"Random Forest V2 – F1");
+    assert.match(await text(".modelLabel"),/Random Forest/);
     const scopeResponse=await (await page.request.get(base+"/api/green/5")).json();
     assert.deepEqual(Object.keys(scopeResponse.predictions),["rf"]);
     assert.equal(scopeResponse.baseline.length,scopeResponse.actual.length);
-    await click("records");
-    await wait(".report");
-    await select("recFilter","under");
-    assert.ok((await page.locator("tbody tr").count())>0);
-    await select("recFilter","all");
-    await click("next");
-    assert.match(await text(".pager"),/2 \/ 310/);
-    await select("sort","error");
-    assert.equal(await page.locator("tbody tr").count(),24);
-    const csv=await exportRows();
-    assert.equal(csv.length,7441);
-    assert.ok(csv.some(r=>r.includes("assumed_zero_source_complete")));
-    const diff=csv.slice(1).map(r=>Number(r.split(",").at(-1)));
-    assert.ok(diff.every((n,i)=>!i || diff[i-1]>=n));
-    await page.reload();
-    await wait(".report");
-    assert.equal(await page.inputValue("#sort"),"error");
-    await click("overview");
-    await wait("#plot");
+    for(const model of ["linear","ridge","tree","forest","bonus"]){
+      await page.locator(`[data-mc-overview="${model}"]`).click();
+      await wait("#plot");
+      assert.equal(await page.locator(`[data-mc-overview="${model}"]`).getAttribute("aria-pressed"),"true");
+      assert.equal((await exportRows()).length,7441);
+    }
     await click("reset");
     await wait("#plot");
+    await select("day",2);
     await click("plan");
     await wait("#summaryPlan");
     assert.equal(await page.locator(".shiftBars .hourBar").count(),24);
@@ -229,8 +207,8 @@ async function main() {
       assert.deepEqual(failures,[],String(width)+": "+failures.join(","));
     }
     await page.setViewportSize({width:1280,height:800});
-    await click("compare");
-    await wait(".scores");
+    await page.goto(base+"?view=plan&mode=archive&day=2&month=6&service=yellow");
+    await wait("#planTitle");
     for(const mode of ["missing","empty","network","partial"]){
       await page.route("**/api/**",async route=>{
         if(mode==="network")return route.abort();
@@ -245,10 +223,10 @@ async function main() {
       assert.equal(await page.isDisabled("#export"),true);
       await page.unroute("**/api/**");
       await click("retry");
-      await wait(".scores");
+      await wait("#planTitle");
     }
     assert.deepEqual(errors,[]);
-    console.log("PASS: RF comparison, routes, filters, plots, keyboard, dialogs, CSV, history, 7 widths and 4 failures");
+    console.log("PASS: multi-model comparison, RF routes, filters, plots, keyboard, dialogs, CSV, history, 7 widths and 4 failures");
   } finally {
     await browser.close();
   }

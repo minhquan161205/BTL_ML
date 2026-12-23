@@ -1,0 +1,8 @@
+
+Traceback (most recent call last):
+  File "D:\Ki I 2025-2026\Ki I 2025-2026\Học máy\BTL\outputs\taxi-model-package-9b1eovfo\Mo_hinh\01_Linear_Regression\train_linear_regression.py", line 109, in <module>
+    main('linear_regression', 'linear', ESTIMATOR, PARAM_GRID, SMOKE_GRID, HERE)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Ki I 2025-2026\Ki I 2025-2026\Học máy\BTL\outputs\taxi-model-package-9b1eovfo\Mo_hinh\_dung_chung\training.py", line 96, in main
+    raise ValueError('Baseline and model input versions differ')
+ValueError: Baseline and model input versions differ

@@ -1,0 +1,5 @@
+service,split,model,verification,n_samples,MAE,RMSE,mean_error,zero_target_fraction
+yellow,validation,RF_plus_Chronos-3 Mini_w0.5,reproduced_from_saved_locked_members,7440,18.838599976795866,29.276673338407193,-1.6872540027682223,0.008333333333333333
+yellow,test,RF_plus_Chronos-3 Mini_w0.5,reproduced_from_saved_locked_members,7200,19.228466855244456,29.11065976656837,-1.041745657128047,0.006666666666666667
+green,validation,RF_plus_Chronos-3 Mini_w0.5,reproduced_from_saved_locked_members,7440,1.7567065679953187,2.8064105829189723,-0.3371333651782109,0.210752688172043
+green,test,RF_plus_Chronos-3 Mini_w0.5,reproduced_from_saved_locked_members,7200,1.7034801699804791,2.6403066892341442,-0.3070012845721264,0.205

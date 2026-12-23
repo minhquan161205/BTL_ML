@@ -1,0 +1,34 @@
+{
+  "status": "functional_and_documented_browser_checks_passed",
+  "date": "2026-12-23",
+  "fixed": [
+    "Overview daily/hourly series and zone ranks were never populated",
+    "Ranking bar denominator now uses the maximum value",
+    "Map layout/colors/components rebuilt against the supplied reference"
+  ],
+  "map_features": [
+    "Wide map left, single detail/chart/ranking panel right",
+    "Yellow-orange zones, navy selection/popup, pale blue water",
+    "Service pills and compact top filters",
+    "Real zone values and selected-zone popup",
+    "Archived target-hour daily actual/prediction chart",
+    "Inference chart uses only prior actuals and future predictions",
+    "Viewport-only OSM street layer with local geometry fallback"
+  ],
+  "backend_tests": 18,
+  "node_component_checks": {
+    "comparison_and_overview": 135,
+    "upgrades": 32,
+    "map": 21,
+    "dashboard_filters_keyboard_csv_dispatch": 100
+  },
+  "legacy_http": "13 resources plus4 RF service/month endpoints passed",
+  "real_cpu_inference": "inference_verification.json",
+  "protected_original_files_unchanged": 592,
+  "new_model_fit_calls": 0,
+  "browser_tested": true,
+  "browser_reason": "Requested MCP Playwright unavailable; no alternate browser controller used",
+  "street_tile_rendering_in_real_browser_verified": false,
+  "model_scores_unchanged": true,
+  "browser_receipt": "browser_verification.json"
+}

@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "origin": "2023-06-02T18:00:00-04:00",
+  "real_cpu_inference": true,
+  "browser_tested": false,
+  "new_model_fit_calls": 0,
+  "checks": [
+    {
+      "service": "yellow",
+      "rows": 60,
+      "horizons": [
+        1,
+        3,
+        6
+      ],
+      "seconds": 27.300782999955118,
+      "concurrent_metadata_seconds": 0.011953100096434355,
+      "max_absolute_difference_vs_stored": {
+        "1": 3.0517578125e-05,
+        "3": 4.57763671875e-05,
+        "6": 9.1552734375e-05
+      },
+      "repeat_cache_identical": true,
+      "no_target_labels_returned": true,
+      "last_observation": "2023-06-02T17:00:00-04:00"
+    },
+    {
+      "service": "green",
+      "rows": 60,
+      "horizons": [
+        1,
+        3,
+        6
+      ],
+      "seconds": 3.0373773000901565,
+      "concurrent_metadata_seconds": 0.013117900001816452,
+      "max_absolute_difference_vs_stored": {
+        "1": 1.9073486328125e-06,
+        "3": 1.9073486328125e-06,
+        "6": 2.86102294921875e-06
+      },
+      "repeat_cache_identical": true,
+      "no_target_labels_returned": true,
+      "last_observation": "2023-06-02T17:00:00-04:00"
+    }
+  ]
+}

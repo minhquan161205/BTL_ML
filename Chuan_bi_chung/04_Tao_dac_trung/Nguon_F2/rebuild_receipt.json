@@ -1,0 +1,32 @@
+{
+  "status": "ready",
+  "checks": [
+    {
+      "service": "yellow",
+      "table": "features_all_v2",
+      "rows": 43430,
+      "matches": true
+    },
+    {
+      "service": "yellow",
+      "table": "features_ready_v2",
+      "rows": 41750,
+      "matches": true
+    },
+    {
+      "service": "green",
+      "table": "features_all_v2",
+      "rows": 43430,
+      "matches": true
+    },
+    {
+      "service": "green",
+      "table": "features_ready_v2",
+      "rows": 41750,
+      "matches": true
+    }
+  ],
+  "new_models_fitted": false,
+  "original_csv_restored": false,
+  "comparison": "Same keys and values,1e-12 numeric tolerance; categorical storage dtype may differ"
+}

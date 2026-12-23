@@ -29,15 +29,14 @@ const names = {
   170:"Murray Hill",186:"Penn Station/Madison Sq West",230:"Times Sq/Theatre District",
   236:"Upper East Side North",237:"Upper East Side South",244:"Washington Heights South"
 };
-const modelName = "Random Forest V2 – F1";
-const views = {overview:"Dự báo nhu cầu taxi",plan:"Điều phối taxi",compare:"So sánh",records:"Bảng dữ liệu"};
+let modelName = "Random Forest V2 – F1";
+const views = {map:"Bản đồ dự báo",overview:"Tổng quan các mô hình",plan:"Điều phối taxi",compare:"So sánh"};
 const services = {yellow:"Yellow Taxi",green:"Green Taxi"};
 const periods = {5:"Tháng 5/2023 (Validation)",6:"Tháng 6/2023 (Test)"};
 const rankMeasures = {actual:"Thực tế",pred:"Dự báo",mae:"MAE",wape:"WAPE (%)"};
 const heatMeasures = {actual:"Thực tế",pred:"Dự báo",mae:"MAE",bias:"Thừa / Thiếu"};
-const recFilters = {all:"Mọi mẫu",under:"Dự báo thiếu",over:"Dự báo thừa",zero:"Thực tế bằng 0"};
-const defaults = {service:"yellow",month:6,day:2,zone:0,view:"overview",chart:"demand",base:0,
-  rank:"actual",heat:"actual",sort:"time",recFilter:"all",page:1,hour:18,mode:"archive"};
+const defaults = {service:"yellow",month:6,day:0,zone:0,view:"compare",chart:"demand",base:0,
+  rank:"actual",heat:"actual",page:1,hour:18,mode:"archive",overviewModel:"bonus",compareVariant:"optimized",compareMetric:"MAE",mapDate:"2023-06-15",mapHour:17,mapHorizon:1,mapMode:"saved"};
 const num = new Intl.NumberFormat("vi-VN", {maximumFractionDigits:2});
 const fixed = new Intl.NumberFormat("vi-VN", {minimumFractionDigits:2,maximumFractionDigits:2});
 const fmt = n => num.format(n);
@@ -52,7 +51,7 @@ function fromURL() {
   const p = new URLSearchParams(location.search);
   const next = {...defaults};
   const choices = {service:services,month:periods,view:views,rank:rankMeasures,heat:heatMeasures,
-    chart:{demand:1,mae:1},sort:{time:1,high:1,error:1},recFilter:recFilters,mode:{archive:1,upload:1}};
+    mapMode:{inference:1,saved:1},chart:{demand:1,mae:1},mode:{archive:1,upload:1},overviewModel:{linear:1,ridge:1,tree:1,forest:1,bonus:1},compareVariant:{optimized:1,basic:1},compareMetric:{MAE:1,RMSE:1}};
   for (const [key,options] of Object.entries(choices)) {
     if (Object.hasOwn(options,p.get(key))) next[key] = key==="month" ? Number(p.get(key)) : p.get(key);
   }
@@ -60,6 +59,11 @@ function fromURL() {
     if (/^\d{1,6}$/.test(p.get(key))) next[key]=Number(p.get(key));
   }
   if(next.hour>23)next.hour=18;
+  const md=p.get("mapDate");
+  if(/^2023-(05-(0[1-9]|[12]\d|3[01])|06-(0[1-9]|[12]\d|30))$/.test(md))next.mapDate=md;
+  if(/^(0|[1-9]|1\d|2[0-3])$/.test(p.get("mapHour")))next.mapHour=Number(p.get("mapHour"));
+  if(["1","3","6"].includes(p.get("mapHorizon")))next.mapHorizon=Number(p.get("mapHorizon"));
+  if(next.mapDate.endsWith('-31')||next.mapDate==='2023-06-30')next.mapHour=Math.min(next.mapHour,18);
   next.base=next.base?1:0;
   return next;
 }
@@ -83,7 +87,7 @@ function trueModelLabel(){
 function toolbar() {
   const planning=s.view==="plan";
   const upload=planning && s.mode==="upload";
-  $("filters").className=planning?s.mode:"";
+  $("filters").className=planning?s.mode:s.view==="compare"?"comparison-filters":"";
   document.querySelector(".subtitle span:first-of-type").textContent=upload?"Giờ New York":"Giờ New York (UTC−4)";
   document.querySelector(".subtitle span:last-child").textContent=planning?
     (upload?"Dự báo một giờ từ CSV bằng Random Forest V2 – F1":"Mô phỏng điều phối một giờ theo dự báo đã lưu"):
@@ -98,6 +102,27 @@ function toolbar() {
     $(key).href=url({...s,view:key,page:1});
     if(key===s.view) $(key).setAttribute("aria-current","page");
     else $(key).removeAttribute("aria-current");
+  }
+  if(s.view==="map"){
+    $("filters").className="map-filters";
+    $("filters").innerHTML=TaxiMap.toolbar(s);
+    document.querySelector("h1").textContent="Taxi Forecast";
+    document.querySelector(".subtitle span:first-of-type").textContent="Dự báo lượt đón taxi theo khu vực và thời gian";
+    document.querySelector(".subtitle span:last-child").textContent="DEMO · DỮ LIỆU LỊCH SỬ 2023";
+    document.querySelector("footer").textContent="NYC TLC · Demo lịch sử tháng 5–6/2023 · Bản đồ offline · Không phải dữ liệu trực tiếp";
+    $("export").title="Xuất dự báo của 10 vùng tại giờ đích đang chọn";
+    return;
+  }
+  if(s.view==="compare"){
+    $("export").title="Xuất kết quả so sánh các mô hình";
+    $("filters").innerHTML=select("service","Dịch vụ",services,s.service,"taxi")+
+      select("month","Tập dữ liệu",periods,s.month,"calendar")+
+      `<span class="mc-scope">Cả tháng · 10 vùng</span>`+
+      `<span class="modelLabel">${icon("model")}${s.compareVariant==="basic"?"4 mô hình cơ bản · F1":"4 mô hình + RF–Chronos 50/50"}</span>`+
+      button("reset",icon("reset"),"Đặt lại bộ lọc");
+    $("month").disabled=s.compareVariant==="basic";
+    $("service").parentElement.dataset.service=s.service;
+    return;
   }
   const days = {0:"Cả tháng"};
   for (let i=1;i<=(s.month===5?31:30);i++) days[i]=date(i);
@@ -116,7 +141,7 @@ function toolbar() {
 }
 function prepare() {
   // The server verifies and orders the complete hour × zone grid.
-  const n=data.zones.length, pred=data.predictions.rf, base=data.baseline;
+  const n=data.zones.length, pred=s.view==="overview"?data.predictions.selected:data.predictions.rf, base=data.baseline;
   rows=[];
   const start=s.day?(s.day-1)*24*n:0, end=s.day?start+24*n:data.actual.length;
   for(let i=start;i<end;i++){
@@ -125,6 +150,11 @@ function prepare() {
       a:data.actual[i],p:pred[i],b:base?base[i]:data.actual[i]});
   }
   filtered=rows.filter(r=>!s.zone || r.zone===s.zone);
+  // The plot and ranking consume aggregates, not the flat zone-hour rows.
+  series=range(s.day?24:data.days).map(i=>stats(filtered.filter(r=>s.day?r.hour===i:r.day===i+1)));
+  ranks=data.zones.map(z=>({z,...stats(rows.filter(r=>r.zone===z))}));
+  const ascending=s.rank==='mae'||s.rank==='wape';
+  ranks.sort((a,b)=>ascending?(a[s.rank]??Infinity)-(b[s.rank]??Infinity):b[s.rank]-a[s.rank]);
 }
 function stats(list) {
   const n=list.length;
@@ -157,9 +187,36 @@ function empty(msg) {
     <p>${safe(msg)}</p>${button("retry","Đọc lại dữ liệu")} ${button("clear","Đặt lại bộ lọc")}</section>`;
 }
 async function render(){
+  modelName=s.view==="overview"?TaxiComparison.label(s.overviewModel):"Random Forest V2 – F1";
   const ticket=++serial, key=`${s.service}/${s.month}`;
   const focus=document.activeElement.id;
   $("export").disabled=true;
+  if(s.view==="map"){
+    toolbar();
+    await TaxiMap.render(s,{getState:()=>s,change,zoneName});
+    return;
+  }
+  if(typeof TaxiMap!=="undefined")TaxiMap.leave();
+  if(s.view==="compare"){
+    if(s.compareVariant==="basic")s.month=5;
+    history.replaceState(null,"",url(s));
+    toolbar();
+    $("content").innerHTML=TaxiComparison.html(s);
+    $("export").disabled=false;
+    $("live").textContent=`So sánh các mô hình, ${services[s.service]}, ${periods[s.month]}, cả tháng và 10 vùng.`;
+    return;
+  }
+  if(s.view==="overview"){
+    data=TaxiComparison.overviewData(s);scope='overview/'+key+'/'+s.overviewModel;
+    if(s.day>data.days)s.day=0;
+    if(!data.zones.includes(s.zone))s.zone=0;
+    prepare();history.replaceState(null,"",url(s));toolbar();
+    $("content").innerHTML=overview()+note();
+    $("export").disabled=false;
+    $("live").textContent=scopeText()+", "+fmt(filtered.length)+" mẫu.";
+    bindChart();
+    return;
+  }
   if(s.view==="plan"){
     if(!s.day || s.day>(s.month===6?30:31))s.day=1;
     if(s.mode==="upload"){
@@ -195,19 +252,17 @@ async function render(){
   if(s.day>data.days)s.day=0;
   if(!data.zones.includes(s.zone))s.zone=0;
   prepare();
-  const visibleCount = s.view==="records" ? recordRows().length : filtered.length;
-  s.page=Math.max(1,Math.min(s.page,Math.max(1,Math.ceil(visibleCount/size))));
+  const visibleCount = filtered.length;
   history.replaceState(null,"",url(s));
   toolbar();
-  $("content").innerHTML=s.view==="plan"?dispatchPanel():{overview,compare,records}[s.view]()+note();
-  $("export").disabled=s.view==="records" && !visibleCount;
-  $("live").textContent=scopeText()+", "+fmt(visibleCount)+" mẫu."+(s.view==="records"?" Trang "+s.page:"");
+  $("content").innerHTML=dispatchPanel();
+  $("export").disabled=false;
+  $("live").textContent=scopeText()+", "+fmt(visibleCount)+" mẫu.";
   for(const scroller of document.querySelectorAll(".report .scroll")){
     scroller.tabIndex=0;
     scroller.setAttribute("role","region");
     scroller.setAttribute("aria-label",views[s.view]);
   }
-  if(s.view==="overview")bindChart();
   if(s.view==="plan")startPlan();
   if(focus && document.activeElement===document.body){
     const target=$(focus);
@@ -227,37 +282,15 @@ function spark(key){
     <polyline points="${line}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`;
 }
 function overview(){
-  const totals=stats(filtered);
-  series=range(s.day?24:data.days).map(i=>stats(filtered.filter(r=>s.day?r.hour===i:r.day===i+1)));
-  const zoneStats=data.zones.map(z=>({z,...stats(rows.filter(r=>r.zone===z))}));
-  ranks=[...zoneStats].sort((a,b)=>(b[s.rank]??-1)-(a[s.rank]??-1));
-  const definedR2=zoneStats.filter(r=>r.r2!==null);
-  const r2ZoneMean=definedR2.length?definedR2.reduce((acc,r)=>acc+r.r2,0)/definedR2.length:null;
-  const labels={actual:"Lượt đón thực tế",pred:"Lượt đón dự báo",mae:"Sai số MAE",rmse:"Sai số RMSE"};
-  const meta={
-    actual:`${fmt(filtered.length)} mẫu (${fixed.format(100*totals.zeros/filtered.length)}% bằng 0)`+
-      (s.day?` ${button("fullMonth","Xem cả tháng","","class=\"inlineLink\"")}`:""),
-    pred:`Lệch TB ${signed(totals.bias)}`+(totals.r2!==null?` / R² ${fixed.format(totals.r2)}`:""),
-    mae:(totals.gain!==null?`<span class="${totals.gain>=0?"good":"bad"}">${totals.gain>=0?"Giảm":"Tăng"} ${fixed.format(Math.abs(totals.gain))}% vs tuần trước</span>`:"")+
-      (totals.wape!==null?` / WAPE ${fixed.format(totals.wape)}%`:""),
-    rmse:`Tuần trước ${fixed.format(totals.baseRmse)}`+
-      (!s.zone && r2ZoneMean!==null?` / R² TB vùng ${fixed.format(r2ZoneMean)}`:""),
-  };
-  const summary=Object.entries(labels).map(([k,v])=>`<div class="stat">
-    <div>${v}${["mae","rmse"].includes(k)?button("info-"+k,icon("info"),"Cách tính "+k.toUpperCase()):""}</div>
-    <div class="row"><strong>${k==="actual"?fmt(totals[k]):fixed.format(totals[k])}</strong>${spark(k)}</div>
-    <div class="meta">${meta[k]}</div>
-    </div>`).join("");
-  return `<section class="panel summary" aria-label="Tổng hợp">${summary}</section>
+  return `<div class="overview-multi" style="--overview-model-color:${TaxiComparison.color(s.overviewModel)}">${TaxiComparison.overviewCards(s)}
     <div class="split"><section class="panel chart">${chart()}</section>
     <section class="panel ranking"><div class="row"><h2>Xếp hạng vùng</h2>
       ${select("rank","Xếp theo",rankMeasures,s.rank)}</div>
-      <p>${s.rank==="wape"?"Tỷ lệ sai số trên tổng lượt":s.rank==="mae"?"Sai số MAE theo vùng":"Lượt đón"} tại 10 vùng của ${services[s.service]}</p>
-      ${rankList(5)}${button("all","Xem cả 10 vùng"+icon("right"))}</section></div>
-    ${heatmap()}`;
+      <p>${s.rank==="wape"?"Tỷ lệ sai số trên tổng lượt":s.rank==="mae"?"Sai số MAE theo vùng":"Lượt đón"} tại 10 vùng · ${modelName}</p>
+      ${rankList(5)}${button("all","Xem cả 10 vùng"+icon("right"))}</section></div>${heatmap()}</div>`;
 }
 function rankList(count){
-  const topVal=ranks[0]?.[s.rank] || 1;
+  const topVal=Math.max(...ranks.map(r=>r[s.rank]??0),1);
   return `<ol>${ranks.slice(0,count).map((r,i)=>{
     const val=r[s.rank];
     const display=val===null?"—":s.rank==="wape"?fixed.format(val)+"%":fmt(val);
@@ -286,7 +319,7 @@ function chart(){
       <div class="switch">${button("demand","Lượt đón","",`aria-pressed="${demand}"`)}
       ${button("mae","MAE","",`aria-pressed="${!demand}"`)}</div>
     </div></div>
-    <div class="legend">${demand?'<span>Thực tế</span><span>Dự báo RF</span>':'<span>MAE RF (lượt/vùng–giờ)</span>'}${showBase?`<span class="baseLegend">${demand?"Tuần trước (lag_168)":"MAE tuần trước"}</span>`:""}</div>
+    <div class="legend">${demand?`<span>Thực tế</span><span>${safe(modelName)}</span>`:`<span>MAE ${safe(modelName)} (lượt/vùng–giờ)</span>`}${showBase?`<span class="baseLegend">${demand?"Tuần trước (lag_168)":"MAE tuần trước"}</span>`:""}</div>
     <div id="plot" role="slider" tabindex="0" aria-label="Xem từng mốc trên biểu đồ" aria-valuemin="0" aria-valuemax="${n-1}" aria-valuenow="0">
     ${range(5).map(i=>`<div class="gridline" style="top:${i*25}%"><span>${fmt(chartTop*(1-i/4))}</span></div>`).join("")}
     <svg class="graph" aria-hidden="true" viewBox="0 0 800 240" preserveAspectRatio="none">
@@ -308,7 +341,7 @@ function bindChart(){
     const r=series[current], fraction=current/(series.length-1);
     const label=s.day?pad(current)+":00":date(current+1);
     const diff=r.pred-r.actual;
-    const body=`<strong>${label}</strong><br>Thực tế&nbsp; ${fmt(r.actual)}<br>Dự báo RF&nbsp; ${fmt(r.pred)}<br>Chênh lệch&nbsp; ${signed(diff, fmt)}<br>MAE RF&nbsp; ${fixed.format(r.mae)}`+
+    const body=`<strong>${label}</strong><br>${safe(modelName)}<br>Thực tế&nbsp; ${fmt(r.actual)}<br>Dự báo&nbsp; ${fmt(r.pred)}<br>Chênh lệch&nbsp; ${signed(diff, fmt)}<br>MAE&nbsp; ${fixed.format(r.mae)}`+
       (s.base?`<br>${demand?"Tuần trước":"MAE tuần trước"}&nbsp; ${demand?fmt(r.base):fixed.format(r.baseMae)}`:"");
     plot.setAttribute("aria-valuenow",current);
     plot.setAttribute("aria-valuetext",body.replaceAll("<br>",", ").replaceAll("&nbsp;"," ").replace(/<[^>]+>/g,""));
@@ -359,112 +392,33 @@ function heatmap(){
     `<div class="scale">0 ${range(7).map(i=>`<i class="c${i}"></i>`).join("")} ${fmt(max)}</div>`;
   return `<section class="panel heat"><div class="row"><h2>Phân bố theo vùng và giờ</h2>
     ${select("heat","Đại lượng trên bản đồ nhiệt",heatMeasures,s.heat)}</div>
-    <div class="row"><p>${subtitle} trong ${s.day?"ngày "+date(s.day):"tháng "+s.month+"/2023"}. Chọn ô để mở điều phối đúng giờ đó.</p>
+    <div class="row"><p>${subtitle} trong ${s.day?"ngày "+date(s.day):"tháng "+s.month+"/2023"}. Chọn ô để mở Điều phối RF V2 tại giờ đó.</p>
     ${scaleHtml}</div>
     <div class="scroll" tabindex="0" role="region" aria-label="Giá trị của 24 giờ theo vùng">
     <table class="matrix"><thead><tr><th scope="col">Vùng đón</th>${range(24).map(h=>`<th scope="col">${pad(h)}h</th>`).join("")}</tr></thead>
     <tbody>${zones.map((z,i)=>`<tr><th scope="row">${button("zone-"+z,zoneName(z),"Lọc vùng "+zoneName(z),`data-zone="${z}"`)}</th>
       ${values[i].map((v,h)=>{
         const txt=isBias?signed(v,fmt):fmt(v);
-        const label=`Mở điều phối ${zoneName(z)} lúc ${pad(h)}h (${txt})`;
-        return `<td class="${cellClass(v)}"><button type="button" class="cellBtn" data-cell-zone="${z}" data-cell-hour="${h}" aria-label="${label}" title="${zoneName(z)}, ${pad(h)}h: ${txt} — bấm để điều phối">${txt}</button></td>`;
+        const label=`Mở Điều phối RF V2 cho ${zoneName(z)} lúc ${pad(h)}h (${txt})`;
+        return `<td class="${cellClass(v)}"><button type="button" class="cellBtn" data-cell-zone="${z}" data-cell-hour="${h}" aria-label="${label}" title="${zoneName(z)}, ${pad(h)}h: ${txt} — bấm để mở Điều phối RF V2">${txt}</button></td>`;
       }).join("")}</tr>`).join("")}</tbody></table>
     </div></section>`;
 }
-function compareGroups(){
-  if(s.zone){
-    return range(24).map(h=>({
-      scope:"hour",zone_id:s.zone,zone:zoneName(s.zone),hour_ny:h,label:pad(h)+":00",
-      ...stats(filtered.filter(r=>r.hour===h))
-    }));
-  }
-  return data.zones.map(z=>({
-    scope:"zone",zone_id:z,zone:zoneName(z),hour_ny:"",label:`${zoneName(z)} (${z})`,
-    ...stats(filtered.filter(r=>r.zone===z))
-  }));
-}
-function compare(){
-  const overall=stats(filtered);
-  const groups=compareGroups();
-  const maxBias=Math.max(...groups.map(g=>Math.abs(g.bias)),1e-6);
-  const biasBar=v=>{
-    const pct=Math.min(50,50*Math.abs(v)/maxBias);
-    const side=v<0?"neg":"pos";
-    return `<span class="biasCell"><span class="biasTrack"><i class="${side}" style="width:${pct}%"></i></span><span class="biasVal">${signed(v)}</span></span>`;
-  };
-  return `<section class="panel scores report">
-      <div class="row"><h2>Đối chiếu dự báo và thực tế trên ${fmt(filtered.length)} mẫu</h2>
-      ${button("info-score",icon("info")+"Cách tính WAPE và R²")}</div>
-      <p>Đánh giá trực tiếp ${modelName} trên phạm vi đang lọc. Thanh lệch sang trái là dự báo thiếu, sang phải là dự báo thừa.</p>
-      <div class="scroll"><table><thead><tr><th>Mô hình</th><th>Số mẫu</th><th>Thực tế</th><th>Dự báo</th><th>MAE</th><th>RMSE</th><th>Độ lệch TB</th><th>WAPE (%)</th><th>R²</th><th>Giảm MAE vs tuần trước</th></tr></thead>
-      <tbody><tr><th scope="row">${modelName}</th><td>${fmt(filtered.length)}</td><td>${fmt(overall.actual)}</td><td>${fixed.format(overall.pred)}</td>
-        <td>${fixed.format(overall.mae)}</td><td>${fixed.format(overall.rmse)}</td><td>${signed(overall.bias)}</td>
-        <td>${overall.wape===null?"—":fixed.format(overall.wape)+"%"}</td><td>${overall.r2===null?"—":fixed.format(overall.r2)}</td>
-        <td>${overall.gain===null?"—":(overall.gain>=0?"−":"+")+fixed.format(Math.abs(overall.gain))+"%"}</td></tr></tbody></table></div>
-    </section>
-    <section class="panel breakdown report">
-      <div class="row"><h2>${s.zone?`Chi tiết 24 khung giờ của ${zoneName(s.zone)} (${s.zone})`:"Chi tiết 10 vùng"}</h2>
-      ${s.zone?button("back-zones",icon("left")+"Quay lại 10 vùng"):""}</div>
-      <p>${s.zone?"Mỗi dòng gộp các mẫu cùng giờ của vùng đang chọn. Mẫu chỉ có 1 quan sát sẽ để trống R².":"Chọn tên vùng để chuyển sang xem chi tiết 24 khung giờ của vùng đó."}</p>
-      <div class="scroll"><table><thead><tr><th>${s.zone?"Giờ New York":"Vùng đón"}</th><th>Thực tế</th><th>Dự báo</th><th>MAE</th><th>RMSE</th><th>Độ lệch TB</th><th>WAPE (%)</th><th>R²</th></tr></thead>
-      <tbody>${groups.map(g=>`<tr><th scope="row">${s.zone?g.label:button("drill-"+g.zone_id,g.label,"Xem 24 giờ của "+g.zone,`data-drill="${g.zone_id}"`)}</th>
-        <td>${fmt(g.actual)}</td><td>${fixed.format(g.pred)}</td><td>${fixed.format(g.mae)}</td><td>${fixed.format(g.rmse)}</td>
-        <td>${biasBar(g.bias)}</td><td>${g.wape===null?"—":fixed.format(g.wape)+"%"}</td><td>${g.r2===null?"—":fixed.format(g.r2)}</td></tr>`).join("")}</tbody></table></div>
-    </section>`;
-}
-function comparisonCSV(){
-  const prefix=[s.service,2023,s.month,s.month===5?"validation":"test",s.day||"all"];
-  const overall=stats(filtered);
-  const groups=compareGroups();
-  const rowOf=(scopeName,zid,zname,hr,n,st)=>[
-    ...prefix,scopeName,modelName,zid,zname,hr,n,st.actual,st.pred,st.mae,st.rmse,st.bias,
-    st.wape===null?"":st.wape,st.r2===null?"":st.r2,st.baseMae,st.gain===null?"":st.gain
-  ];
-  const table=[
-    ["service","year","month","split","day","scope","model","zone_id","zone","hour_ny","samples","actual","predicted","MAE","RMSE","bias","WAPE_pct","R2","baseline_MAE","MAE_reduction_pct"],
-    rowOf("overall",s.zone||"",s.zone?zoneName(s.zone):"all","",filtered.length,overall),
-    ...groups.map(g=>rowOf(g.scope,g.zone_id,g.zone,g.hour_ny,s.zone?filtered.filter(r=>r.hour===g.hour_ny).length:filtered.filter(r=>r.zone===g.zone_id).length,g))
-  ];
-  const blob=new Blob(["\uFEFF",table.map(r=>r.join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"});
-  saveBlob(blob,[...prefix,s.zone||"all","compare","rf_v2_f1"].join("_")+".csv");
-}
-const size=24;
-function recordRows(){
-  let list=filtered;
-  if(s.recFilter==="under")list=list.filter(r=>r.p<r.a);
-  else if(s.recFilter==="over")list=list.filter(r=>r.p>r.a);
-  else if(s.recFilter==="zero")list=list.filter(r=>r.a===0);
-  if(s.sort==="time")return list;
-  return [...list].sort(s.sort==="high"?(a,b)=>b.a-a.a:(a,b)=>Math.abs(b.p-b.a)-Math.abs(a.p-a.a));
-}
-function records(){
-  const list=recordRows(), total=list.length, start=(s.page-1)*size;
-  return `<section class="panel report"><div class="row"><h2>${fmt(total)} mẫu vùng–giờ</h2>
-    <div class="recordControls">
-      ${select("recFilter","Lọc theo trạng thái",recFilters,s.recFilter)}
-      ${select("sort","Sắp xếp",{time:"Theo thời gian",high:"Thực tế cao nhất",error:"Sai số lớn nhất"},s.sort)}
-    </div></div>
-    <p>Chênh lệch bằng dự báo trừ thực tế. Bảng làm tròn đến hai chữ số thập phân, CSV giữ giá trị gốc.</p>
-    ${total?`<div class="pager">${button("prev",icon("left"),"Trang trước",start?"":"disabled")}
-    Trang ${s.page} / ${Math.ceil(total/size)} ${button("next",icon("right"),"Trang sau",start+size>=total?"disabled":"")}</div>
-    <div class="scroll"><table class="records"><thead><tr><th>Giờ New York</th><th>Vùng đón</th><th>Thực tế</th><th>Dự báo</th><th>Tuần trước</th><th>Chênh lệch</th><th>Sai số tuyệt đối</th></tr></thead>
-    <tbody>${list.slice(start,start+size).map(r=>`<tr><th scope="row">${date(r.day)}&nbsp; ${pad(r.hour)}:00</th>
-      <td>${r.zone} / ${zoneName(r.zone)}</td><td>${r.a||"0 (gán)"}</td><td>${fixed.format(r.p)}</td>
-      <td>${fmt(r.b)}</td><td>${signed(r.p-r.a)}</td><td>${fixed.format(Math.abs(r.p-r.a))}</td></tr>`).join("")}</tbody></table></div>`:
-    '<p class="warning">Không có mẫu nào khớp trạng thái lọc hiện tại.</p>'}</section>`;
-}
+function compare(){return TaxiComparison.html(s);}
+function comparisonCSV(){return TaxiComparison.exportCSV(s);}
 function exportCSV(){
+  if(s.view==="map")return TaxiMap.exportCSV();
   if(s.view==="plan")return exportPlan();
   if(s.view==="compare")return comparisonCSV();
   const prefix=[s.service,2023,s.month,s.month===5?"validation":"test",s.day||"all",s.zone||"all"];
-  const source=s.view==="records"?recordRows():filtered;
+  const source=filtered;
   const table=
     [["service","split","model","target_hour","zone_id","zone","actual","quality_flag","prediction","lag_168","error","absolute_error"],
       ...source.map(r=>[s.service,prefix[3],modelName,
         `2023-${pad(s.month)}-${pad(r.day)}T${pad(r.hour)}:00:00-04:00`,r.zone,zoneName(r.zone),r.a,
         r.a?"observed_pickups":"assumed_zero_source_complete",r.p,r.b,r.p-r.a,Math.abs(r.p-r.a)])];
   const blob=new Blob(["\uFEFF",table.map(r=>r.join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"});
-  saveBlob(blob,[...prefix,"rf_v2_f1"].join("_")+".csv");
+  saveBlob(blob,[...prefix,s.overviewModel].join("_")+".csv");
 }
 function saveBlob(blob,filename){
   const link=document.createElement("a");
@@ -491,7 +445,7 @@ function sources(){
         ${files.map(f=>`<code>${safe(f)}</code>`).join("")}`).join("")}`:"Chưa đọc được tệp cho phạm vi này."}`);
 }
 $("export").onclick=exportCSV;
-$("source").onclick=sources;
+$("source").onclick=()=>s.view==="map"?TaxiMap.sources(modal):s.view!=="plan"?TaxiComparison.sources():sources();
 $("close").onclick=()=>$("modal").close();
 document.addEventListener("change",e=>{
   const {id,value}=e.target;
@@ -535,10 +489,10 @@ document.addEventListener("click",e=>{
   }
   else if(id==="retry"){scope=null;render();}
   else if(id==="all")modal("Xếp hạng 10 vùng",`<p>${rankMeasures[s.rank]} của ${services[s.service]}. Chọn một vùng để lọc.</p>`+rankList(10));
-  else if(id.startsWith("info-"))sources();
+  else if(id.startsWith("info-")){if(s.view==="overview")TaxiComparison.sources();else sources();}
   else if(["demand","mae"].includes(id))change({chart:id});
-  else if(id==="prev"||id==="next")change({page:s.page+(id==="next"?1:-1)});
 });
 window.onpopstate=()=>{ $("modal").close(); s=fromURL(); render(); };
 s=fromURL();
+TaxiComparison.init({getState:()=>s,change,zoneName});
 render();

@@ -1,0 +1,11 @@
+2026-12-20 14:15:35,465 | INFO | Fit AdaptiveLinearRegressor(n=5760, d_in=43, d_expanded=317, mode=basic, basis=none, p=1.00, irls=none:0@0.75, intercept=True) in 0.17s
+2026-12-20 14:15:35,791 | INFO | Fit AdaptiveLinearRegressor(n=12480, d_in=43, d_expanded=317, mode=basic, basis=none, p=1.00, irls=none:0@0.75, intercept=True) in 0.29s
+2026-12-20 14:15:36,219 | INFO | Fit AdaptiveLinearRegressor(n=19910, d_in=43, d_expanded=317, mode=basic, basis=none, p=1.00, irls=none:0@0.75, intercept=True) in 0.38s
+2026-12-20 14:15:36,778 | INFO | Fit AdaptiveLinearRegressor(n=27110, d_in=43, d_expanded=317, mode=basic, basis=none, p=1.00, irls=none:0@0.75, intercept=True) in 0.52s
+PASS linear_regression yellow: D:\Ki I 2025-2026\Ki I 2025-2026\Học máy\BTL\Mo_hinh\01_Linear_Regression\Thu_chay\Yellow\20261220T071534Z_649cbaa4
+2026-12-20 14:15:37,204 | INFO | Fit AdaptiveLinearRegressor(n=5760, d_in=43, d_expanded=317, mode=basic, basis=none, p=1.00, irls=none:0@0.75, intercept=True) in 0.16s
+2026-12-20 14:15:37,534 | INFO | Fit AdaptiveLinearRegressor(n=12480, d_in=43, d_expanded=317, mode=basic, basis=none, p=1.00, irls=none:0@0.75, intercept=True) in 0.30s
+2026-12-20 14:15:37,961 | INFO | Fit AdaptiveLinearRegressor(n=19910, d_in=43, d_expanded=317, mode=basic, basis=none, p=1.00, irls=none:0@0.75, intercept=True) in 0.38s
+2026-12-20 14:15:38,559 | INFO | Fit AdaptiveLinearRegressor(n=27110, d_in=43, d_expanded=317, mode=basic, basis=none, p=1.00, irls=none:0@0.75, intercept=True) in 0.56s
+PASS linear_regression green: D:\Ki I 2025-2026\Ki I 2025-2026\Học máy\BTL\Mo_hinh\01_Linear_Regression\Thu_chay\Green\20261220T071534Z_649cbaa4
+

@@ -1,0 +1,8 @@
+{
+  "candidate": "RF_plus_Chronos-3 Mini_w0.5",
+  "alternative": "Chronos-3 Mini",
+  "alternative_weight": 0.5,
+  "forest_weight": 0.5,
+  "selected_on": "May only",
+  "normalized_MAE": 0.6665808090211284
+}

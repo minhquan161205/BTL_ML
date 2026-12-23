@@ -1,0 +1,38 @@
+test_all_real_slices (test_data.AdapterTests.test_all_real_slices) ... ok
+test_reference_june (test_data.AdapterTests.test_reference_june) ... ok
+test_reject_corrupt_model_in_isolation (test_data.AdapterTests.test_reject_corrupt_model_in_isolation) ... ok
+test_scope_whitelist (test_data.AdapterTests.test_scope_whitelist) ... ok
+test_unavailable_truth_blocks_scope (test_data.AdapterTests.test_unavailable_truth_blocks_scope) ... ok
+test_bad_csv_never_calls_model (test_forecast.ForecastTests.test_bad_csv_never_calls_model) ... ok
+test_csv_sample (test_forecast.ForecastTests.test_csv_sample) ... ok
+test_model_pin (test_forecast.ForecastTests.test_model_pin) ... ok
+test_new_hour_and_gap (test_forecast.ForecastTests.test_new_hour_and_gap) ... ok
+test_replay_both_months_and_services (test_forecast.ForecastTests.test_replay_both_months_and_services) ... ok
+test_daily_chart_uses_real_target_hours (test_map.Contract.test_daily_chart_uses_real_target_hours) ... ok
+test_geometry_coverage (test_map.Contract.test_geometry_coverage) ... ok
+test_invalid_requests (test_map.Contract.test_invalid_requests) ... ok
+test_job_dedup_and_disk_cache (test_map.Contract.test_job_dedup_and_disk_cache) ... ok
+test_reject_future_actual_and_duplicate_history (test_map.Contract.test_reject_future_actual_and_duplicate_history) ... ok
+test_saved_all_scopes_and_boundaries (test_map.Contract.test_saved_all_scopes_and_boundaries) ... ok
+test_assets_and_saved_routes (test_map.HTTP.test_assets_and_saved_routes) ... 127.0.0.1 - - [24/Dec/2026 00:35:07] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 00:35:07] "GET /map.js HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 00:35:07] "GET /map.css HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 00:35:07] "GET /map/meta HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 00:35:07] "GET /map/geometry HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 00:35:07] "GET /map/saved?service=yellow&origin=2023-06-02T18%3A00%3A00-04%3A00 HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 00:35:07] "GET /map/day?service=yellow&date=2023-06-15&horizon=3 HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 00:35:07] "GET /map/saved?service=green&origin=2023-06-02T18%3A00%3A00-04%3A00 HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 00:35:07] "GET /map/day?service=green&date=2023-06-15&horizon=3 HTTP/1.1" 200 -
+ok
+test_invalid_http (test_map.HTTP.test_invalid_http) ... 127.0.0.1 - - [24/Dec/2026 00:35:07] "GET /map/jobs/missing HTTP/1.1" 404 -
+127.0.0.1 - - [24/Dec/2026 00:35:07] "GET /map/saved?service=yellow&origin=oops HTTP/1.1" 422 -
+127.0.0.1 - - [24/Dec/2026 00:35:07] "GET /map/none HTTP/1.1" 404 -
+127.0.0.1 - - [24/Dec/2026 00:35:07] "POST /map/forecast HTTP/1.1" 403 -
+127.0.0.1 - - [24/Dec/2026 00:35:07] "POST /map/forecast HTTP/1.1" 400 -
+127.0.0.1 - - [24/Dec/2026 00:35:07] "POST /map/forecast HTTP/1.1" 422 -
+ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 12.639s
+
+OK

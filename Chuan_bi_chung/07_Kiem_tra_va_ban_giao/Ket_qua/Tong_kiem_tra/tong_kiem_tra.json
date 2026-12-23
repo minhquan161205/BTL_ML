@@ -1,0 +1,81 @@
+{
+  "status": "passed",
+  "started_utc": "2026-12-03T14:44:29.665084+00:00",
+  "stage": "completed",
+  "finished_utc": "2026-12-03T14:45:17.399862+00:00",
+  "unit_tests": "skipped",
+  "source_sha256": {
+    "data_yellow\\yellow_tripdata_2023-01.parquet": "32df6f67578fa86c484a6b5ef23a5281992ff085521082340b0f9e5889e9a572",
+    "data_yellow\\yellow_tripdata_2023-02.parquet": "4809e6aaac64f05a62d16a25d55713be1537ad64fc261e895eaf2d2120fe750a",
+    "data_yellow\\yellow_tripdata_2023-03.parquet": "e7d44943111b007bf0e7084863511886e0db29f862f9a96239383a1f86c6c26e",
+    "data_yellow\\yellow_tripdata_2023-04.parquet": "95c01c53c865e06489179bdecce3a59603697a1557c4d5d183c20ae13a144dc6",
+    "data_yellow\\yellow_tripdata_2023-05.parquet": "9bd7d1c557bb9d0413619ba296b4828b884852a70bd07f2230b83f080d9a8591",
+    "data_yellow\\yellow_tripdata_2023-06.parquet": "3e60e29b5df45683948b68acbfb503aa459d14162c610622585c6580fdbfc73a",
+    "data_green\\green_tripdata_2023-01.parquet": "9f0e03dd7f8f94ecc15949cdbfd2a4e1fc9ebb41a11882215158c9fc95012e31",
+    "data_green\\green_tripdata_2023-02.parquet": "bcc2821d639197cbb09aeb8994121a7004f2a6568a64bf4839015db802f62743",
+    "data_green\\green_tripdata_2023-03.parquet": "69ab2c3b515ad1dd686a8ac3375370b8a44b003d95d340655d94828db0681d9d",
+    "data_green\\green_tripdata_2023-04.parquet": "d28bf0485ac095e923c736180cf1b4fb247fdbcee1ae6d77eb78e7a185b7aacf",
+    "data_green\\green_tripdata_2023-05.parquet": "8545a8510b2f33e4bec7a2e12f9ff1f83752bb6a976dfbbc347b4fb7ae28eb2d",
+    "data_green\\green_tripdata_2023-06.parquet": "8f24ad7786b81240d39c87fb3d13a90a5d62e417a3a1dbbe6f55f933b181c02f"
+  },
+  "raw_unchanged": true,
+  "step4_tables_unchanged": true,
+  "services": {
+    "yellow": {
+      "raw_rows": 19493620,
+      "kept_trips": 19269389,
+      "quarantined_trips": 224231,
+      "all_zone_hourly_rows": 1142209,
+      "selected_zone_ids": [
+        132,
+        237,
+        236,
+        161,
+        186,
+        162,
+        142,
+        230,
+        138,
+        170
+      ],
+      "selected_rows": 43430,
+      "ready_rows": 41750,
+      "excluded_rows": 1680,
+      "independently_verified_feature_rows": 43430,
+      "planned_train_rows": 27110,
+      "planned_validation_rows": 7440,
+      "planned_test_rows": 7200
+    },
+    "green": {
+      "raw_rows": 405180,
+      "kept_trips": 403973,
+      "quarantined_trips": 1207,
+      "all_zone_hourly_rows": 1142209,
+      "selected_zone_ids": [
+        74,
+        75,
+        41,
+        166,
+        95,
+        82,
+        43,
+        97,
+        7,
+        244
+      ],
+      "selected_rows": 43430,
+      "ready_rows": 41750,
+      "excluded_rows": 1680,
+      "independently_verified_feature_rows": 43430,
+      "planned_train_rows": 27110,
+      "planned_validation_rows": 7440,
+      "planned_test_rows": 7200
+    }
+  },
+  "limits": [
+    "Zero-filled hours assume source completeness; not proof of all real demand.",
+    "No unique trip ID: no claim that all duplicates are identifiable.",
+    "lag_24/168 mean elapsed hours, not always same local clock hour.",
+    "This check covers steps 1-4 only; steps 5-6 are verified by the separate full-foundation audit."
+  ]
+}

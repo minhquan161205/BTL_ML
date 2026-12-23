@@ -1,0 +1,8 @@
+# Experiment manifests verify exact bytes. Preserve those bytes across Windows,
+# Linux and Git installations with different core.autocrlf settings.
+* -text
+*.joblib -diff
+*.pkl -diff
+*.parquet -diff
+*.png -diff
+*.zip -diff

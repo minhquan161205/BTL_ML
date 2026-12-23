@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "fixed_weight": 0.5,
+  "empirical_MAE_optimum_checked": true,
+  "OOF_objective_at_half": 0.6845243950369087,
+  "OOF_objective_at_fitted": 0.6830164217334334,
+  "May_objective_at_half": 0.6665808090211284,
+  "May_objective_at_fitted": 0.6665764849270461
+}

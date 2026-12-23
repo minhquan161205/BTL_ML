@@ -1,0 +1,13 @@
+service,split,model,MAE,RMSE,verification,inference_seconds,n_samples,mean_error,zero_target_fraction
+yellow,validation,Seasonal_BatchEnsemble_MLP,19.241921994431202,29.663831245768698,reproduced,,,,
+yellow,test,Seasonal_BatchEnsemble_MLP,19.93004623104176,30.045190366778126,reproduced,0.16433480009436607,7200.0,-0.09556132506668182,0.006666666666666667
+yellow,validation,lag_168,30.76881720430108,48.50304557558759,reproduced,,7440.0,5.45430107526882,0.008333333333333333
+yellow,test,lag_168,34.03194444444444,52.66578585761348,reproduced,,7200.0,-1.0327777777777778,0.006666666666666667
+yellow,validation,Random Forest V2,19.445120824854044,30.16724021678841,published_verified_checkpoint,,,,
+green,validation,Seasonal_BatchEnsemble_MLP,1.7875848093056605,2.8396691504865257,reproduced,,,,
+green,test,Seasonal_BatchEnsemble_MLP,1.7506217357629632,2.719448230942605,reproduced,0.16618110006675124,7200.0,-0.18255861387666564,0.205
+green,validation,lag_168,2.4368279569892475,3.999227075861169,reproduced,,7440.0,0.21612903225806449,0.210752688172043
+green,test,lag_168,2.4890277777777774,4.20771447594904,reproduced,,7200.0,0.032916666666666684,0.205
+green,validation,Random Forest V2,1.7866046583407658,2.8728125969580596,published_verified_checkpoint,,,,
+yellow,test,Random Forest V2,19.753302579324245,29.890338754923288,published_verified_checkpoint,,,,
+green,test,Random Forest V2,1.7384949403766676,2.7008823398935182,published_verified_checkpoint,,,,

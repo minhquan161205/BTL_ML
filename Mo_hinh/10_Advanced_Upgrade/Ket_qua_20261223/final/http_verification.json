@@ -1,0 +1,73 @@
+{
+  "status": "PASS",
+  "assets": [
+    {
+      "asset": "/",
+      "bytes": 3208,
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "asset": "/upgrades.js",
+      "bytes": 6139,
+      "content_type": "text/javascript; charset=utf-8"
+    },
+    {
+      "asset": "/upgrades.css",
+      "bytes": 804,
+      "content_type": "text/css; charset=utf-8"
+    },
+    {
+      "asset": "/upgrades-data.js",
+      "bytes": 1076566,
+      "content_type": "text/javascript; charset=utf-8"
+    },
+    {
+      "asset": "/comparison.js",
+      "bytes": 14115,
+      "content_type": "text/javascript; charset=utf-8"
+    },
+    {
+      "asset": "/comparison-data.js",
+      "bytes": 2602210,
+      "content_type": "text/javascript; charset=utf-8"
+    },
+    {
+      "asset": "/advanced-figures/01_one_hour_comparison.png",
+      "bytes": 58399,
+      "content_type": "image/png; charset=utf-8"
+    },
+    {
+      "asset": "/advanced-figures/02_stacking_ablation.png",
+      "bytes": 57648,
+      "content_type": "image/png; charset=utf-8"
+    },
+    {
+      "asset": "/advanced-figures/03_multihorizon.png",
+      "bytes": 150053,
+      "content_type": "image/png; charset=utf-8"
+    },
+    {
+      "asset": "/advanced-figures/04_graph_seed_ablation.png",
+      "bytes": 139149,
+      "content_type": "image/png; charset=utf-8"
+    },
+    {
+      "asset": "/advanced-figures/05_interval_coverage.png",
+      "bytes": 93875,
+      "content_type": "image/png; charset=utf-8"
+    },
+    {
+      "asset": "/advanced-figures/06_interval_example_green.png",
+      "bytes": 166072,
+      "content_type": "image/png; charset=utf-8"
+    },
+    {
+      "asset": "/advanced-figures/06_interval_example_yellow.png",
+      "bytes": 200227,
+      "content_type": "image/png; charset=utf-8"
+    }
+  ],
+  "legacy_RF_api_scopes": 4,
+  "missing_asset_returns404": true,
+  "browser_tested": false
+}

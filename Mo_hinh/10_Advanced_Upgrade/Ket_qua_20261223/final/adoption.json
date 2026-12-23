@@ -1,0 +1,17 @@
+{
+  "point_model": "RF_Chronos50_original",
+  "point_candidate": "cat_residual_4",
+  "point_candidate_adopted": false,
+  "multi_horizon_model": "Chronos_direct6",
+  "multi_horizon_seed": 42,
+  "interval_window_hours": 336,
+  "interval_coverages": [
+    0.8,
+    0.9
+  ],
+  "title": "Dự báo nhu cầu đón taxi đa bước theo khu vực bằng mô hình kết hợp và khoảng dự báo hiệu chỉnh theo thời gian",
+  "original_models_unchanged": true,
+  "protected_files": 592,
+  "June_is_retrospective": true,
+  "map_started": true
+}

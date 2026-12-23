@@ -1,0 +1,30 @@
+yellow_tripdata_2023-01.parquet: 3,066,766 rows scanned
+yellow_tripdata_2023-02.parquet: 2,913,955 rows scanned
+yellow_tripdata_2023-03.parquet: 3,403,766 rows scanned
+yellow_tripdata_2023-04.parquet: 3,288,250 rows scanned
+yellow_tripdata_2023-05.parquet: 3,513,649 rows scanned
+yellow_tripdata_2023-06.parquet: 3,307,234 rows scanned
+green_tripdata_2023-01.parquet: 68,211 rows scanned
+green_tripdata_2023-02.parquet: 64,809 rows scanned
+green_tripdata_2023-03.parquet: 72,044 rows scanned
+green_tripdata_2023-04.parquet: 65,392 rows scanned
+green_tripdata_2023-05.parquet: 69,174 rows scanned
+green_tripdata_2023-06.parquet: 65,550 rows scanned
+{"created_utc": "2026-12-03T14:44:37.322161+00:00", "python": "3.14.2", "pandas": "2.3.3", "pyarrow": "23.0.1", "read_only": true, "successful_files": 12, "errors": [], "status": "completed", "notes": ["Null/nonfinite/negative counts cover all columns; time and zone checks cover every row.", "Counts of different issues overlap; do not sum them as rows to remove.", "Unknown zones 264/265 are separate from invalid codes outside 1..265.", "No duplicate trip deletion: no unique trip ID; identical time/zone can be real distinct trips.", "Zero observed hours do not establish source completeness.", "valid_time_zone_in_month is a candidate count, not an executed cleaning result."]}
+yellow_tripdata_2023-01.parquet: kept 3,024,957; quarantine 41,809
+yellow_tripdata_2023-02.parquet: kept 2,876,346; quarantine 37,609
+yellow_tripdata_2023-03.parquet: kept 3,369,121; quarantine 34,645
+yellow_tripdata_2023-04.parquet: kept 3,252,010; quarantine 36,240
+yellow_tripdata_2023-05.parquet: kept 3,475,106; quarantine 38,543
+yellow_tripdata_2023-06.parquet: kept 3,271,849; quarantine 35,385
+green_tripdata_2023-01.parquet: kept 68,006; quarantine 205
+green_tripdata_2023-02.parquet: kept 64,581; quarantine 228
+green_tripdata_2023-03.parquet: kept 71,848; quarantine 196
+green_tripdata_2023-04.parquet: kept 65,232; quarantine 160
+green_tripdata_2023-05.parquet: kept 68,977; quarantine 197
+green_tripdata_2023-06.parquet: kept 65,329; quarantine 221
+service_type  raw_rows  kept_trips  quarantined_trips  hourly_rows  zones  hours  observed_pickup_hours  assumed_zero_hours  missing_source_hours  output_bytes
+      yellow  19493620    19269389             224231      1142209    263   4343                 427252              714957                     0       2519545
+       green    405180      403973               1207      1142209    263   4343                 113880             1028329                     0       2119071
+PASSED: audit/cleaning statistics unchanged, all 12 raw SHA-256 unchanged, output/DST checks passed.
+

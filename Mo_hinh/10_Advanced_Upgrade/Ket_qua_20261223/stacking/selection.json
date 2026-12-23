@@ -1,0 +1,12 @@
+{
+  "selected": "cat_residual_4",
+  "settings": {
+    "kind": "cat",
+    "depth": 4,
+    "iterations": 600,
+    "mode": "errors"
+  },
+  "selection": "May mean normalized MAE across both services",
+  "June_used": false,
+  "not_an_independent_holdout": true
+}

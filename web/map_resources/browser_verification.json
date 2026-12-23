@@ -1,0 +1,54 @@
+{
+  "status": "PASS",
+  "method": "Actual in-app browser controlled through CUA Playwright locators, screenshots and read-only DOM inspection; authorized fallback because standalone MCP Playwright was unavailable",
+  "browser_tested": true,
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "width": 390,
+      "height": 844
+    },
+    {
+      "width": 815,
+      "height": 663
+    }
+  ],
+  "checks": [
+    "Overview Linear June: two30-point polylines, populated five-zone ranks, no horizontal overflow",
+    "Map Yellow archived h1: real OSM street tiles, selected JFK popup, daily actual/prediction chart",
+    "Map Green archived h3:10 zones and19:00 target at17:00 origin",
+    "Map zoom changes viewBox, drag changes viewBox, ranking selects matching region/detail/popup",
+    "Map real CPU inference Green June15 17:00: success,30.9 seconds, no future actual in detail or chart",
+    "Map June30 origin18:00 h6:23:00 target, two chart lines, hour selector max18",
+    "Comparison F1 locks May, five table rows include baseline, header correctly excludes bonus",
+    "Comparison Linear detail graph and downloaded CSV: du_doan_green_linear_basic_zone7.csv",
+    "Dispatch historical allocation works; zero fleet allowed, negative fleet blocks export",
+    "Dispatch CSV sample executes RF and enables export",
+    "Mobile390px: no horizontal page overflow; corrected nav overflowY hidden",
+    "Inference card caption uses full card width after fix",
+    "Browser console errors: none observed in tested flows"
+  ],
+  "source_sha256": {
+    "web/static/app.js": "70380b1c8a379a79bc50fbba354e189e7e5c3399cc58594fbd2290579a218ac5",
+    "web/static/style.css": "312ae44769335a7a4bf069bbe2747046f85a89ef3f009be4e68480e47c408735",
+    "web/static/map.js": "ca2941c254f58013afac26293a0a5fe9d73855831179e7f6ab2db14bb8241726",
+    "web/static/map.css": "d2746b064f9cdd73a1251541638d3850166fa9e19d448c74211f75445df70517",
+    "web/static/comparison.js": "fe98e92aa46482d208a06baf3cdd98a98bd2ceefb7d34500ff9dfed2fd5c73b0",
+    "web/static/comparison-data.js": "ebc433e7c7fc06c9d449f2b0634a451c0b81d1c8a9e5fb72ecbf4ab49bcf3637",
+    "web/static/upgrades.js": "3b70d5ceb7457808151e17811aabf68d76782a141cab5b82310b816984cc587e",
+    "web/static/upgrades-data.js": "02450af3a26c447a5cf4adb7b09606a5695170f9d885acae11bf467030fd934f",
+    "web/static/index.html": "dd5c7348142cafa9b38ac98b0ae990e45ba4fee9a7340ed250e30e894a1a6432",
+    "web/server.py": "388cd34701051e478d89d9c02e9470d65bf125cfccbb95db64a8f5c3f5469652",
+    "web/map_protocol.py": "039e2b9d848dc34995362e53bb7a2ce601f7e4ddd022954c2242fb18716f7033",
+    "web/map_api.py": "676126ce59371c4ecb34c59a47d0ab0c1efbe4c54d739018f2583583f5435312",
+    "web/map_resources/city_zones.geojson": "d934313ae5bd420263675985545ace989bf8809c9e2e0259449cc182a9028d73"
+  },
+  "not_claimed": [
+    "Exhaustive testing of every browser/device/input",
+    "New independent holdout performance",
+    "Official geometry topology validation"
+  ]
+}

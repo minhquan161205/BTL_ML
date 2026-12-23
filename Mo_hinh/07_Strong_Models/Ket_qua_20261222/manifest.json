@@ -1,0 +1,131 @@
+{
+  "status": "completed",
+  "started_utc": "2026-12-22T14:20:12.048499+00:00",
+  "model_scope": "12 official-library configurations; Chronos evaluated in a separate experiment. Not an exhaustive ranking.",
+  "unavailable_models": [
+    "TabPFN-3.5",
+    "Mitra-v2"
+  ],
+  "unavailable_reason": "TabPFN requires account/license acceptance; Mitra needs a larger dependency stack and suitable compute. Downloads for executed models obtained from official PyPI via browser.",
+  "protocol": {
+    "train_months": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "cv_folds": 3,
+    "selection_month": 5,
+    "test_month": 6,
+    "selection": "minimum mean(validation_MAE / lag_168_validation_MAE) across both services; tie by CV",
+    "same_configuration_both_services": true,
+    "no_May_refit": true,
+    "test_used_for_selection": false,
+    "early_stopping": false,
+    "feature_group": "F1",
+    "seasonal_features": "RF V2 causal features reused unchanged, pool=.5 days=112 smooth=.1 for both services",
+    "neural_implementation": "Official tabm 0.0.3 from PyPI; three blocks, width128, 8 members, 50 fixed epochs."
+  },
+  "configurations": {
+    "LightGBM_F1_Poisson": {
+      "kind": "lightgbm",
+      "style": "raw",
+      "power": 1.0,
+      "loss": "poisson",
+      "max_iter": 600
+    },
+    "LightGBM_seasonal_sqrt": {
+      "kind": "lightgbm",
+      "loss": "regression",
+      "max_leaf_nodes": 15,
+      "max_iter": 600
+    },
+    "LightGBM_seasonal_MAE": {
+      "kind": "lightgbm",
+      "loss": "mae",
+      "max_iter": 600
+    },
+    "LightGBM_seasonal_count_MAE": {
+      "kind": "lightgbm",
+      "power": 1.0,
+      "loss": "mae",
+      "max_leaf_nodes": 15,
+      "max_iter": 600
+    },
+    "XGBoost_F1_Poisson": {
+      "kind": "xgboost",
+      "style": "raw",
+      "power": 1.0,
+      "loss": "count:poisson",
+      "max_iter": 600
+    },
+    "XGBoost_seasonal_sqrt": {
+      "kind": "xgboost",
+      "loss": "reg:squarederror",
+      "max_iter": 600
+    },
+    "XGBoost_seasonal_count_MAE": {
+      "kind": "xgboost",
+      "power": 1.0,
+      "loss": "reg:absoluteerror",
+      "max_iter": 600
+    },
+    "CatBoost_F1_native": {
+      "kind": "catboost",
+      "style": "raw",
+      "loss": "RMSE",
+      "max_iter": 800
+    },
+    "CatBoost_seasonal_sqrt": {
+      "kind": "catboost",
+      "loss": "RMSE",
+      "max_iter": 800
+    },
+    "CatBoost_seasonal_count_MAE": {
+      "kind": "catboost",
+      "power": 1.0,
+      "loss": "MAE",
+      "max_iter": 800
+    },
+    "TabM_official_F1": {
+      "kind": "tabm_official",
+      "style": "raw",
+      "width": 128,
+      "members": 8,
+      "epochs": 50
+    },
+    "TabM_official_seasonal": {
+      "kind": "tabm_official",
+      "width": 128,
+      "members": 8,
+      "epochs": 50
+    }
+  },
+  "packages": {
+    "numpy": "2.4.2",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.8.0",
+    "joblib": "1.5.3",
+    "torch": "2.14.0"
+  },
+  "source_sha256": {
+    "Mo_hinh/07_Strong_Models/strong_models.py": "07204ae71403ec68c8722d55933f2db12bb297e322166307a0cdd11e92b88f26",
+    "Mo_hinh/07_Strong_Models/run_strong_benchmark.py": "65e93aa5637753bfd1d2e768e95d7ee0da4d0079b6caa4d65408af31fe81df43",
+    "Mo_hinh/04_Random_Forest/rf_v2/train_random_forest.py": "7337f524a9c7670176359b684ce9ef5a2b291ca39b0203c7944301b0e8762a07"
+  },
+  "selected_new_model": {
+    "candidate": "TabM_official_seasonal",
+    "settings": {
+      "kind": "tabm_official",
+      "width": 128,
+      "members": 8,
+      "epochs": 50
+    },
+    "selected_on": "May only",
+    "normalized_MAE": 0.6720812286067669
+  },
+  "recommendation_by_May": "TabM_official_seasonal",
+  "incumbent_normalized_MAE": 0.682571538265182,
+  "finished_utc": "2026-12-22T14:39:55.586018+00:00",
+  "production_models_replaced": false
+}

@@ -1,0 +1,10 @@
+chronos-forecasting==3.0.0
+lightgbm==4.7.0
+xgboost==3.5.0
+catboost==1.2.10
+tabm==0.0.3
+rtdl_num_embeddings==0.0.12
+einops==0.8.2
+graphviz==0.21
+plotly==7.2.0
+# Also use the main project requirements and a compatible torch installation.

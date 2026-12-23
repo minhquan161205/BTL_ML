@@ -1,0 +1,52 @@
+{
+  "status": "feasible_for_historical_demo",
+  "geometry_source_status": "Converted TLC mirror candidate; original official ZIP download is pending network availability",
+  "coverage": {
+    "yellow": {
+      "requested": 10,
+      "matched": 10,
+      "missing": [],
+      "ids": [
+        132,
+        138,
+        142,
+        161,
+        162,
+        170,
+        186,
+        230,
+        236,
+        237
+      ]
+    },
+    "green": {
+      "requested": 10,
+      "matched": 10,
+      "missing": [],
+      "ids": [
+        7,
+        41,
+        43,
+        74,
+        75,
+        82,
+        95,
+        97,
+        166,
+        244
+      ]
+    }
+  },
+  "total_selected_unique_zones": 20,
+  "coordinates": "WGS84 longitude/latitude; numeric range and closed rings checked, not a full geometry/topology audit",
+  "bounds": [
+    -73.99709902899994,
+    40.62000134175697,
+    -73.7465397979704,
+    40.851931028999914
+  ],
+  "geometry_sha256": "40d7bead76877cdd5424d98739e9ca3a61d770584a6ba65692da479b36328205",
+  "ui_built": false,
+  "live_data": false,
+  "full_verification_deferred": true
+}

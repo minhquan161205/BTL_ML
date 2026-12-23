@@ -1,0 +1,156 @@
+{
+  "status": "reference_layout_hybrid_demo_integrated",
+  "official_reference": "https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page",
+  "official_download": "https://d37ci6vzurychx.cloudfront.net/misc/taxi_zones.zip",
+  "mirror": "https://github.com/chkp-fernandom/nyc-taxi-map/blob/master/data/zones.geojson",
+  "mirror_git_blob_sha": "f3e0ba9f2f310c5d49fe71d68a01471f94830bcb",
+  "mirror_note": "Converted TLC factual geometry used for local demo with source attribution. Official ZIP could not be downloaded in this execution; direct official-source/topology confirmation remains pending. No third-party application code copied.",
+  "crs": "WGS84 coordinates in longitude,latitude order",
+  "services": {
+    "yellow": [
+      132,
+      138,
+      142,
+      161,
+      162,
+      170,
+      186,
+      230,
+      236,
+      237
+    ],
+    "green": [
+      7,
+      41,
+      43,
+      74,
+      75,
+      82,
+      95,
+      97,
+      166,
+      244
+    ]
+  },
+  "feature_count": 20,
+  "matched_unique_zones": 20,
+  "zones": [
+    {
+      "zone_id": 7,
+      "zone": "Astoria",
+      "borough": "Queens"
+    },
+    {
+      "zone_id": 41,
+      "zone": "Central Harlem",
+      "borough": "Manhattan"
+    },
+    {
+      "zone_id": 43,
+      "zone": "Central Park",
+      "borough": "Manhattan"
+    },
+    {
+      "zone_id": 74,
+      "zone": "East Harlem North",
+      "borough": "Manhattan"
+    },
+    {
+      "zone_id": 75,
+      "zone": "East Harlem South",
+      "borough": "Manhattan"
+    },
+    {
+      "zone_id": 82,
+      "zone": "Elmhurst",
+      "borough": "Queens"
+    },
+    {
+      "zone_id": 95,
+      "zone": "Forest Hills",
+      "borough": "Queens"
+    },
+    {
+      "zone_id": 97,
+      "zone": "Fort Greene",
+      "borough": "Brooklyn"
+    },
+    {
+      "zone_id": 132,
+      "zone": "JFK Airport",
+      "borough": "Queens"
+    },
+    {
+      "zone_id": 138,
+      "zone": "LaGuardia Airport",
+      "borough": "Queens"
+    },
+    {
+      "zone_id": 142,
+      "zone": "Lincoln Square East",
+      "borough": "Manhattan"
+    },
+    {
+      "zone_id": 161,
+      "zone": "Midtown Center",
+      "borough": "Manhattan"
+    },
+    {
+      "zone_id": 162,
+      "zone": "Midtown East",
+      "borough": "Manhattan"
+    },
+    {
+      "zone_id": 166,
+      "zone": "Morningside Heights",
+      "borough": "Manhattan"
+    },
+    {
+      "zone_id": 170,
+      "zone": "Murray Hill",
+      "borough": "Manhattan"
+    },
+    {
+      "zone_id": 186,
+      "zone": "Penn Station/Madison Sq West",
+      "borough": "Manhattan"
+    },
+    {
+      "zone_id": 230,
+      "zone": "Times Sq/Theatre District",
+      "borough": "Manhattan"
+    },
+    {
+      "zone_id": 236,
+      "zone": "Upper East Side North",
+      "borough": "Manhattan"
+    },
+    {
+      "zone_id": 237,
+      "zone": "Upper East Side South",
+      "borough": "Manhattan"
+    },
+    {
+      "zone_id": 244,
+      "zone": "Washington Heights South",
+      "borough": "Manhattan"
+    }
+  ],
+  "ui_built": true,
+  "live_data": false,
+  "city_feature_count": 263,
+  "city_unique_zone_ids": 260,
+  "city_geometry_file": "city_zones.geojson",
+  "city_geometry_sha256": "d934313ae5bd420263675985545ace989bf8809c9e2e0259449cc182a9028d73",
+  "coordinate_rounding_decimals": 6,
+  "projection": "Web Mercator (browser projection from WGS84)",
+  "browser_tested": true,
+  "official_zip_directly_verified": false,
+  "basemap": "OpenStreetMap Standard raster tiles, visible viewport only",
+  "basemap_url": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+  "basemap_license_attribution": "© OpenStreetMap contributors",
+  "basemap_policy": "https://operations.osmfoundation.org/policies/tiles/",
+  "basemap_requires_internet": true,
+  "offline_geometry_fallback": true,
+  "browser_receipt": "browser_verification.json"
+}

@@ -1,0 +1,50 @@
+{
+  "status": "functional_and_documented_browser_checks_passed",
+  "date": "2026-12-23",
+  "nav_tab": "map",
+  "services": [
+    "yellow",
+    "green"
+  ],
+  "selected_zones_each": 10,
+  "geometry_features": 263,
+  "active_zone_id_matches": 20,
+  "inference_policy": {
+    "h1": "RF_Chronos50_original",
+    "h2_h6": "Chronos_direct6"
+  },
+  "display_horizons": [
+    1,
+    3,
+    6
+  ],
+  "historical_date_range": [
+    "2023-05-01",
+    "2023-06-30"
+  ],
+  "live_data": false,
+  "unit_backend_tests": 18,
+  "adapter_contract_tests": 3,
+  "node_component_checks": {
+    "comparison_and_overview": 135,
+    "upgrades": 32,
+    "map": 21,
+    "dashboard_filters_keyboard_csv_dispatch": 100
+  },
+  "real_http_CPU_inference": "inference_verification.json",
+  "protected_original_files_unchanged": 592,
+  "new_model_fit_calls": 0,
+  "browser_tested": true,
+  "official_zip_directly_verified": false,
+  "geometry_provenance": "manifest.json",
+  "git_push_check": "push_verification.json",
+  "remaining": [
+    "New independent holdout evaluation",
+    "Direct official geometry/topology confirmation"
+  ],
+  "default_mode": "saved",
+  "default_origin": "2023-06-15T17:00:00-04:00",
+  "basemap": "Viewport-only OSM raster street layer; local vector fallback",
+  "review_receipt": "web_review_20261223.json",
+  "browser_receipt": "browser_verification.json"
+}

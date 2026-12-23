@@ -1,0 +1,4 @@
+Loading weights:   0%|          | 0/184 [00:00<?, ?it/s]Loading weights:  97%|█████████▋| 178/184 [00:00<00:00, 1770.85it/s]Loading weights: 100%|██████████| 184/184 [00:00<00:00, 1804.87it/s]
+Loading weights:   0%|          | 0/184 [00:00<?, ?it/s]Loading weights:  91%|█████████ | 167/184 [00:00<00:00, 1570.79it/s]Loading weights: 100%|██████████| 184/184 [00:00<00:00, 1509.91it/s]
+Loading weights:   0%|          | 0/184 [00:00<?, ?it/s]Loading weights:  74%|███████▍  | 136/184 [00:00<00:00, 1330.84it/s]Loading weights: 100%|██████████| 184/184 [00:00<00:00, 1216.28it/s]
+VERIFICATION PASS 44 forecast files; 4 fresh60-point forecasts; 592 protected original files

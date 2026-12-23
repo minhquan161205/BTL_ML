@@ -1,0 +1,29 @@
+service,model,split,mode,provenance,MAE,RMSE,bias,n,run_id,name
+yellow,ridge,validation,optimized,recomputed_predictions,20.62557823341314,30.951435187803366,-0.010392561000124197,7440,,Ridge
+yellow,tree,validation,optimized,recomputed_predictions,22.616167277164717,34.17129876188652,0.07905960915643856,7440,,Decision Tree
+yellow,forest,validation,optimized,recomputed_predictions,19.445120824854037,30.167240216788414,-1.0060606638225906,7440,,Random Forest
+yellow,chronos,validation,optimized,recomputed_predictions,19.46964360719086,29.955423615087657,-2.368447341713854,7440,,Chronos-3 Mini
+yellow,bonus,validation,optimized,recomputed_predictions,18.838599976795866,29.276673338407193,-1.6872540027682226,7440,,RF–Chronos 50/50
+yellow,baseline,validation,optimized,computed_from_lag168,30.768817204301076,48.50304557558759,5.454301075268817,7440,,Lag168 baseline
+yellow,linear,validation,optimized,recomputed_predictions,20.134756507770245,31.20989411103012,-1.5785297260865774,7440,20261223T053030Z_bb00e2ab,Linear
+yellow,ridge,test,optimized,recomputed_predictions,21.306288515795686,31.494186606852995,-0.29537430947059695,7200,,Ridge
+yellow,tree,test,optimized,recomputed_predictions,22.98515606405731,34.45710392332741,-1.0799784365336564,7200,,Decision Tree
+yellow,forest,test,optimized,recomputed_predictions,19.75330257932424,29.890338754923288,-0.09121672789643444,7200,,Random Forest
+yellow,chronos,test,optimized,recomputed_predictions,19.81856905725267,29.820608945020165,-1.9922745863596598,7200,,Chronos-3 Mini
+yellow,bonus,test,optimized,recomputed_predictions,19.228466855244452,29.110659766568368,-1.0417456571280472,7200,,RF–Chronos 50/50
+yellow,baseline,test,optimized,computed_from_lag168,34.03194444444444,52.66578585761348,-1.0327777777777778,7200,,Lag168 baseline
+yellow,linear,test,optimized,recomputed_predictions,21.084027456204648,32.016228235912365,-0.721185032718314,7200,20261223T053030Z_bb00e2ab,Linear
+green,ridge,validation,optimized,recomputed_predictions,1.8090966267961106,2.8105700217092418,-0.03441800122375496,7440,,Ridge
+green,tree,validation,optimized,recomputed_predictions,1.9394928264658882,3.0652418940959456,-0.175092049407657,7440,,Decision Tree
+green,forest,validation,optimized,recomputed_predictions,1.7866046583407658,2.8728125969580596,-0.23762709473904772,7440,,Random Forest
+green,chronos,validation,optimized,recomputed_predictions,1.776606643376171,2.83530962582093,-0.43663963561737407,7440,,Chronos-3 Mini
+green,bonus,validation,optimized,recomputed_predictions,1.7567065679953184,2.806410582918972,-0.3371333651782109,7440,,RF–Chronos 50/50
+green,baseline,validation,optimized,computed_from_lag168,2.4368279569892475,3.9992270758611688,0.2161290322580645,7440,,Lag168 baseline
+green,linear,validation,optimized,recomputed_predictions,1.780125358961789,2.787842328112511,-0.19524364032903277,7440,20261223T053030Z_bb00e2ab,Linear
+green,ridge,test,optimized,recomputed_predictions,1.8239716674913602,2.778130818564486,0.0862654859149766,7200,,Ridge
+green,tree,test,optimized,recomputed_predictions,1.8948221257157376,2.994843671252746,-0.19477234083435724,7200,,Decision Tree
+green,forest,test,optimized,recomputed_predictions,1.7384949403766676,2.7008823398935187,-0.18446358261037252,7200,,Random Forest
+green,chronos,test,optimized,recomputed_predictions,1.7275037128561073,2.686420113930526,-0.42953898653388023,7200,,Chronos-3 Mini
+green,bonus,test,optimized,recomputed_predictions,1.703480169980479,2.6403066892341442,-0.3070012845721264,7200,,RF–Chronos 50/50
+green,baseline,test,optimized,computed_from_lag168,2.489027777777778,4.20771447594904,0.032916666666666664,7200,,Lag168 baseline
+green,linear,test,optimized,recomputed_predictions,1.800340173244968,2.7821030437269987,-0.02642706362306921,7200,20261223T053030Z_bb00e2ab,Linear

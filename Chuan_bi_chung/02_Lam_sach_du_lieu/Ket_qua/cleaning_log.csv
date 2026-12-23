@@ -1,0 +1,13 @@
+﻿service_type,source_file,month,raw_rows,kept_rows,quarantined_rows,missing_pickup,outside_source_month,missing_zone,unknown_zone_264_265,invalid_zone,invalid_local_time
+yellow,yellow_tripdata_2023-01.parquet,1,3066766,3024957,41809,0,48,0,41763,0,0
+yellow,yellow_tripdata_2023-02.parquet,2,2913955,2876346,37609,0,55,0,37554,0,0
+yellow,yellow_tripdata_2023-03.parquet,3,3403766,3369121,34645,0,189,0,34473,0,0
+yellow,yellow_tripdata_2023-04.parquet,4,3288250,3252010,36240,0,95,0,36145,0,0
+yellow,yellow_tripdata_2023-05.parquet,5,3513649,3475106,38543,0,50,0,38493,0,0
+yellow,yellow_tripdata_2023-06.parquet,6,3307234,3271849,35385,0,41,0,35345,0,0
+green,green_tripdata_2023-01.parquet,1,68211,68006,205,0,4,0,201,0,0
+green,green_tripdata_2023-02.parquet,2,64809,64581,228,0,26,0,203,0,0
+green,green_tripdata_2023-03.parquet,3,72044,71848,196,0,9,0,187,0,0
+green,green_tripdata_2023-04.parquet,4,65392,65232,160,0,3,0,157,0,0
+green,green_tripdata_2023-05.parquet,5,69174,68977,197,0,6,0,191,0,0
+green,green_tripdata_2023-06.parquet,6,65550,65329,221,0,12,0,210,0,0

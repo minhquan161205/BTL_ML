@@ -1,0 +1,55 @@
+{
+  "status": "passed",
+  "models": [
+    {
+      "model": "01_Linear_Regression",
+      "candidates": 13,
+      "cv_fits": 39,
+      "refits": 1,
+      "status": "passed"
+    },
+    {
+      "model": "02_Ridge_Regression/F1/base",
+      "candidates": 9,
+      "cv_fits": 27,
+      "refits": 1,
+      "status": "passed"
+    },
+    {
+      "model": "02_Ridge_Regression/F1/interaction",
+      "candidates": 9,
+      "cv_fits": 27,
+      "refits": 1,
+      "status": "passed"
+    },
+    {
+      "model": "02_Ridge_Regression/F2/base",
+      "candidates": 9,
+      "cv_fits": 27,
+      "refits": 1,
+      "status": "passed"
+    },
+    {
+      "model": "02_Ridge_Regression/F2/interaction",
+      "candidates": 9,
+      "cv_fits": 27,
+      "refits": 1,
+      "status": "passed"
+    },
+    {
+      "model": "03_Decision_Tree",
+      "candidates": 9,
+      "cv_fits": 27,
+      "refits": 1,
+      "status": "passed"
+    },
+    {
+      "model": "04_Random_Forest",
+      "candidates": 8,
+      "cv_fits": 24,
+      "refits": 1,
+      "status": "passed"
+    }
+  ],
+  "scope": "synthetic parameter compatibility only; no real performance claim"
+}

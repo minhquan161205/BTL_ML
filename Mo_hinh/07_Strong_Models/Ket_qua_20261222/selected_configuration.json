@@ -1,0 +1,11 @@
+{
+  "candidate": "TabM_official_seasonal",
+  "settings": {
+    "kind": "tabm_official",
+    "width": 128,
+    "members": 8,
+    "epochs": 50
+  },
+  "selected_on": "May only",
+  "normalized_MAE": 0.6720812286067669
+}

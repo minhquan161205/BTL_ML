@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "checks": {
+    "yellow": {
+      "train_rows": 27110,
+      "validation_rows": 7440,
+      "serialized_pipeline_prediction_matches": true
+    },
+    "green": {
+      "train_rows": 27110,
+      "validation_rows": 7440,
+      "serialized_pipeline_prediction_matches": true
+    }
+  },
+  "test_opened": false,
+  "estimator": "DummyRegressor smoke only",
+  "created_utc": "2026-12-03T14:45:56.144451+00:00"
+}

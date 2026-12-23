@@ -1,0 +1,9 @@
+service,split,reference,candidate,MAE_reduction_pct,RMSE_reduction_pct
+yellow,validation,lag_168,TabM_official_seasonal,37.87608662273362,39.21221360067585
+yellow,validation,Random Forest V2,TabM_official_seasonal,1.6987679357712837,2.26508116162748
+yellow,test,lag_168,TabM_official_seasonal,41.76394908190297,43.05600003619915
+yellow,test,Random Forest V2,TabM_official_seasonal,-0.33188331671449856,-0.33343993050312104
+green,validation,lag_168,TabM_official_seasonal,27.707667655913003,30.995291122239188
+green,validation,Random Forest V2,TabM_official_seasonal,1.397337284660316,3.938913245482578
+green,test,lag_168,TabM_official_seasonal,30.05017073078039,36.212565928745256
+green,test,Random Forest V2,TabM_official_seasonal,-0.14815922569095807,0.6253231542677207

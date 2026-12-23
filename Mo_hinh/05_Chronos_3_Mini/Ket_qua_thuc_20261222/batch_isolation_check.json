@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "grouping": "independent",
+      "max_difference": 0.0
+    },
+    {
+      "grouping": "joint_zones",
+      "max_difference": 0.0
+    }
+  ],
+  "interpretation": "Changing later origins does not change the earliest forecast in the batch."
+}

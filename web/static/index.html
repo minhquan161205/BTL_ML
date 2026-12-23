@@ -8,8 +8,17 @@
   <title>TaxiScope | Dự báo nhu cầu taxi</title>
   <link rel="icon" href="/taxi.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/comparison.css?v=advanced-results-v1">
+  <link rel="stylesheet" href="/upgrades.css?v=advanced-results-v1">
+  <script src="/comparison-data.js?v=advanced-results-v1" defer></script>
+  <script src="/comparison-core.js" defer></script>
+  <script src="/upgrades-data.js?v=advanced-results-v1" defer></script>
+  <script src="/upgrades.js?v=advanced-results-v1" defer></script>
+  <script src="/comparison.js?v=advanced-results-v1" defer></script>
   <script src="/dispatch.js" defer></script>
-  <script src="/app.js" defer></script>
+  <link rel="stylesheet" href="/map.css?v=map-reference-v2">
+  <script src="/map.js?v=map-reference-v2" defer></script>
+  <script src="/app.js?v=map-reference-v2" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Đến nội dung</a>
@@ -22,7 +31,7 @@
         <a id="overview" href="?view=overview"><span data-icon="grid"></span>Tổng quan</a>
         <a id="compare" href="?view=compare"><span data-icon="bars"></span>So sánh</a>
         <a id="plan" href="?view=plan"><span data-icon="taxi"></span>Điều phối</a>
-        <a id="records" href="?view=records"><span data-icon="table"></span>Bảng dữ liệu</a>
+        <a id="map" href="?view=map"><span data-icon="pin"></span>Bản đồ</a>
       </nav>
       <button type="button" id="source"><span data-icon="database"></span>Nguồn dữ liệu</button>
     </div>

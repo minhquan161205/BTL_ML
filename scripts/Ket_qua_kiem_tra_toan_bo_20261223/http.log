@@ -1,0 +1,19 @@
+127.0.0.1 - - [24/Dec/2026 00:36:19] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 00:36:19] "GET /upgrades.js HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 00:36:19] "GET /upgrades.css HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 00:36:19] "GET /upgrades-data.js HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 00:36:19] "GET /comparison.js HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 00:36:19] "GET /comparison-data.js HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 00:36:19] "GET /advanced-figures/01_one_hour_comparison.png HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 00:36:19] "GET /advanced-figures/02_stacking_ablation.png HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 00:36:19] "GET /advanced-figures/03_multihorizon.png HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 00:36:19] "GET /advanced-figures/04_graph_seed_ablation.png HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 00:36:19] "GET /advanced-figures/05_interval_coverage.png HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 00:36:19] "GET /advanced-figures/06_interval_example_green.png HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 00:36:19] "GET /advanced-figures/06_interval_example_yellow.png HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 00:36:20] "GET /api/yellow/5 HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 00:36:20] "GET /api/yellow/6 HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 00:36:20] "GET /api/green/5 HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 00:36:20] "GET /api/green/6 HTTP/1.1" 200 -
+127.0.0.1 - - [24/Dec/2026 00:36:20] "GET /style.css HTTP/1.1" 404 -
+HTTP PASS 13 assets and4 legacy RF API scopes

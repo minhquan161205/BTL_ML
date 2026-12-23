@@ -1,0 +1,13 @@
+{
+  "OOF_weight": 0.35006218948002643,
+  "May_weight": 0.5069745811238052,
+  "primary_weight": 0.5,
+  "common_both_services": true,
+  "fitted_on": {
+    "OOF": "Feb-Apr temporal out-of-fold predictions",
+    "May": "May only"
+  },
+  "objective": "service-balanced MAE normalized by lag168 MAE",
+  "June_labels_used_to_fit": false,
+  "note": "Exact empirical weighted-median optima, conditional on fixed components; no guarantee for future observations. Primary50/50 unchanged."
+}

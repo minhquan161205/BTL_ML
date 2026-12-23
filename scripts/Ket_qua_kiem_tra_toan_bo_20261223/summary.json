@@ -1,0 +1,163 @@
+{
+  "status": "PASS_WITH_LIMITATIONS",
+  "checked_at": "2026-12-23T17:36:56.649398+00:00",
+  "checks": [
+    {
+      "name": "environment",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 2.579481799970381,
+      "log": "environment.log"
+    },
+    {
+      "name": "core",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 26.09808130003512,
+      "log": "core.log"
+    },
+    {
+      "name": "archived",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 8.318203100003302,
+      "log": "archived.log"
+    },
+    {
+      "name": "linear",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 8.036939800018445,
+      "log": "linear.log"
+    },
+    {
+      "name": "tree",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 8.785862799966708,
+      "log": "tree.log"
+    },
+    {
+      "name": "basic_replay",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 9.284899599966593,
+      "log": "basic_replay.log"
+    },
+    {
+      "name": "web_backend",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 15.817158399964683,
+      "log": "web_backend.log"
+    },
+    {
+      "name": "ensemble_contracts",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 3.6715019999537617,
+      "log": "ensemble_contracts.log"
+    },
+    {
+      "name": "test_dashboard",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.7415487000253052,
+      "log": "test_dashboard.log"
+    },
+    {
+      "name": "test_comparison",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 1.4687839000253007,
+      "log": "test_comparison.log"
+    },
+    {
+      "name": "test_upgrades",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 0.3652332000201568,
+      "log": "test_upgrades.log"
+    },
+    {
+      "name": "test_map",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 2.847115400014445,
+      "log": "test_map.log"
+    },
+    {
+      "name": "causality",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 11.579011199995875,
+      "log": "causality.log"
+    },
+    {
+      "name": "adapter",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 11.145774000091478,
+      "log": "adapter.log"
+    },
+    {
+      "name": "advanced_replay",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 36.38459949998651,
+      "log": "advanced_replay.log"
+    },
+    {
+      "name": "http",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 4.209227200015448,
+      "log": "http.log"
+    },
+    {
+      "name": "map_fresh_inference",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 33.77285690000281,
+      "log": "map_fresh_inference.log"
+    },
+    {
+      "name": "push",
+      "status": "PASS",
+      "exit_code": 0,
+      "seconds": 1.4530729000689462,
+      "log": "push.log"
+    }
+  ],
+  "protected_files_unchanged": 592,
+  "protected_failures": [],
+  "final_models_refitted": false,
+  "basic_equivalent_reproduction": "runtime/basic_f1/manifest.json",
+  "browser_receipt": "web/map_resources/browser_verification.json",
+  "limitations": [
+    "June is retrospective and not a new independent holdout",
+    "Chronos pretraining overlap unresolved",
+    "Official geometry/topology confirmation pending",
+    "Browser checks cover documented flows, not every device/input"
+  ],
+  "browser_tested": true,
+  "browser_source_hashes_current": true,
+  "browser_status": "PASS for documented desktop/mobile flows",
+  "basic_f1_checkpoints_available": 4,
+  "basic_f1_kind": "reproduced equivalent, not original bytes",
+  "post_audit_fixes_checked": [
+    "Retired maintenance scripts refuse writes",
+    "Map captions use full card width",
+    "Mobile navigation overflowY hidden",
+    "Basic comparison header excludes bonus",
+    "Fresh inference test uses refresh=True",
+    "Git EOL filters preserve manifest bytes under true/input/false autocrlf"
+  ],
+  "browser_verification": {
+    "status": "PASS",
+    "browser_tested": true,
+    "source_files_checked": 13,
+    "stale_sources": [],
+    "receipt": "web/map_resources/browser_verification.json"
+  }
+}

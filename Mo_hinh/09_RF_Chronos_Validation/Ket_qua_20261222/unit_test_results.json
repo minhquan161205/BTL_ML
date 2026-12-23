@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "cases": 12,
+  "return_code": 0,
+  "seconds": 1.4464191999286413,
+  "command": [
+    "C:\\Python314\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "Mo_hinh/09_RF_Chronos_Validation",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "source_sha256": {
+    "test_ensemble.py": "c26d773906a7f2b715eb1049f6c611cfc6c806e9cdf2791de9ec0521e6049f2e",
+    "test_weights.py": "800a6d40194359b279602d6d5d84eccc06792170ad53fdace849f949506aceb0"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "created_utc": "2026-12-02T15:26:10.871935+00:00",
+  "prediction_files_unchanged_excluding_run_id": 40,
+  "metrics_unchanged": true,
+  "cv_summary_unchanged": true,
+  "grouped_errors_unchanged": true,
+  "source_split_hashes_unchanged": true,
+  "frozen_validation_choice_unchanged": true,
+  "test_evaluated": false,
+  "unit_tests_step6": 13,
+  "all_regression_tests_passed": 43,
+  "grouped_error_rows_independently_verified": 1360
+}

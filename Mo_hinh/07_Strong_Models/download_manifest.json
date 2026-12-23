@@ -1,0 +1,27 @@
+{
+  "download_method": "Official PyPI/Hugging Face files downloaded through Chrome before the user requested Playwright. Installed into outputs/modern_model_deps with --no-deps --target; main environment unchanged.",
+  "wheel_sources": {
+    "chronos-forecasting": "https://pypi.org/project/chronos-forecasting/3.0.0/",
+    "lightgbm": "https://pypi.org/project/lightgbm/4.7.0/",
+    "xgboost": "https://pypi.org/project/xgboost/3.5.0/",
+    "catboost": "https://pypi.org/project/catboost/1.2.10/",
+    "tabm": "https://pypi.org/project/tabm/0.0.3/"
+  },
+  "wheel_sha256": {
+    "catboost-1.2.10-cp314-cp314-win_amd64.whl": "951c5bdf27b8edb6ca624f41134888c666ae68275488803d3c91ce83e154f0c5",
+    "chronos_forecasting-3.0.0-py3-none-any.whl": "8d0fada954b4823477ecfe5d06672183083bb6081751541cdc0184afe3894119",
+    "einops-0.8.2-py3-none-any.whl": "54058201ac7087911181bfec4af6091bb59380360f069276601256a76af08193",
+    "graphviz-0.21-py3-none-any.whl": "54f33de9f4f911d7e84e4191749cac8cc5653f815b06738c54db9a15ab8b1e42",
+    "lightgbm-4.7.0-py3-none-win_amd64.whl": "f42d1e5b32b6f170e606d7c689c6165671da98d7bf37f1addec2623efc8740c9",
+    "plotly-7.2.0-py3-none-any.whl": "51ed86a5e71b0abfe4df9679a1da0564f9e7e93d5dc7cb35d433256b2cfce854",
+    "rtdl_num_embeddings-0.0.12-py3-none-any.whl": "87fd61270118915cf40888f2164f3a1f0353edf702f15fd91e71a147d23c930d",
+    "tabm-0.0.3-py3-none-any.whl": "6cabed3cb436fef5e8a45f46097fd745f51b3e16be16d555b9af16cffda7f944",
+    "xgboost-3.5.0-py3-none-win_amd64.whl": "1b5a6eab140c4be26e565902c91aede564b7b91c5c53d3a703b2176cfb102c6e"
+  },
+  "chronos_source": "https://huggingface.co/amazon/chronos-3-mini/tree/beab35ff4ac40b6a0c1c814cc2911c87af64cc2f",
+  "chronos_files": {
+    "config.json": "3cef5aa4c2a8621292c12b2918b43a817a303efca30af38859726c4245a7b014",
+    "model.safetensors": "dc42c2b3f18cfac3838af76fc325a54a88ddf44b170268a80f719b133504ca4c"
+  },
+  "playwright_status": "Requested SKILL.md read. No playwright MCP tools are available in this session; no browser fallback used after this user request."
+}

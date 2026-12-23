@@ -1,0 +1,9 @@
+service,model,split,mode,MAE,RMSE,n,provenance
+yellow,linear,validation,basic,24.787665227924062,36.39951243371237,7440,recomputed_predictions
+yellow,ridge,validation,basic,24.77285448841294,36.405263186445325,7440,recomputed_predictions
+yellow,tree,validation,basic,26.106207371049987,39.05891456327125,7440,recomputed_predictions
+yellow,forest,validation,basic,23.21541510645064,35.052218765067714,7440,recomputed_predictions
+green,linear,validation,basic,2.0587734331838994,3.193720886083753,7440,recomputed_predictions
+green,ridge,validation,basic,2.053006650752645,3.191815292567389,7440,recomputed_predictions
+green,tree,validation,basic,2.078386460252285,3.273649353977748,7440,recomputed_predictions
+green,forest,validation,basic,1.9320415227109384,2.979877124411864,7440,recomputed_predictions

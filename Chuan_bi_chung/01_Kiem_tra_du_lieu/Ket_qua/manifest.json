@@ -1,0 +1,18 @@
+{
+  "created_utc": "2026-12-03T14:44:37.322161+00:00",
+  "python": "3.14.2",
+  "pandas": "2.3.3",
+  "pyarrow": "23.0.1",
+  "read_only": true,
+  "successful_files": 12,
+  "errors": [],
+  "status": "completed",
+  "notes": [
+    "Null/nonfinite/negative counts cover all columns; time and zone checks cover every row.",
+    "Counts of different issues overlap; do not sum them as rows to remove.",
+    "Unknown zones 264/265 are separate from invalid codes outside 1..265.",
+    "No duplicate trip deletion: no unique trip ID; identical time/zone can be real distinct trips.",
+    "Zero observed hours do not establish source completeness.",
+    "valid_time_zone_in_month is a candidate count, not an executed cleaning result."
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "status": "ready",
+  "kind": "derived_exact_feature_snapshot",
+  "sha256": "0510a2d11d750d58acbf6290b3137248edaae7d13324ed9081ce7a936c41653f",
+  "source_sha256": {
+    "Chuan_bi_chung/04_Tao_dac_trung/Ket_qua_v2/yellow_features_all_v2.parquet": "f8fe15ec8fec65429dec25385f9d8c3ff1a008326559ee6b1fe96419b5012e43",
+    "Chuan_bi_chung/04_Tao_dac_trung/Ket_qua_v2/green_features_all_v2.parquet": "9ebc302280eccd64857da0a6636dc011a2db929ddc0a16847b04c0377a168135"
+  },
+  "rows": 86860,
+  "zones": [
+    7,
+    41,
+    43,
+    74,
+    75,
+    82,
+    95,
+    97,
+    132,
+    138,
+    142,
+    161,
+    162,
+    166,
+    170,
+    186,
+    230,
+    236,
+    237,
+    244
+  ],
+  "original_external_sources": {
+    "coordinates_csv": "nyc_taxi_zone_coordinates.csv",
+    "coordinates_sha256": "e894221aa1d73bafdcb32cac9c912a8ac34f367594ea958e21f5c993a6125c05",
+    "weather_csv": "nyc_zone_weather_2023.csv",
+    "weather_sha256": "82b5049e83612361e29db97d5e602ec92af8679df0d91c51dea6148710fda666"
+  },
+  "coordinates_required": false,
+  "information_availability": "User-confirmed historical aggregated weather and rainfall at target hour. Keep F2 unchanged for retrospective conditional evaluation with realized weather, not weather forecasts. Not used by default map models.",
+  "user_confirmed_historical_aggregated_weather": true
+}

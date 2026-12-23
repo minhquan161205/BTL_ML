@@ -1,0 +1,74 @@
+{
+  "status": "passed",
+  "v2_features": [
+    {
+      "service": "yellow",
+      "full_feature_rows_verified": 43430,
+      "ready_rows": 41750
+    },
+    {
+      "service": "green",
+      "full_feature_rows_verified": 43430,
+      "ready_rows": 41750
+    }
+  ],
+  "split_tables_verified": 18,
+  "saved_prediction_scores": [
+    {
+      "path": "Mo_hinh\\01_Linear_Regression\\Ket_qua_v3\\Yellow\\20261203T112350Z_e87a3468\\validation_metrics.json",
+      "status": "passed",
+      "pipeline_available": false
+    },
+    {
+      "path": "Mo_hinh\\01_Linear_Regression\\Ket_qua_v3\\Green\\20261203T112350Z_e87a3468\\validation_metrics.json",
+      "status": "passed",
+      "pipeline_available": false
+    },
+    {
+      "path": "Mo_hinh\\01_Linear_Regression\\Ket_qua_v2\\Yellow\\20261203T102343Z_49b7c87e\\validation_metrics.json",
+      "status": "passed",
+      "pipeline_available": false
+    },
+    {
+      "path": "Mo_hinh\\01_Linear_Regression\\Ket_qua_v2\\Yellow\\20261203T105218Z_75e74de3\\validation_metrics.json",
+      "status": "passed",
+      "pipeline_available": false
+    },
+    {
+      "path": "Mo_hinh\\01_Linear_Regression\\Ket_qua_v2\\Green\\20261203T102343Z_49b7c87e\\validation_metrics.json",
+      "status": "passed",
+      "pipeline_available": false
+    },
+    {
+      "path": "Mo_hinh\\01_Linear_Regression\\Ket_qua_v2\\Green\\20261203T105218Z_75e74de3\\validation_metrics.json",
+      "status": "passed",
+      "pipeline_available": false
+    },
+    {
+      "path": "Mo_hinh\\03_Decision_Tree\\Ket_qua\\So_sanh_V1_V2\\20261203T142325Z_46ff5061\\Yellow\\V1\\validation_metrics.json",
+      "status": "passed",
+      "pipeline_available": true
+    },
+    {
+      "path": "Mo_hinh\\03_Decision_Tree\\Ket_qua\\So_sanh_V1_V2\\20261203T142325Z_46ff5061\\Yellow\\V2\\validation_metrics.json",
+      "status": "passed",
+      "pipeline_available": true
+    },
+    {
+      "path": "Mo_hinh\\03_Decision_Tree\\Ket_qua\\So_sanh_V1_V2\\20261203T142325Z_46ff5061\\Green\\V1\\validation_metrics.json",
+      "status": "passed",
+      "pipeline_available": true
+    },
+    {
+      "path": "Mo_hinh\\03_Decision_Tree\\Ket_qua\\So_sanh_V1_V2\\20261203T142325Z_46ff5061\\Green\\V2\\validation_metrics.json",
+      "status": "passed",
+      "pipeline_available": true
+    }
+  ],
+  "python_files_parsed": 338,
+  "test_scored": false,
+  "unresolved": [
+    "Weather/coordinate source CSVs absent; weather forecast availability unverified",
+    "Historical Linear artifacts lack pipeline files; complete independent rerun not performed"
+  ]
+}

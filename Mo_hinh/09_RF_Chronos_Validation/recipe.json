@@ -1,0 +1,22 @@
+{
+  "version": "rf_chronos_50_50_v1",
+  "services": [
+    "yellow",
+    "green"
+  ],
+  "rf_checkpoints": {
+    "yellow": "Mo_hinh/04_Random_Forest/rf_v2/Ket_qua/Yellow/20261214T104804Z_3d7f77ea/pipeline.joblib",
+    "green": "Mo_hinh/04_Random_Forest/rf_v2/Ket_qua/Green/20261214T104804Z_3d7f77ea/pipeline.joblib"
+  },
+  "rf_sha256": {
+    "yellow": "bb95d8716ae9e07416cd376ba2123f439adde458de7625c67fda779ba8a5fcf3",
+    "green": "b77213e3ec95620a252875931b473f5e6a58e9a4cbc64ab0ac4ffa7aba9f34b8"
+  },
+  "chronos_cache": "outputs/pretrained/chronos-3-mini",
+  "pretrained_source": "https://huggingface.co/amazon/chronos-3-mini",
+  "chronos_weight": 0.5,
+  "context_hours": 672,
+  "rf_training_end": "2023-04-30T23:00:00-04:00",
+  "history_anchor": "2023-01-01T00:00:00-05:00",
+  "horizon_hours": 1
+}

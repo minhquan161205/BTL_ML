@@ -1,102 +1,66 @@
-# BTL ML — Dự báo lượt đón taxi theo khu vực và thời gian
+# Dự báo lượt đón taxi theo khu vực và thời gian
 
-Tình trạng hiện tại và phần đã dọn: [RA_SOAT_HE_THONG.md](RA_SOAT_HE_THONG.md).
+NYC TLC Yellow/Green Taxi, tháng 1–6/2023, 10 vùng cố định mỗi dịch vụ. Bốn mô hình môn học: Linear, Ridge, Decision Tree, Random Forest. Phần nâng cấp giữ RF–Chronos 50/50 cho một giờ, Chronos trực tiếp cho các giờ xa hơn và khoảng dự báo một giờ đã hiệu chỉnh.
 
-Dự báo số lượt đón trong giờ tiếp theo của từng vùng, huấn luyện riêng trên NYC Yellow và Green Taxi tháng 1–6/2023. Bốn mô hình: Linear Regression, Ridge, Decision Tree, Random Forest. Mỗi thành viên đọc README của thuật toán mình phụ trách.
+Trạng thái và giới hạn hiện tại: [RA_SOAT_HE_THONG.md](RA_SOAT_HE_THONG.md). Đã có kết quả đầy đủ để xem và so sánh. Linear đã có bản xuất suy luận1.8; F2 đã có snapshot đầu vào để tái tạo. CSV nguồn gốc/thời điểm phát hành thời tiết vẫn cần phân biệt với snapshot. Không có dữ liệu taxi trực tiếp; đã có tab Bản đồ demo lịch sử.
 
-## Bắt đầu
+## Xem kết quả
 
-### Huấn luyện bằng dòng lệnh
+Nhấp **start.cmd** ở gốc repo. Trong tab **So sánh**, mở **Dự báo nhiều giờ và khoảng dự báo**. Tab Bản đồ chạy RF–Chronos/Chronos từ lịch sử hoặc xem kết quả đã lưu, đích 1/3/6 giờ; các trang kết quả vẫn đọc bảng đã chốt. Luồng CSV của Điều phối vẫn dùng RF V2.
 
-1. Clone repo, mở terminal tại thư mục repo.
-2. Chuẩn bị Python và thư viện. Môi trường đã kiểm chứng: Python 3.14.2; phiên bản thư viện ở requirements.txt. Chưa kiểm chứng cài mới trên Colab.
+Máy mới: cài Python 3.14, chạy `py -3.14 scripts/setup_environments.py --profile web`, rồi start.cmd. `setup.cmd` mặc định chuẩn bị web/core1.8, dùng được cả bản xuất Linear. Profile1.7/Python3.13 chỉ tùy chọn qua `setup.cmd --profile linear` khi cần nạp checkpoint gốc. Không hạ sklearn toàn máy.
 
-```powershell
-python -m pip install -r requirements.txt
-python Mo_hinh/01_Linear_Regression/train_linear_regression.py --smoke --service yellow
-```
+Mở server thủ công: `.venv-web/Scripts/python.exe -B -X utf8 web/server.py`, truy cập http://127.0.0.1:8765. Không mở HTML qua file://. Xem [web/README.md](web/README.md), [ENVIRONMENTS.md](scripts/ENVIRONMENTS.md).
 
-Sau khi chạy thử thành công, xem README mô hình để chỉnh grid và chạy chính trên cả hai dịch vụ. Thư viện/pipeline joblib cần môi trường tương thích.
+## Tài liệu và đầu ra
 
-## Hướng dẫn từng thành viên
-
-| Phần | README |
+| Phần | Tài liệu |
 |---|---|
-| Linear Regression | [Hướng dẫn](Mo_hinh/01_Linear_Regression/README.md) |
-| Ridge Regression | [Hướng dẫn](Mo_hinh/02_Ridge_Regression/README.md) |
-| Decision Tree | [Hướng dẫn](Mo_hinh/03_Decision_Tree/README.md) |
-| Random Forest | [Hướng dẫn](Mo_hinh/04_Random_Forest/README.md) · [Test tháng 6](Mo_hinh/04_Random_Forest/rf_v2/Ket_qua/Test_thang_6/README.md) |
-| Bàn giao, đầu vào/đầu ra và quy tắc chung | [Hướng dẫn](Chuan_bi_chung/07_Kiem_tra_va_ban_giao/README.md) |
-| Chuỗi chuẩn bị 1–6 | [Hướng dẫn](Chuan_bi_chung/README.md) |
+| Chuẩn bị dữ liệu, chia tập, baseline | [README](Chuan_bi_chung/README.md) |
+| Linear | [Trạng thái và runtime Linear](runtime/README.md) |
+| Ridge | [README](Mo_hinh/02_Ridge_Regression/README.md) |
+| Decision Tree | [README](Mo_hinh/03_Decision_Tree/README.md) |
+| Random Forest | [README](Mo_hinh/04_Random_Forest/README.md) |
+| RF–Chronos50/50 và kiểm chứng | Mo_hinh/07_Strong_Models/Ket_qua_blend_20261222 và Mo_hinh/09_RF_Chronos_Validation |
+| Đa bước, khoảng dự báo, adapter ứng dụng | [README](Mo_hinh/10_Advanced_Upgrade/README.md) |
+| Bảng và biểu đồ tổng hợp | [KET_QUA_TONG_HOP.md](Mo_hinh/10_Advanced_Upgrade/Ket_qua_20261223/final/KET_QUA_TONG_HOP.md) |
 
-## Cấu trúc dự án
+05–08 lưu các thực nghiệm trước. `Mo_hinh/ensemble/train.ipynb` là thử nghiệm phụ, đã sửa factory theo API Linear hiện tại nhưng chưa chạy lại toàn bộ; không phải bản RF–Chronos50/50 đang dùng.
 
-```text
-Chuan_bi_chung/
-  01_Kiem_tra_du_lieu/
-  02_Lam_sach_du_lieu/
-  03_Chon_khu_vuc/
-  04_Tao_dac_trung/
-  05_Chia_tap_va_tien_xu_ly/
-  06_Baseline_va_danh_gia/
-  07_Kiem_tra_va_ban_giao/
-Mo_hinh/
-  _dung_chung/
-  ensemble/
-    train.ipynb
-  01_Linear_Regression/
-    Bieu_do/
-    train_linear_v2.py
-  02_Ridge_Regression/
-  03_Decision_Tree/
-  04_Random_Forest/
-    rf_v2/
-```
+## Quy tắc đánh giá
 
-Các bước trong `Chuan_bi_chung/` chạy theo thứ tự số. Bước 5 có sẵn hai bộ dữ liệu, mỗi bộ gồm 18 tệp Parquet chia theo dịch vụ, tập dữ liệu và fold. Bốn mô hình gốc và Random Forest V2 dùng `Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/Ket_qua/`. Linear Regression V2 dùng `Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/Ket_qua_v2/`.
+Mỗi dịch vụ: train tháng1–4 có27.110 mẫu, validation tháng5 có7.440, test tháng6 có7.200; ba fold mở rộng trong train; chọn vùng bằng tháng1. Dự báo đa bước dùng7.390 mẫu May và7.150 June mỗi đích để cả sáu giờ nhãn cùng tập. Không so trực tiếp các bảng khác số mẫu.
 
-Decision Tree lưu bản cuối trong `Mo_hinh/03_Decision_Tree/Ket_qua_chinh/`. Các mô hình khác lưu kết quả chính trong `Ket_qua/` và kết quả chạy thử trong `Thu_chay/` cạnh tệp huấn luyện. Git cho phép lưu kết quả chính của bốn thuật toán và bỏ qua `Thu_chay/`. Mã dùng chung nằm ở [Mo_hinh/_dung_chung/training.py](Mo_hinh/_dung_chung/training.py).
+F1 có9 đầu vào. Theo xác nhận của nhóm, Linear/Ridge tối ưu dùng F2 có21 đầu vào, gồm **thời tiết và lượng mưa lịch sử đã tổng hợp của giờ đích**, không phải dự báo thời tiết. Giữ nguyên dữ liệu và kết quả F2 để đánh giá hồi cứu có sử dụng thời tiết thực tế. Bản cơ bản F1 so cùng lịch sử taxi; bảng tối ưu có các đầu vào khác nhau, không dùng để khẳng định mọi đầu vào đã biết trước giờ dự báo thực tế.
 
-## Quy tắc dữ liệu và đánh giá
+MAE/RMSE dùng dự báo không làm tròn, chặn âm về0. Web lưu chuỗi sáu chữ số, bảng điểm giữ số nguồn đầy đủ. June đã được xem nhiều lần: đánh giá hồi cứu, không phải holdout mới. Chưa loại trừ trùng NYC TLC với nguồn pretraining Chronos.
 
-Mỗi dịch vụ: train tháng 1–4 có 27.110 mẫu; validation tháng 5 có 7.440 mẫu; test tháng 6 có 7.200 mẫu. CV ba fold mở rộng chỉ trong train. Fit tiền xử lý trong từng fold; không shuffle hoặc tự fit scaler trên validation/test. Dự đoán âm chặn 0, không làm tròn khi tính MAE/RMSE. Dự báo từng bước được dùng lịch sử đã quan sát. Giữ nguyên cách chia này trong mọi báo cáo. Ridge, Decision Tree và Random Forest V2 đã có điểm tháng 6. Test của Decision Tree đã từng được xem trong quá trình thử nghiệm.
+## Chạy lại
 
-## Kiểm chứng Random Forest V2
+RF/Ridge/Tree và bản xuất Linear trong runtime/linear_1_8 đều dùng sklearn1.8.0. Bản xuất Linear đã khớp29.280 dự báo, sai khác tối đa1.14e-13, không fit lại và không thay checkpoint gốc. Bản gốc1.7 còn nguyên và chỉ cần profile cũ nếu muốn dùng nguyên bản. Xem [runtime/README.md](runtime/README.md). Dùng `run_model.cmd core script.py` hoặc `run_model.cmd linear script.py`; train theo README từng thành viên.
 
-Hai mô hình đã học trên tháng 1–4. Chạy `python -B -X utf8 Mo_hinh/04_Random_Forest/rf_v2/evaluate_june.py` để đối chiếu dự báo với kết quả đã lưu, không cần huấn luyện lại. MAE tháng 6 đạt 19,7533 với Yellow và 1,7385 với Green, giảm lần lượt 41,96% và 30,15% so với cùng giờ tuần trước.
+Raw gồm12 file tháng1–6 trong data_yellow/data_green, không theo Git. Tái tạo tuần tự bước1–6 theo README phần chung. F2 đã tái tạo được bằng snapshot Nguon_F2/weather_snapshot.parquet, trích đúng số liệu từ features_all_v2 đã có. Hai CSV gốc vẫn chưa phục hồi; snapshot không được gắn nhãn là nguồn gốc hoặc forecast biết trước. Xem [Nguon_F2/README.md](Chuan_bi_chung/04_Tao_dac_trung/Nguon_F2/README.md).
 
-## Mở rộng tùy chọn: ensemble
+Chronos/các thử nghiệm nâng cấp có requirements riêng. Weights và dependencies trong outputs không theo Git; chuẩn bị theo manifest07 và README09/10 khi chuyển máy.
 
-1. Từ thư mục gốc, chạy `python -m pip install -r requirements.txt` trong môi trường Python của dự án.
-2. Mở [Mo_hinh/ensemble/train.ipynb](Mo_hinh/ensemble/train.ipynb) trong VS Code hoặc Jupyter và chọn kernel của môi trường vừa cài.
-3. Chọn **Run All** để huấn luyện riêng cho Yellow và Green. Notebook so sánh Random Forest V2, Linear V2 và boosting, rồi chọn trọng số theo MAE trung bình trên ba fold thời gian của tháng 1–4. Tháng 5 dùng để đánh giá. Tập test tháng 6 được giữ riêng.
+## Kiểm tra và Git
 
-Notebook đọc dữ liệu bước 5 đã có trong repo. Mỗi lượt chạy lưu mô hình, bảng so sánh, dự báo và kết quả CV trong `Mo_hinh/ensemble/Ket_qua/<dịch vụ>/<mã lượt chạy>/`. Tệp `pipeline.joblib` lưu mô hình kết hợp theo CV. Tệp `best_validation.json` chỉ đến phương án có MAE thấp nhất trong bốn phương án trên tháng 5. Khi dự báo, cần đủ dữ liệu từng giờ đã quan sát từ cuối train đến thời điểm dự báo.
+Chạy `python -B -X utf8 scripts/audit_system_core.py`, `scripts/audit_archived_experiments.py`, `scripts/check_push_results.py`; kiểm tra web bằng `node web/test_comparison.cjs` và `node web/test_upgrades.cjs`.
 
-Phần ensemble là thử nghiệm ngoài bốn thuật toán chính, không thay thế kết quả riêng của từng thành viên.
+Kết quả chính trong Mo_hinh, Chuan_bi_chung, scripts và web được Git cho phép. Raw, venv, cache, ZIP và outputs bị loại có chủ đích. Kiểm tra trước khi tự commit/push. Chưa commit hoặc push.
 
-## Muốn tạo lại từ raw
+## Tinh gọn và chuẩn bị map
 
-Đặt sáu file `yellow_tripdata_2023-01.parquet` đến `2023-06` trong data_yellow, sáu file green tương tự trong data_green. Nguồn: [NYC TLC Trip Record Data](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page). Raw không được Git theo dõi. Chạy lần lượt:
+Đã dọn 1058.34 MiB file dư; giữ các mô hình chính, bảng so sánh và checkpoints thí nghiệm được chọn. Weights08 không được chọn đã xóa có biên nhận; full replay mọi ứng viên cần tái tạo theo công thức cũ.
 
-```powershell
-python Chuan_bi_chung/01_Kiem_tra_du_lieu/audit_raw_data.py
-python Chuan_bi_chung/02_Lam_sach_du_lieu/prepare_hourly.py
-python Chuan_bi_chung/03_Chon_khu_vuc/select_zones.py
-python Chuan_bi_chung/04_Tao_dac_trung/build_features.py
-python Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/split_data.py
-python Chuan_bi_chung/06_Baseline_va_danh_gia/baselines.py
-```
+Đã có tab Bản đồ, GeoJSON nền offline263 feature và dự báo cho20/20 vùng của hai dịch vụ. Xem [Kế hoạch map](web/map_resources/KE_HOACH_MAP.md). Đã kiểm tra chức năng map qua HTTP và suy luận CPU thực; kiểm chứng ngoài mẫu và giao diện trên trình duyệt thật còn để sau.
 
-Sau khi đủ các đầu ra trên, mới chạy tổng kiểm tra 1–6. Nếu dữ liệu bước 5 đổi, phải tạo lại baseline bước 6 trước khi train. Không chạy tái tạo dữ liệu đồng thời với huấn luyện.
 
-## Kiểm tra
+Bản đồ đã chỉnh theo ảnh mẫu: nền đường phố, vùng vàng–cam, popup và cột chi tiết/đồ thị/xếp hạng; mặc định xem dự báo đã lưu. Có Internet để xem đường phố, mất mạng vẫn còn ranh giới vùng. Lỗi Tổng quan trống đồ thị/xếp hạng đã sửa; `node web/test_dashboard.cjs` kiểm tra thêm bộ lọc ngày/vùng,5 mô hình, CSV và Điều phối.
 
-```powershell
-python -m unittest discover -s Chuan_bi_chung/07_Kiem_tra_va_ban_giao -p "test_buoc*.py" -v
-python -m unittest Mo_hinh.04_Random_Forest.rf_v2.test_forecast -v
-python Chuan_bi_chung/07_Kiem_tra_va_ban_giao/kiem_tra_ban_giao.py
-python Chuan_bi_chung/07_Kiem_tra_va_ban_giao/kiem_tra_grid_mo_hinh.py
-```
 
-Unit test dùng dữ liệu giả; kiểm tra bàn giao dùng tập bước 5 và baseline đã có. Các kiểm tra nền tảng từ raw cần tải nguồn và tái tạo đầu ra trước. Kết quả thử ghi Thu_chay; không dùng làm kết quả chính. Các lượt chạy thử có thể tạo lại bằng --smoke; không cần lưu nhiều bản trùng. Giữ riêng kết quả của bốn thuật toán chính và các thử nghiệm mở rộng.
+## Kiểm tra toàn hệ thống
+
+Chạy `.venv-web/Scripts/python.exe -B -X utf8 scripts/run_full_audit.py`. Bộ kiểm tra không huấn luyện lại mô hình; lưu log và kết quả tại scripts/Ket_qua_kiem_tra_toan_bo_20261223. Giao diện đã được kiểm tra thực trên browser desktop/mobile; bằng chứng theo mã nguồn tại web/map_resources/browser_verification.json. Tài liệu trạng thái hiện tại: RA_SOAT_HE_THONG.md.
+
+Bản cơ bản Linear/RF hiện có checkpoint tái lập tương đương ở runtime/basic_f1, khớp dự báo May đã công bố; không phải byte gốc. Các script refresh_project_status.py/close_compaction.py/finish_compaction.py thuộc đợt tinh gọn cũ, được chặn chạy lại sau khi đã có map để tránh ghi đè trạng thái/provenance mới.

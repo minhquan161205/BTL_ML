@@ -1,0 +1,12 @@
+{
+  "selected": "TFT_residual48_cov45_long",
+  "family_winners": {
+    "deepar": "DeepAR_scaled_direct48_long",
+    "tsmixer": "TSMixer_residual168_cov45",
+    "tft": "TFT_residual48_cov45_long"
+  },
+  "primary_seed": 42,
+  "robustness_seed": 73,
+  "selection_split": "May only",
+  "selection_aggregates_both_seeds": true
+}

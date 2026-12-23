@@ -1,0 +1,2 @@
+PASS: copied package imports, CV, fit/predict and pipeline serialization work in a separate folder; test not opened.
+

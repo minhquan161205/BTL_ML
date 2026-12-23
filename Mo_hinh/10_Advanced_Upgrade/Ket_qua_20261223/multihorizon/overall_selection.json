@@ -1,0 +1,16 @@
+{
+  "selected": "Chronos_direct6",
+  "ranking": {
+    "Chronos_direct6": 0.7139668202994476,
+    "RF_Chronos50_direct6": 0.7397054293824583,
+    "CatBoost_spatial": 0.8174668998308467,
+    "CatBoost_own": 0.819022566297404,
+    "RF_F1": 0.8388852956126488,
+    "TCN_adaptive_graph": 0.9770818966290231,
+    "TCN_fixed_graph": 0.9772854438631721,
+    "TCN_no_graph": 0.9806699791116081
+  },
+  "primary_seed": 42,
+  "June_used": false,
+  "criterion": "Joint May services and horizons1/3/6; neural score averages predeclared seeds"
+}

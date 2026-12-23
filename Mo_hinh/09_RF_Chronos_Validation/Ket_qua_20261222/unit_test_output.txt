@@ -1,0 +1,21 @@
+test_bad_vectors_rejected (test_ensemble.EnsembleChecks.test_bad_vectors_rejected) ... ok
+test_counterexample_no_guarantee_of_beating_both (test_ensemble.EnsembleChecks.test_counterexample_no_guarantee_of_beating_both) ... ok
+test_elapsed_time_across_spring_dst (test_ensemble.EnsembleChecks.test_elapsed_time_across_spring_dst) ... ok
+test_exact_average_and_convex_bounds (test_ensemble.EnsembleChecks.test_exact_average_and_convex_bounds) ... ok
+test_exact_features_without_current_label (test_ensemble.EnsembleChecks.test_exact_features_without_current_label) ... ok
+test_future_current_and_missing_hours_rejected (test_ensemble.EnsembleChecks.test_future_current_and_missing_hours_rejected) ... ok
+test_mse_and_mae_identities (test_ensemble.EnsembleChecks.test_mse_and_mae_identities) ... ok
+test_wrong_zones_counts_and_timezone_rejected (test_ensemble.EnsembleChecks.test_wrong_zones_counts_and_timezone_rejected) ... D:\Ki I 2025-2026\Ki I 2025-2026\Học máy\BTL\Mo_hinh\09_RF_Chronos_Validation\test_ensemble.py:46: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise an error in a future version of pandas. Value '-0.1' has dtype incompatible with int64, please explicitly cast to a compatible dtype first.
+  bad=self.frame.copy();bad.loc[0,col]=value
+D:\Ki I 2025-2026\Ki I 2025-2026\Học máy\BTL\Mo_hinh\09_RF_Chronos_Validation\test_ensemble.py:46: FutureWarning: Setting an item of incompatible dtype is deprecated and will raise an error in a future version of pandas. Value '0.5' has dtype incompatible with int64, please explicitly cast to a compatible dtype first.
+  bad=self.frame.copy();bad.loc[0,col]=value
+ok
+test_boundary_solution (test_weights.WeightChecks.test_boundary_solution) ... ok
+test_common_weight_scales_services_equally (test_weights.WeightChecks.test_common_weight_scales_services_equally) ... ok
+test_identical_models_have_no_identifiable_weight (test_weights.WeightChecks.test_identical_models_have_no_identifiable_weight) ... ok
+test_matches_dense_grid_convex_minimum (test_weights.WeightChecks.test_matches_dense_grid_convex_minimum) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.411s
+
+OK

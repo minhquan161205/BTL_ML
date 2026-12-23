@@ -1,0 +1,5 @@
+candidate,normalized_MAE
+TSMixer_BN_residual168_cov45,0.7042221661676764
+TSMixer_reference_residual168_cov45,0.7082416280288273
+TSMixer_reference_direct168,0.730160316812001
+TSMixer_reference_residual168_cov45_long,0.7561767191196529

@@ -1,11 +1,22 @@
 # Chỉ đưa hệ thống, README và thư viện lên GitHub
 /*
 !/.gitignore
+!/.gitattributes
 !/README.md
 !/RA_SOAT_HE_THONG.md
 !/requirements.txt
 !/Chuan_bi_chung/
 !/Mo_hinh/
+!/scripts/
+!/web/
+!/start.cmd
+!/setup.cmd
+!/run_model.cmd
+!/runtime/
+
+# Hai nguồn ngoài cần để tái tạo bộ đặc trưng thời tiết V2 (nếu được bổ sung).
+!/nyc_taxi_zone_coordinates.csv
+!/nyc_zone_weather_2023.csv
 
 # Cache, môi trường và thông tin riêng
 **/__pycache__/
@@ -18,42 +29,21 @@
 **/.vscode/
 **/.idea/
 
-# Tài liệu/báo cáo và file phát sinh
-*.pdf
-*.docx
-*.pptx
+# Không chặn theo đuôi checkpoint/bảng/biểu đồ/báo cáo trong thư mục hệ thống.
+# Tài liệu môn học ở gốc vẫn được loại bởi quy tắc /* ở trên.
+# Bản ZIP là gói sao lưu/bàn giao trùng, không phải đầu ra dùng trực tiếp.
 *.zip
-*.sha256
-*.log
-*.joblib
-**/Bao_cao*.md
-**/HUONG_DAN_BAN_GIAO.md
+*.tmp
 
-# Không đưa đầu ra trung gian bước 1–4, 6–7 lên
-Chuan_bi_chung/**/Ket_qua/
-
-# Schema bước 4 cần cho unit test, không cần bảng đặc trưng trung gian
-!Chuan_bi_chung/04_Tao_dac_trung/Ket_qua/
-Chuan_bi_chung/04_Tao_dac_trung/Ket_qua/*
-!Chuan_bi_chung/04_Tao_dac_trung/Ket_qua/feature_schema.json
-
-# Giữ dữ liệu train/validation/test/CV và metadata bước 5 để clone về train ngay
-!Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/Ket_qua/
-Chuan_bi_chung/05_Chia_tap_va_tien_xu_ly/Ket_qua/*.md
-
-# Mốc baseline đã chốt, cần cho code so sánh khi huấn luyện
-!Chuan_bi_chung/06_Baseline_va_danh_gia/Ket_qua/
-Chuan_bi_chung/06_Baseline_va_danh_gia/Ket_qua/*
-!Chuan_bi_chung/06_Baseline_va_danh_gia/Ket_qua/selected_baseline.json
+# Giữ bảng CSV/JSON, báo cáo Markdown, dữ liệu đã gom giờ/tạo đặc trưng,
+# train/validation/test/CV và dự đoán baseline để kiểm chứng sau khi clone.
+# Quarantine còn chứa các dòng trích từ raw, không thuộc bộ bàn giao này.
+Chuan_bi_chung/02_Lam_sach_du_lieu/Ket_qua/quarantine/
 
 # Chỉ bỏ qua lượt chạy thử và thí nghiệm cũ; giữ kết quả chính.
-Mo_hinh/**/Thu_chay/
+Mo_hinh/**/Thu_chay*/
 Mo_hinh/**/Thu_nghiem_mot_cay/
 
-# Cho phép mô hình, báo cáo và hash trong các thư mục kết quả của cả 4 thuật toán.
-# Áp dụng cả Ket_qua, Ket_qua_v2, Ket_qua_chinh, Ket_qua_tai_lap và rf_v2/Ket_qua.
-!Mo_hinh/0[1-4]_*/**/Ket_qua*/**/*.joblib
-!Mo_hinh/0[1-4]_*/**/Ket_qua*/**/*.pdf
-!Mo_hinh/0[1-4]_*/**/Ket_qua*/**/*.sha256
-!Mo_hinh/0[1-4]_*/**/Ket_qua*/**/Bao_cao*.md
-!Mo_hinh/0[1-4]_*/**/Ket_qua*/**/HUONG_DAN_BAN_GIAO.md
+# Mọi định dạng kết quả chính dưới Mo_hinh/, Chuan_bi_chung/ và scripts/
+# đều được phép: joblib/pkl, csv/json/parquet, png/svg/html, pdf/docx/pptx,
+# sha256 và log. Không cần thêm ngoại lệ riêng khi đổi tên thư mục kết quả.

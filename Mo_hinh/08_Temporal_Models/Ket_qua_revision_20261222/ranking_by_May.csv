@@ -1,0 +1,9 @@
+candidate,normalized_MAE
+TFT_residual48_cov45_long,0.6913925214957458
+TFT_residual48_cov45,0.699502912983351
+DeepAR_scaled_direct48_long,0.7047907653906942
+TSMixer_residual168_cov45,0.7196349131329494
+DeepAR_scaled_residual48_long,0.7214355178815626
+DeepAR_scaled_direct48,0.7264858428011183
+DeepAR_scaled_residual48,0.7550682199269665
+TSMixer_residual168_cov45_long,0.7636051514660532
